@@ -1,5 +1,12 @@
 // Dinamismo del navbar (jQuery, igual que en la clase)
 $(function () {
+  // Barra fija que aparece al bajar, con los mismos enlaces del menú principal
+  const $fijo = $("<nav id='nav-fijo' aria-label='Barra fija'></nav>").hide();
+  $("nav[aria-label='Principal'] a").each(function () {
+    $fijo.append($(this).clone());
+  });
+  $("body").append($fijo);
+
   const $enlaces = $("nav a[href^='#']");
 
   // Marca un enlace como activo (los que apuntan a la misma sección también)
@@ -35,8 +42,9 @@ $(function () {
     if (actual) activar(actual);
   });
 
-  // Navbar fijo con sombra al bajar
+  // Barra fija: aparece (slideDown) al bajar y se oculta (slideUp) arriba
   $(window).scroll(function () {
-    $("header").toggleClass("con-sombra", $(window).scrollTop() > 20);
+    if ($(window).scrollTop() > 150) $fijo.stop(true, true).slideDown(200);
+    else $fijo.stop(true, true).slideUp(200);
   });
 });
