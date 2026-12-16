@@ -371,8 +371,3 @@ footer small { color: rgba(255, 255, 255, .75); }
   html { scroll-behavior: auto; }
   * { transition: none !important; }
 }
-/* ---------- Navbar dinámico (js/app.js) ---------- */
-nav a.resaltado { transform: translateY(-1px); }
-nav[aria-label="Principal"] a.activo { background: rgba(255, 255, 255, .22); }
-nav[aria-label="Categorías"] a.activo { background: var(--verde-marca); border-color: var(--verde-marca); color: var(--verde-oscuro); }
-header.con-sombra { box-shadow: 0 2px 10px rgba(0, 0, 0, .3); }
