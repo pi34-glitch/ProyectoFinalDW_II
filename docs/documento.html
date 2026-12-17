@@ -1,0 +1,747 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="UTF-8">
+<title>Actividad - DOM, JavaScript y jQuery</title>
+<style>
+@page { size: Letter; margin: 2.2cm; }
+body { font-family: "Times New Roman", serif; font-size: 12pt; line-height: 1.5; }
+h1 { font-size: 15pt; text-align: center; margin: 0 0 12px; page-break-after: avoid; }
+h2 { font-size: 12.5pt; margin: 16px 0 6px; page-break-after: avoid; }
+p { text-align: justify; margin: 6px 0; }
+.caratula { text-align: center; page-break-after: always; }
+.caratula p { text-align: center; }
+.seccion { page-break-before: always; }
+table { border-collapse: collapse; width: 100%; margin: 8px 0; font-size: 10.5pt; line-height: 1.3; }
+th, td { border: 1px solid #444; padding: 4px 6px; vertical-align: top; text-align: left; }
+th { background: #e8e8e8; }
+pre { font-family: "DejaVu Sans Mono", monospace; font-size: 7.3pt; line-height: 1.25; white-space: pre-wrap; word-break: break-word; border: 1px solid #bbb; background: #f6f6f6; padding: 6px; }
+code { font-family: monospace; font-size: 10.5pt; }
+figure { margin: 10px 0; text-align: center; page-break-inside: avoid; }
+figure img { width: 13.5cm; border: 1px solid #888; }
+figcaption { margin-bottom: 4px; font-size: 11pt; }
+</style></head><body>
+
+<div class="caratula">
+<p><img src="logo.png" style="width:6cm;margin-top:20px"></p>
+<p style="font-size:14pt;margin-top:20px"><b>CARRERA DE INGENIERÍA DE SISTEMAS</b></p>
+<p style="font-size:18pt;margin-top:20px"><b>Implementación de funcionalidades interactivas con DOM, JavaScript y jQuery en Descubre Cochabamba</b></p>
+<p style="margin-top:30px"><b>Integrantes:</b></p>
+<p>Diego Baruc Herbas Ustariz<br>Antonio Augusto Fuertes Calderon<br>Angel Luis Gomez Martinez<br>Brunell Nicolas Zambrana Alvarez</p>
+<p style="margin-top:20px"><b>Asignatura:</b> Diseño Web II<br><b>Grupo:</b> 3 &nbsp; <b>Turno:</b> Medio Día</p>
+<p style="margin-top:60px"><b>Cochabamba – Bolivia<br>2026</b></p>
+</div>
+
+<h1>Descripción de las funcionalidades</h1>
+<p>El proyecto formativo es <b>Descubre Cochabamba</b>, una guía web de lugares de la ciudad. Se agregó interactividad usando el DOM, JavaScript y la librería jQuery (versión 3.7.1, cargada desde un CDN). Todo el código jQuery está en el archivo <code>js/app.js</code> y se escribió de la forma más simple posible. La Tabla 1 resume las funcionalidades.</p>
+<p><b>Tabla 1.</b> <i>Funcionalidades interactivas implementadas</i></p>
+<table><tr><th>N.º</th><th>Funcionalidad</th><th>Qué hace</th></tr><tr><td>1</td><td>Filtrar lugares</td><td>Al escribir un nombre o elegir categoría y zona, se muestran solo los lugares que coinciden.</td></tr><tr><td>2</td><td>Contador de resultados</td><td>Actualiza el texto “7 lugares”, “1 lugar”, “0 lugares” y muestra el aviso de “Sin coincidencias”.</td></tr><tr><td>3</td><td>Limpiar filtros</td><td>El botón vuelve a mostrar todos los lugares.</td></tr><tr><td>4</td><td>Resaltar tarjetas</td><td>Al pasar el mouse por una tarjeta cambia su color de fondo.</td></tr><tr><td>5</td><td>Contador de caracteres</td><td>En el formulario de propuesta muestra cuántas letras lleva la descripción (máximo 800).</td></tr><tr><td>6</td><td>Enviar propuesta</td><td>Muestra un mensaje de confirmación, agrega el nombre a una lista y vacía el formulario.</td></tr></table>
+<p>Los elementos HTML que necesitaban interacción fueron identificados con su <code>id</code>: <code>#busqueda</code>, <code>#categoria</code>, <code>#zona</code>, <code>#lista-lugares</code>, <code>#resultados</code>, <code>#sin-resultados</code>, <code>#form-lugar</code>, <code>#descripcion-lugar</code>, <code>#estado-propuesta</code> y <code>#propuestas</code>.</p>
+
+<h1 style="margin-top:20px">Manipulación del DOM</h1>
+<p>El DOM (Modelo de Objetos del Documento) es la representación de la página como un árbol de elementos que JavaScript puede leer y modificar. La Tabla 2 muestra los elementos HTML que se modificaron y la operación realizada.</p>
+<p><b>Tabla 2.</b> <i>Elementos modificados y operaciones sobre el DOM</i></p>
+<table><tr><th>Elemento</th><th>Operación</th><th>Código</th></tr><tr><td>#resultados</td><td>Cambiar su texto</td><td><code>$("#resultados").text(total + " lugares")</code></td></tr><tr><td>#sin-resultados</td><td>Mostrar u ocultar con el atributo hidden</td><td><code>$("#sin-resultados").prop("hidden", total &gt; 0)</code></td></tr><tr><td>Tarjetas (article)</td><td>Cambiar el estilo CSS</td><td><code>$(this).css("background-color", "#e3fcec")</code></td></tr><tr><td>Tarjetas (article)</td><td>Mostrar u ocultar</td><td><code>$(this).fadeIn(300)</code> / <code>fadeOut(300)</code></td></tr><tr><td>#descripcion-lugar</td><td>Agregar un elemento nuevo después</td><td><code>.after("&lt;small id='contador'&gt;...")</code></td></tr><tr><td>#propuestas</td><td>Agregar un hijo (li)</td><td><code>.append($("&lt;li&gt;").text(...))</code></td></tr><tr><td>#aplicar-filtros</td><td>Activar el botón</td><td><code>.prop("disabled", false)</code></td></tr><tr><td>Formulario</td><td>Vaciar los campos</td><td><code>this.reset()</code></td></tr></table>
+
+<h1 style="margin-top:20px">Uso de jQuery</h1>
+<p>jQuery es una librería de JavaScript que permite hacer lo mismo con menos código. Se escribe con el símbolo <code>$</code>. Todo el código está dentro de <code>$(function () { ... });</code>, que espera a que la página termine de cargar.</p>
+<p><b>Selectores usados:</b> por id (<code>$("#busqueda")</code>), por etiqueta y descendencia (<code>$("#lista-lugares article")</code>), por atributo (<code>$("#form-lugar button[type=submit]")</code>), y <code>$(this)</code> para referirse al elemento actual. <code>.find("h3")</code> busca dentro de un elemento.</p>
+<p><b>Métodos usados:</b></p>
+<table><tr><th>Método</th><th>Para qué sirve</th></tr><tr><td><code>.val()</code></td><td>Leer o poner el valor de un campo (input o select).</td></tr><tr><td><code>.text()</code></td><td>Leer o cambiar el texto de un elemento.</td></tr><tr><td><code>.css()</code></td><td>Cambiar una propiedad de estilo.</td></tr><tr><td><code>.prop()</code></td><td>Cambiar propiedades como hidden o disabled.</td></tr><tr><td><code>.data()</code></td><td>Leer los atributos data-categoria y data-zona de cada tarjeta.</td></tr><tr><td><code>.each()</code></td><td>Recorrer todas las tarjetas una por una.</td></tr><tr><td><code>.append()</code> / <code>.after()</code></td><td>Agregar elementos nuevos a la página.</td></tr><tr><td><code>.find()</code></td><td>Buscar un elemento dentro de otro.</td></tr></table>
+<p><b>Funciones:</b> <code>filtrar()</code> es la función principal; revisa cada tarjeta, la muestra u oculta y actualiza el total. Las demás son funciones anónimas que se ejecutan al ocurrir un evento.</p>
+
+<h1 style="margin-top:20px">Gestión de eventos</h1>
+<p>Un evento es una acción del usuario (escribir, hacer clic, pasar el mouse). jQuery permite asociar una función a cada evento. La Tabla 3 muestra los eventos implementados.</p>
+<p><b>Tabla 3.</b> <i>Eventos implementados y acciones que desencadenan</i></p>
+<table><tr><th>Evento</th><th>Elemento</th><th>Acción que desencadena</th></tr><tr><td><code>keyup</code></td><td>#busqueda</td><td>Ejecuta <code>filtrar()</code> cada vez que se suelta una tecla.</td></tr><tr><td><code>change</code></td><td>#categoria, #zona</td><td>Ejecuta <code>filtrar()</code> al elegir otra opción.</td></tr><tr><td><code>submit</code></td><td>#form-filtros</td><td>Evita recargar la página (<code>preventDefault</code>) y filtra.</td></tr><tr><td><code>reset</code></td><td>#form-filtros</td><td>Muestra todos los lugares otra vez.</td></tr><tr><td><code>mouseenter</code></td><td>Tarjetas</td><td>Pinta el fondo de verde claro.</td></tr><tr><td><code>mouseleave</code></td><td>Tarjetas</td><td>Quita el color de fondo.</td></tr><tr><td><code>keyup</code></td><td>#descripcion-lugar</td><td>Actualiza el contador de letras.</td></tr><tr><td><code>submit</code></td><td>#form-lugar</td><td>Muestra el mensaje, agrega a la lista y vacía el formulario.</td></tr></table>
+
+<h1 style="margin-top:20px">Efectos y plugins</h1>
+<p>Se usaron los efectos que ya trae jQuery, sin instalar plugins externos porque la aplicación no los necesita:</p>
+<p>• <code>fadeIn(300)</code> y <code>fadeOut(300)</code>: las tarjetas aparecen y desaparecen suavemente al filtrar.<br>
+• <code>slideDown(400)</code>: el mensaje de confirmación de la propuesta baja suavemente (antes se oculta con <code>hide()</code>).</p>
+<p>No se incorporaron plugins de jQuery, ya que “cuando corresponda” los efectos básicos son suficientes para mejorar la interacción.</p>
+
+<h1 class="seccion">Evidencias</h1>
+<figure><figcaption><b>Figura 1. Página inicial con los 7 lugares</b></figcaption><img src="capturas/01_inicio.png"></figure>
+<figure><figcaption><b>Figura 2. Búsqueda “museo”: el contador muestra 2 lugares</b></figcaption><img src="capturas/02_busqueda.png"></figure>
+<figure><figcaption><b>Figura 3. Filtros combinados: categoría Cultura y zona Centro (1 lugar)</b></figcaption><img src="capturas/03_filtros_combinados.png"></figure>
+<figure><figcaption><b>Figura 4. Búsqueda sin coincidencias y aviso de “Sin coincidencias”</b></figcaption><img src="capturas/04_sin_resultados.png"></figure>
+<figure><figcaption><b>Figura 5. Tarjeta resaltada al pasar el mouse</b></figcaption><img src="capturas/05_hover_tarjeta.png"></figure>
+<figure><figcaption><b>Figura 6. Contador de caracteres en el formulario de propuesta</b></figcaption><img src="capturas/06_contador.png"></figure>
+<figure><figcaption><b>Figura 7. Mensaje de confirmación y propuesta agregada a la lista</b></figcaption><img src="capturas/07_propuesta_enviada.png"></figure>
+
+<h1 style="margin-top:20px">Pruebas</h1>
+<p>Las pruebas se ejecutaron en Google Chrome, abriendo <code>index.html</code> y simulando las acciones del usuario con jQuery. Los resultados obtenidos se muestran en la Tabla 4; todos coincidieron con lo esperado.</p>
+<p><b>Tabla 4.</b> <i>Pruebas realizadas y resultados</i></p>
+<table><tr><th>N.º</th><th>Prueba</th><th>Resultado obtenido</th><th>Estado</th></tr><tr><td>1</td><td>Cargar la página con jQuery</td><td>jQuery cargado correctamente (typeof $ = function)</td><td>Correcto</td></tr><tr><td>2</td><td>Total de lugares al iniciar</td><td>7 lugares</td><td>Correcto</td></tr><tr><td>3</td><td>Buscar “museo”</td><td>2 lugares | visibles: 2</td><td>Correcto</td></tr><tr><td>4</td><td>Limpiar filtros</td><td>7 lugares</td><td>Correcto</td></tr><tr><td>5</td><td>Categoría Cultura + zona Centro</td><td>1 lugar</td><td>Correcto</td></tr><tr><td>6</td><td>Buscar “zzz” (sin resultados)</td><td>0 lugares | mensaje visible: true</td><td>Correcto</td></tr><tr><td>7</td><td>Restablecer tras no tener resultados</td><td>7 lugares</td><td>Correcto</td></tr><tr><td>8</td><td>Pasar el mouse sobre una tarjeta</td><td>Color de fondo rgb(227, 252, 236)</td><td>Correcto</td></tr><tr><td>9</td><td>Escribir en la descripción</td><td>Contador: 33 / 800</td><td>Correcto</td></tr><tr><td>10</td><td>Enviar una propuesta</td><td>¡Gracias! Tu propuesta "Parque de la Familia" fue enviada a revisión.; 1 -> Propuesta enviada: Parque de la Familia</td><td>Correcto</td></tr><tr><td>11</td><td>Contador tras enviar</td><td>0 / 800</td><td>Correcto</td></tr></table>
+
+<h1 class="seccion">Anexo. Código completo del proyecto</h1>
+<h2>A. js/app.js (jQuery)</h2><pre>// jQuery básico - Descubre Cochabamba
+// $(function () {...}) espera a que la página termine de cargar.
+$(function () {
+
+  // ============================================================
+  // 1. FILTRAR LOS LUGARES (DOM + eventos + efectos)
+  // ============================================================
+  function filtrar() {
+    let texto = $(&quot;#busqueda&quot;).val().toLowerCase();   // lo que escribió el usuario
+    let categoria = $(&quot;#categoria&quot;).val();            // categoría elegida
+    let zona = $(&quot;#zona&quot;).val();                      // zona elegida
+    let total = 0;
+
+    // Recorremos cada tarjeta (article) del catálogo
+    $(&quot;#lista-lugares article&quot;).each(function () {
+      let nombre = $(this).find(&quot;h3&quot;).text().toLowerCase();
+      let coincide = nombre.includes(texto);
+
+      if (categoria !== &quot;&quot; &amp;&amp; $(this).data(&quot;categoria&quot;) !== categoria) {
+        coincide = false;
+      }
+      if (zona !== &quot;&quot; &amp;&amp; $(this).data(&quot;zona&quot;) !== zona) {
+        coincide = false;
+      }
+
+      if (coincide) {
+        $(this).fadeIn(300);    // efecto: aparece suavemente
+        total++;
+      } else {
+        $(this).fadeOut(300);   // efecto: desaparece suavemente
+      }
+    });
+
+    // Actualizamos los textos de la página
+    $(&quot;#resultados&quot;).text(total === 1 ? &quot;1 lugar&quot; : total + &quot; lugares&quot;);
+    $(&quot;#sin-resultados&quot;).prop(&quot;hidden&quot;, total &gt; 0);
+  }
+
+  // Eventos: se filtra al escribir, al cambiar un select o al enviar el formulario
+  $(&quot;#busqueda&quot;).keyup(filtrar);
+  $(&quot;#categoria&quot;).change(filtrar);
+  $(&quot;#zona&quot;).change(filtrar);
+
+  $(&quot;#aplicar-filtros&quot;).prop(&quot;disabled&quot;, false);   // el botón venía desactivado
+  $(&quot;#form-filtros&quot;).submit(function (evento) {
+    evento.preventDefault();    // evita que se recargue la página
+    filtrar();
+  });
+
+  // Al limpiar el formulario se vuelven a mostrar todos los lugares
+  $(&quot;#form-filtros&quot;).on(&quot;reset&quot;, function () {
+    setTimeout(filtrar, 0);     // esperamos a que se vacíen los campos
+  });
+
+  // ============================================================
+  // 2. TARJETAS: cambiar color al pasar el mouse
+  // ============================================================
+  $(&quot;#lista-lugares article&quot;).mouseenter(function () {
+    $(this).css(&quot;background-color&quot;, &quot;#e3fcec&quot;);
+  });
+  $(&quot;#lista-lugares article&quot;).mouseleave(function () {
+    $(this).css(&quot;background-color&quot;, &quot;&quot;);
+  });
+
+  // ============================================================
+  // 3. FORMULARIO &quot;PROPONER UN LUGAR&quot;
+  // ============================================================
+  $(&quot;#form-lugar button[type=submit]&quot;).prop(&quot;disabled&quot;, false);
+
+  // Contador de letras: creamos un elemento nuevo debajo del textarea
+  $(&quot;#descripcion-lugar&quot;).after(&quot;&lt;small id=&#x27;contador&#x27;&gt;0 / 800&lt;/small&gt;&quot;);
+  $(&quot;#descripcion-lugar&quot;).keyup(function () {
+    $(&quot;#contador&quot;).text($(this).val().length + &quot; / 800&quot;);
+  });
+
+  $(&quot;#form-lugar&quot;).submit(function (evento) {
+    evento.preventDefault();
+    let nombre = $(&quot;#nombre-lugar&quot;).val();
+
+    // Mensaje con efecto: primero se oculta, luego baja suavemente
+    $(&quot;#estado-propuesta&quot;)
+      .hide()
+      .text(&quot;¡Gracias! Tu propuesta \&quot;&quot; + nombre + &quot;\&quot; fue enviada a revisión.&quot;)
+      .slideDown(400);
+
+    // Agregamos el nombre a la lista de propuestas
+    $(&quot;#propuestas&quot;).append($(&quot;&lt;li&gt;&quot;).text(&quot;Propuesta enviada: &quot; + nombre));
+
+    this.reset();                 // vacía el formulario
+    $(&quot;#contador&quot;).text(&quot;0 / 800&quot;);
+  });
+
+});
+</pre>
+<h2 class="seccion" style="page-break-before:always">B. index.html</h2><pre>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;es-BO&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;UTF-8&quot;&gt;
+  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+  &lt;meta name=&quot;description&quot; content=&quot;Explora lugares de Cochabamba por zona, actividad e intereses y propone nuevos sitios para el catálogo.&quot;&gt;
+  &lt;title&gt;Descubre Cochabamba | Guía de lugares&lt;/title&gt;
+  &lt;link rel=&quot;stylesheet&quot; href=&quot;css/estilos.css&quot;&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;header id=&quot;inicio&quot;&gt;
+    &lt;h1&gt;Descubre Cochabamba&lt;/h1&gt;
+    &lt;p&gt;¿Qué te gustaría hacer en la ciudad?&lt;/p&gt;
+    &lt;nav aria-label=&quot;Principal&quot;&gt;
+      &lt;a href=&quot;#filtros&quot;&gt;Buscar lugares&lt;/a&gt; ·
+      &lt;a href=&quot;#catalogo&quot;&gt;Ver catálogo&lt;/a&gt; ·
+      &lt;a href=&quot;#proponer&quot;&gt;Proponer un lugar&lt;/a&gt;
+    &lt;/nav&gt;
+    &lt;!-- RF01: los enlaces saltan a la primera tarjeta de cada categoría. --&gt;
+    &lt;nav aria-label=&quot;Categorías&quot;&gt;
+      &lt;p&gt;
+        &lt;a href=&quot;#gastronomia&quot; data-categoria=&quot;gastronomia&quot;&gt;Gastronomía&lt;/a&gt; ·
+        &lt;a href=&quot;#turismo&quot; data-categoria=&quot;turismo&quot;&gt;Turismo&lt;/a&gt; ·
+        &lt;a href=&quot;#cultura&quot; data-categoria=&quot;cultura&quot;&gt;Cultura&lt;/a&gt; ·
+        &lt;a href=&quot;#comercio&quot; data-categoria=&quot;comercio&quot;&gt;Comercio&lt;/a&gt; ·
+        &lt;a href=&quot;#deporte&quot; data-categoria=&quot;deporte&quot;&gt;Deporte&lt;/a&gt; ·
+        &lt;a href=&quot;#servicios&quot; data-categoria=&quot;servicios&quot;&gt;Servicios&lt;/a&gt;
+      &lt;/p&gt;
+    &lt;/nav&gt;
+  &lt;/header&gt;
+
+  &lt;main id=&quot;app&quot;&gt;
+    &lt;section id=&quot;filtros&quot; aria-labelledby=&quot;titulo-filtros&quot;&gt;
+      &lt;h2 id=&quot;titulo-filtros&quot;&gt;Buscar lugares&lt;/h2&gt;
+      &lt;!-- RF02: combinar los criterios, limitar las subcategorías y actualizar el total al filtrar o limpiar. --&gt;
+      &lt;form id=&quot;form-filtros&quot; role=&quot;search&quot; aria-describedby=&quot;aviso-filtros&quot;&gt;
+        &lt;p id=&quot;aviso-filtros&quot;&gt;Puedes elegir y limpiar los filtros. En esta maqueta se muestran todos los lugares.&lt;/p&gt;
+        &lt;p&gt;
+          &lt;label for=&quot;busqueda&quot;&gt;Nombre del lugar&lt;/label&gt;
+          &lt;input type=&quot;search&quot; id=&quot;busqueda&quot; name=&quot;busqueda&quot; placeholder=&quot;Ej. Museo del Valle&quot;&gt;
+        &lt;/p&gt;
+        &lt;p&gt;
+          &lt;label for=&quot;categoria&quot;&gt;Categoría&lt;/label&gt;
+          &lt;select id=&quot;categoria&quot; name=&quot;categoria&quot;&gt;
+            &lt;option value=&quot;&quot;&gt;Todas las categorías&lt;/option&gt;
+            &lt;option value=&quot;gastronomia&quot;&gt;Gastronomía&lt;/option&gt;
+            &lt;option value=&quot;turismo&quot;&gt;Turismo&lt;/option&gt;
+            &lt;option value=&quot;cultura&quot;&gt;Cultura&lt;/option&gt;
+            &lt;option value=&quot;comercio&quot;&gt;Comercio&lt;/option&gt;
+            &lt;option value=&quot;deporte&quot;&gt;Deporte&lt;/option&gt;
+            &lt;option value=&quot;servicios&quot;&gt;Servicios&lt;/option&gt;
+          &lt;/select&gt;
+        &lt;/p&gt;
+        &lt;p&gt;
+          &lt;label for=&quot;zona&quot;&gt;Zona&lt;/label&gt;
+          &lt;select id=&quot;zona&quot; name=&quot;zona&quot;&gt;
+            &lt;option value=&quot;&quot;&gt;Todas las zonas&lt;/option&gt;
+            &lt;option value=&quot;centro&quot;&gt;Centro&lt;/option&gt;
+            &lt;option value=&quot;norte&quot;&gt;Norte&lt;/option&gt;
+            &lt;option value=&quot;sur&quot;&gt;Sur&lt;/option&gt;
+            &lt;option value=&quot;este&quot;&gt;Este&lt;/option&gt;
+            &lt;option value=&quot;oeste&quot;&gt;Oeste&lt;/option&gt;
+          &lt;/select&gt;
+        &lt;/p&gt;
+        &lt;details&gt;
+          &lt;summary&gt;Subcategorías y etiquetas&lt;/summary&gt;
+          &lt;p&gt;
+            &lt;label for=&quot;subcategoria&quot;&gt;Subcategoría&lt;/label&gt;
+            &lt;select id=&quot;subcategoria&quot; name=&quot;subcategoria&quot;&gt;
+              &lt;option value=&quot;&quot;&gt;Todas&lt;/option&gt;
+              &lt;optgroup label=&quot;Gastronomía&quot; data-categoria=&quot;gastronomia&quot;&gt;
+                &lt;option value=&quot;comida-tradicional&quot;&gt;Comida tradicional&lt;/option&gt;
+                &lt;option value=&quot;cafeteria&quot;&gt;Cafetería&lt;/option&gt;
+              &lt;/optgroup&gt;
+              &lt;optgroup label=&quot;Turismo&quot; data-categoria=&quot;turismo&quot;&gt;
+                &lt;option value=&quot;mirador&quot;&gt;Mirador&lt;/option&gt;
+                &lt;option value=&quot;parque&quot;&gt;Parque&lt;/option&gt;
+              &lt;/optgroup&gt;
+              &lt;optgroup label=&quot;Cultura&quot; data-categoria=&quot;cultura&quot;&gt;
+                &lt;option value=&quot;museo&quot;&gt;Museo&lt;/option&gt;
+                &lt;option value=&quot;teatro&quot;&gt;Teatro&lt;/option&gt;
+              &lt;/optgroup&gt;
+              &lt;optgroup label=&quot;Comercio&quot; data-categoria=&quot;comercio&quot;&gt;
+                &lt;option value=&quot;feria&quot;&gt;Feria&lt;/option&gt;
+                &lt;option value=&quot;mercado&quot;&gt;Mercado&lt;/option&gt;
+              &lt;/optgroup&gt;
+              &lt;optgroup label=&quot;Deporte&quot; data-categoria=&quot;deporte&quot;&gt;
+                &lt;option value=&quot;circuito-deportivo&quot;&gt;Circuito deportivo&lt;/option&gt;
+                &lt;option value=&quot;cancha&quot;&gt;Cancha&lt;/option&gt;
+              &lt;/optgroup&gt;
+              &lt;optgroup label=&quot;Servicios&quot; data-categoria=&quot;servicios&quot;&gt;
+                &lt;option value=&quot;punto-de-informacion&quot;&gt;Punto de información&lt;/option&gt;
+                &lt;option value=&quot;alquiler-de-bicicletas&quot;&gt;Alquiler de bicicletas&lt;/option&gt;
+              &lt;/optgroup&gt;
+            &lt;/select&gt;
+          &lt;/p&gt;
+          &lt;fieldset&gt;
+            &lt;legend&gt;Etiquetas&lt;/legend&gt;
+            &lt;label&gt;&lt;input type=&quot;checkbox&quot; name=&quot;etiquetas&quot; value=&quot;patio&quot;&gt; Patio&lt;/label&gt;
+            &lt;label&gt;&lt;input type=&quot;checkbox&quot; name=&quot;etiquetas&quot; value=&quot;aire-libre&quot;&gt; Al aire libre&lt;/label&gt;
+            &lt;label&gt;&lt;input type=&quot;checkbox&quot; name=&quot;etiquetas&quot; value=&quot;familiar&quot;&gt; En familia&lt;/label&gt;
+            &lt;label&gt;&lt;input type=&quot;checkbox&quot; name=&quot;etiquetas&quot; value=&quot;gratis&quot;&gt; Entrada libre&lt;/label&gt;
+            &lt;label&gt;&lt;input type=&quot;checkbox&quot; name=&quot;etiquetas&quot; value=&quot;artesania&quot;&gt; Artesanía&lt;/label&gt;
+          &lt;/fieldset&gt;
+        &lt;/details&gt;
+        &lt;p&gt;
+          &lt;button type=&quot;submit&quot; id=&quot;aplicar-filtros&quot; disabled&gt;Aplicar filtros&lt;/button&gt;
+          &lt;button type=&quot;reset&quot; id=&quot;limpiar&quot;&gt;Limpiar filtros&lt;/button&gt;
+        &lt;/p&gt;
+      &lt;/form&gt;
+    &lt;/section&gt;
+
+    &lt;section id=&quot;catalogo&quot; aria-labelledby=&quot;titulo-catalogo&quot;&gt;
+      &lt;h2 id=&quot;titulo-catalogo&quot;&gt;Lugares para descubrir&lt;/h2&gt;
+      &lt;p&gt;&lt;strong&gt;Catálogo de muestra.&lt;/strong&gt; Los nombres, las direcciones y las descripciones son ficticios.&lt;/p&gt;
+      &lt;p&gt;&lt;output id=&quot;resultados&quot; form=&quot;form-filtros&quot;&gt;7 lugares&lt;/output&gt;&lt;/p&gt;
+      &lt;p id=&quot;sin-resultados&quot; hidden&gt;Sin coincidencias. Prueba otra zona o &lt;a href=&quot;#filtros&quot;&gt;revisa los filtros&lt;/a&gt;.&lt;/p&gt;
+
+      &lt;!-- RF01 y RF03: usar los mismos identificadores al generar las tarjetas desde datos reales.
+           Insertar en data-portada la primera foto autorizada con su texto alternativo.
+           Cada botón abre su ficha mediante HTML nativo. Reservar el desenfoque para la fase de estilos. --&gt;
+      &lt;div id=&quot;lista-lugares&quot;&gt;
+        &lt;article id=&quot;gastronomia&quot; data-lugar=&quot;patio-del-silpancho&quot; data-categoria=&quot;gastronomia&quot;
+                 data-subcategoria=&quot;comida-tradicional&quot; data-zona=&quot;centro&quot; data-etiquetas=&quot;patio familiar&quot;&gt;
+          &lt;div data-portada hidden&gt;&lt;/div&gt;
+          &lt;h3&gt;Patio del Silpancho&lt;/h3&gt;
+          &lt;p&gt;Gastronomía · Comida tradicional · Zona Centro&lt;/p&gt;
+          &lt;p&gt;Prueba un silpancho en un patio con mesas compartidas.&lt;/p&gt;
+          &lt;p&gt;&lt;small&gt;Patio · En familia&lt;/small&gt;&lt;/p&gt;
+          &lt;button type=&quot;button&quot; commandfor=&quot;ficha-patio-del-silpancho&quot; command=&quot;show-modal&quot;
+                  aria-label=&quot;Ver ficha de Patio del Silpancho&quot;&gt;Ver ficha&lt;/button&gt;
+
+          &lt;dialog id=&quot;ficha-patio-del-silpancho&quot; aria-labelledby=&quot;titulo-patio-del-silpancho&quot;&gt;
+            &lt;h4 id=&quot;titulo-patio-del-silpancho&quot;&gt;Patio del Silpancho&lt;/h4&gt;
+            &lt;div data-galeria hidden&gt;&lt;/div&gt;
+            &lt;p&gt;Los puestos ofrecen distintas versiones del plato y refrescos de fruta de temporada.&lt;/p&gt;
+            &lt;p&gt;&lt;strong&gt;Ubicación de ejemplo&lt;/strong&gt; · Zona Centro, Cochabamba. Pasaje del Batán, esquina con la plazuela del Trigo.&lt;/p&gt;
+            &lt;section data-resenas&gt;
+              &lt;h5&gt;Calificación y comentarios&lt;/h5&gt;
+              &lt;p data-promedio&gt;Sin calificaciones&lt;/p&gt;
+              &lt;p data-sin-resenas&gt;Todavía no hay comentarios.&lt;/p&gt;
+              &lt;ul data-comentarios&gt;&lt;/ul&gt;
+            &lt;/section&gt;
+            &lt;form method=&quot;dialog&quot;&gt;
+              &lt;button type=&quot;submit&quot; autofocus&gt;Cerrar ficha&lt;/button&gt;
+            &lt;/form&gt;
+          &lt;/dialog&gt;
+        &lt;/article&gt;
+
+        &lt;article id=&quot;turismo&quot; data-lugar=&quot;mirador-del-tunari&quot; data-categoria=&quot;turismo&quot;
+                 data-subcategoria=&quot;mirador&quot; data-zona=&quot;norte&quot; data-etiquetas=&quot;aire-libre gratis&quot;&gt;
+          &lt;div data-portada hidden&gt;&lt;/div&gt;
+          &lt;h3&gt;Mirador del Tunari&lt;/h3&gt;
+          &lt;p&gt;Turismo · Mirador · Zona Norte&lt;/p&gt;
+          &lt;p&gt;Contempla el valle desde un sendero con vista a la cordillera.&lt;/p&gt;
+          &lt;p&gt;&lt;small&gt;Al aire libre · Entrada libre&lt;/small&gt;&lt;/p&gt;
+          &lt;button type=&quot;button&quot; commandfor=&quot;ficha-mirador-del-tunari&quot; command=&quot;show-modal&quot;
+                  aria-label=&quot;Ver ficha de Mirador del Tunari&quot;&gt;Ver ficha&lt;/button&gt;
+
+          &lt;dialog id=&quot;ficha-mirador-del-tunari&quot; aria-labelledby=&quot;titulo-mirador-del-tunari&quot;&gt;
+            &lt;h4 id=&quot;titulo-mirador-del-tunari&quot;&gt;Mirador del Tunari&lt;/h4&gt;
+            &lt;div data-galeria hidden&gt;&lt;/div&gt;
+            &lt;p&gt;El recorrido pasa por dos descansos antes de llegar al mirador. Lleva agua y protección para el sol.&lt;/p&gt;
+            &lt;p&gt;&lt;strong&gt;Ubicación de ejemplo&lt;/strong&gt; · Zona Norte, Cochabamba. Final de la avenida de las Quewiñas, acceso peatonal.&lt;/p&gt;
+            &lt;section data-resenas&gt;
+              &lt;h5&gt;Calificación y comentarios&lt;/h5&gt;
+              &lt;p data-promedio&gt;Sin calificaciones&lt;/p&gt;
+              &lt;p data-sin-resenas&gt;Todavía no hay comentarios.&lt;/p&gt;
+              &lt;ul data-comentarios&gt;&lt;/ul&gt;
+            &lt;/section&gt;
+            &lt;form method=&quot;dialog&quot;&gt;
+              &lt;button type=&quot;submit&quot; autofocus&gt;Cerrar ficha&lt;/button&gt;
+            &lt;/form&gt;
+          &lt;/dialog&gt;
+        &lt;/article&gt;
+
+        &lt;article id=&quot;cultura&quot; data-lugar=&quot;museo-del-valle&quot; data-categoria=&quot;cultura&quot;
+                 data-subcategoria=&quot;museo&quot; data-zona=&quot;centro&quot; data-etiquetas=&quot;patio familiar artesania&quot;&gt;
+          &lt;div data-portada hidden&gt;&lt;/div&gt;
+          &lt;h3&gt;Museo del Valle&lt;/h3&gt;
+          &lt;p&gt;Cultura · Museo · Zona Centro&lt;/p&gt;
+          &lt;p&gt;Conoce las técnicas de las alfareras del valle.&lt;/p&gt;
+          &lt;p&gt;&lt;small&gt;Patio · En familia · Artesanía&lt;/small&gt;&lt;/p&gt;
+          &lt;button type=&quot;button&quot; commandfor=&quot;ficha-museo-del-valle&quot; command=&quot;show-modal&quot;
+                  aria-label=&quot;Ver ficha de Museo del Valle&quot;&gt;Ver ficha&lt;/button&gt;
+
+          &lt;dialog id=&quot;ficha-museo-del-valle&quot; aria-labelledby=&quot;titulo-museo-del-valle&quot;&gt;
+            &lt;h4 id=&quot;titulo-museo-del-valle&quot;&gt;Museo del Valle&lt;/h4&gt;
+            &lt;div data-galeria hidden&gt;&lt;/div&gt;
+            &lt;p&gt;La visita comienza con una colección de vasijas y termina en el patio, donde se modela la arcilla.&lt;/p&gt;
+            &lt;p&gt;&lt;strong&gt;Ubicación de ejemplo&lt;/strong&gt; · Zona Centro, Cochabamba. Calle del Cántaro, frente a la plazuela de la Arcilla.&lt;/p&gt;
+            &lt;section data-resenas&gt;
+              &lt;h5&gt;Calificación y comentarios&lt;/h5&gt;
+              &lt;p data-promedio&gt;Sin calificaciones&lt;/p&gt;
+              &lt;p data-sin-resenas&gt;Todavía no hay comentarios.&lt;/p&gt;
+              &lt;ul data-comentarios&gt;&lt;/ul&gt;
+            &lt;/section&gt;
+            &lt;form method=&quot;dialog&quot;&gt;
+              &lt;button type=&quot;submit&quot; autofocus&gt;Cerrar ficha&lt;/button&gt;
+            &lt;/form&gt;
+          &lt;/dialog&gt;
+        &lt;/article&gt;
+
+        &lt;article id=&quot;museo-de-la-memoria-barrial&quot; data-lugar=&quot;museo-de-la-memoria-barrial&quot; data-categoria=&quot;cultura&quot;
+                 data-subcategoria=&quot;museo&quot; data-zona=&quot;oeste&quot; data-etiquetas=&quot;gratis familiar&quot;&gt;
+          &lt;div data-portada hidden&gt;&lt;/div&gt;
+          &lt;h3&gt;Museo de la Memoria Barrial&lt;/h3&gt;
+          &lt;p&gt;Cultura · Museo · Zona Oeste&lt;/p&gt;
+          &lt;p&gt;Explora la historia de los barrios a través de fotografías y relatos.&lt;/p&gt;
+          &lt;p&gt;&lt;small&gt;Entrada libre · En familia&lt;/small&gt;&lt;/p&gt;
+          &lt;button type=&quot;button&quot; commandfor=&quot;ficha-museo-de-la-memoria-barrial&quot; command=&quot;show-modal&quot;
+                  aria-label=&quot;Ver ficha de Museo de la Memoria Barrial&quot;&gt;Ver ficha&lt;/button&gt;
+
+          &lt;dialog id=&quot;ficha-museo-de-la-memoria-barrial&quot; aria-labelledby=&quot;titulo-museo-de-la-memoria-barrial&quot;&gt;
+            &lt;h4 id=&quot;titulo-museo-de-la-memoria-barrial&quot;&gt;Museo de la Memoria Barrial&lt;/h4&gt;
+            &lt;div data-galeria hidden&gt;&lt;/div&gt;
+            &lt;p&gt;En las salas se pueden comparar fotografías antiguas con vistas actuales de las mismas calles.&lt;/p&gt;
+            &lt;p&gt;&lt;strong&gt;Ubicación de ejemplo&lt;/strong&gt; · Zona Oeste, Cochabamba. Pasaje de la Estación, planta baja del centro vecinal.&lt;/p&gt;
+            &lt;section data-resenas&gt;
+              &lt;h5&gt;Calificación y comentarios&lt;/h5&gt;
+              &lt;p data-promedio&gt;Sin calificaciones&lt;/p&gt;
+              &lt;p data-sin-resenas&gt;Todavía no hay comentarios.&lt;/p&gt;
+              &lt;ul data-comentarios&gt;&lt;/ul&gt;
+            &lt;/section&gt;
+            &lt;form method=&quot;dialog&quot;&gt;
+              &lt;button type=&quot;submit&quot; autofocus&gt;Cerrar ficha&lt;/button&gt;
+            &lt;/form&gt;
+          &lt;/dialog&gt;
+        &lt;/article&gt;
+
+        &lt;article id=&quot;comercio&quot; data-lugar=&quot;feria-de-los-artesanos&quot; data-categoria=&quot;comercio&quot;
+                 data-subcategoria=&quot;feria&quot; data-zona=&quot;sur&quot; data-etiquetas=&quot;aire-libre artesania gratis&quot;&gt;
+          &lt;div data-portada hidden&gt;&lt;/div&gt;
+          &lt;h3&gt;Feria de los Artesanos&lt;/h3&gt;
+          &lt;p&gt;Comercio · Feria · Zona Sur&lt;/p&gt;
+          &lt;p&gt;Encuentra tejidos, cerámica y trabajos en cuero de productores locales.&lt;/p&gt;
+          &lt;p&gt;&lt;small&gt;Al aire libre · Artesanía · Entrada libre&lt;/small&gt;&lt;/p&gt;
+          &lt;button type=&quot;button&quot; commandfor=&quot;ficha-feria-de-los-artesanos&quot; command=&quot;show-modal&quot;
+                  aria-label=&quot;Ver ficha de Feria de los Artesanos&quot;&gt;Ver ficha&lt;/button&gt;
+
+          &lt;dialog id=&quot;ficha-feria-de-los-artesanos&quot; aria-labelledby=&quot;titulo-feria-de-los-artesanos&quot;&gt;
+            &lt;h4 id=&quot;titulo-feria-de-los-artesanos&quot;&gt;Feria de los Artesanos&lt;/h4&gt;
+            &lt;div data-galeria hidden&gt;&lt;/div&gt;
+            &lt;p&gt;Los puestos se agrupan por oficio. En el sector de tejidos se pueden conocer los materiales y las técnicas de cada pieza.&lt;/p&gt;
+            &lt;p&gt;&lt;strong&gt;Ubicación de ejemplo&lt;/strong&gt; · Zona Sur, Cochabamba. Plazuela del Telar, ingreso por la calle de los Tejedores.&lt;/p&gt;
+            &lt;section data-resenas&gt;
+              &lt;h5&gt;Calificación y comentarios&lt;/h5&gt;
+              &lt;p data-promedio&gt;Sin calificaciones&lt;/p&gt;
+              &lt;p data-sin-resenas&gt;Todavía no hay comentarios.&lt;/p&gt;
+              &lt;ul data-comentarios&gt;&lt;/ul&gt;
+            &lt;/section&gt;
+            &lt;form method=&quot;dialog&quot;&gt;
+              &lt;button type=&quot;submit&quot; autofocus&gt;Cerrar ficha&lt;/button&gt;
+            &lt;/form&gt;
+          &lt;/dialog&gt;
+        &lt;/article&gt;
+
+        &lt;article id=&quot;deporte&quot; data-lugar=&quot;circuito-de-los-molles&quot; data-categoria=&quot;deporte&quot;
+                 data-subcategoria=&quot;circuito-deportivo&quot; data-zona=&quot;este&quot; data-etiquetas=&quot;aire-libre familiar gratis&quot;&gt;
+          &lt;div data-portada hidden&gt;&lt;/div&gt;
+          &lt;h3&gt;Circuito de los Molles&lt;/h3&gt;
+          &lt;p&gt;Deporte · Circuito deportivo · Zona Este&lt;/p&gt;
+          &lt;p&gt;Sal a caminar o correr entre molles y áreas de descanso.&lt;/p&gt;
+          &lt;p&gt;&lt;small&gt;Al aire libre · En familia · Entrada libre&lt;/small&gt;&lt;/p&gt;
+          &lt;button type=&quot;button&quot; commandfor=&quot;ficha-circuito-de-los-molles&quot; command=&quot;show-modal&quot;
+                  aria-label=&quot;Ver ficha de Circuito de los Molles&quot;&gt;Ver ficha&lt;/button&gt;
+
+          &lt;dialog id=&quot;ficha-circuito-de-los-molles&quot; aria-labelledby=&quot;titulo-circuito-de-los-molles&quot;&gt;
+            &lt;h4 id=&quot;titulo-circuito-de-los-molles&quot;&gt;Circuito de los Molles&lt;/h4&gt;
+            &lt;div data-galeria hidden&gt;&lt;/div&gt;
+            &lt;p&gt;El circuito tiene un tramo corto para caminatas en familia y otro más largo para correr.&lt;/p&gt;
+            &lt;p&gt;&lt;strong&gt;Ubicación de ejemplo&lt;/strong&gt; · Zona Este, Cochabamba. Parque de los Molles, acceso por el lado este.&lt;/p&gt;
+            &lt;section data-resenas&gt;
+              &lt;h5&gt;Calificación y comentarios&lt;/h5&gt;
+              &lt;p data-promedio&gt;Sin calificaciones&lt;/p&gt;
+              &lt;p data-sin-resenas&gt;Todavía no hay comentarios.&lt;/p&gt;
+              &lt;ul data-comentarios&gt;&lt;/ul&gt;
+            &lt;/section&gt;
+            &lt;form method=&quot;dialog&quot;&gt;
+              &lt;button type=&quot;submit&quot; autofocus&gt;Cerrar ficha&lt;/button&gt;
+            &lt;/form&gt;
+          &lt;/dialog&gt;
+        &lt;/article&gt;
+
+        &lt;article id=&quot;servicios&quot; data-lugar=&quot;punto-de-orientacion-del-valle&quot; data-categoria=&quot;servicios&quot;
+                 data-subcategoria=&quot;punto-de-informacion&quot; data-zona=&quot;centro&quot; data-etiquetas=&quot;gratis&quot;&gt;
+          &lt;div data-portada hidden&gt;&lt;/div&gt;
+          &lt;h3&gt;Punto de Orientación del Valle&lt;/h3&gt;
+          &lt;p&gt;Servicios · Punto de información · Zona Centro&lt;/p&gt;
+          &lt;p&gt;Planifica un recorrido por los barrios de Cochabamba.&lt;/p&gt;
+          &lt;p&gt;&lt;small&gt;Entrada libre&lt;/small&gt;&lt;/p&gt;
+          &lt;button type=&quot;button&quot; commandfor=&quot;ficha-punto-de-orientacion-del-valle&quot; command=&quot;show-modal&quot;
+                  aria-label=&quot;Ver ficha de Punto de Orientación del Valle&quot;&gt;Ver ficha&lt;/button&gt;
+
+          &lt;dialog id=&quot;ficha-punto-de-orientacion-del-valle&quot; aria-labelledby=&quot;titulo-punto-de-orientacion-del-valle&quot;&gt;
+            &lt;h4 id=&quot;titulo-punto-de-orientacion-del-valle&quot;&gt;Punto de Orientación del Valle&lt;/h4&gt;
+            &lt;div data-galeria hidden&gt;&lt;/div&gt;
+            &lt;p&gt;Consulta mapas de recorridos a pie y combina paradas culturales y gastronómicas en el mismo barrio.&lt;/p&gt;
+            &lt;p&gt;&lt;strong&gt;Ubicación de ejemplo&lt;/strong&gt; · Zona Centro, Cochabamba. Galería del Valle, junto al ingreso principal.&lt;/p&gt;
+            &lt;section data-resenas&gt;
+              &lt;h5&gt;Calificación y comentarios&lt;/h5&gt;
+              &lt;p data-promedio&gt;Sin calificaciones&lt;/p&gt;
+              &lt;p data-sin-resenas&gt;Todavía no hay comentarios.&lt;/p&gt;
+              &lt;ul data-comentarios&gt;&lt;/ul&gt;
+            &lt;/section&gt;
+            &lt;form method=&quot;dialog&quot;&gt;
+              &lt;button type=&quot;submit&quot; autofocus&gt;Cerrar ficha&lt;/button&gt;
+            &lt;/form&gt;
+          &lt;/dialog&gt;
+        &lt;/article&gt;
+      &lt;/div&gt;
+      &lt;p&gt;&lt;a href=&quot;#filtros&quot;&gt;Volver a los filtros&lt;/a&gt;&lt;/p&gt;
+    &lt;/section&gt;
+
+    &lt;!-- RF06 y RF07: habilitar el envío al integrar el almacenamiento de propuestas pendientes. --&gt;
+    &lt;section id=&quot;proponer&quot; aria-labelledby=&quot;titulo-proponer&quot;&gt;
+      &lt;h2 id=&quot;titulo-proponer&quot;&gt;Proponer un lugar&lt;/h2&gt;
+      &lt;p id=&quot;aviso-propuesta&quot;&gt;Completa los campos obligatorios marcados con *. Esta versión todavía no guarda ni envía datos.&lt;/p&gt;
+      &lt;form id=&quot;form-lugar&quot; method=&quot;post&quot; aria-describedby=&quot;aviso-propuesta&quot;&gt;
+        &lt;fieldset&gt;
+          &lt;legend&gt;Datos del lugar&lt;/legend&gt;
+          &lt;p&gt;
+            &lt;label for=&quot;nombre-lugar&quot;&gt;Nombre *&lt;/label&gt;
+            &lt;input id=&quot;nombre-lugar&quot; name=&quot;nombre&quot; required maxlength=&quot;100&quot;&gt;
+          &lt;/p&gt;
+          &lt;p&gt;
+            &lt;label for=&quot;tipo-lugar&quot;&gt;Categoría y subcategoría *&lt;/label&gt;
+            &lt;select id=&quot;tipo-lugar&quot; name=&quot;subcategoria&quot; required&gt;
+              &lt;option value=&quot;&quot;&gt;Elige una opción&lt;/option&gt;
+              &lt;optgroup label=&quot;Gastronomía&quot; data-categoria=&quot;gastronomia&quot;&gt;
+                &lt;option value=&quot;comida-tradicional&quot;&gt;Comida tradicional&lt;/option&gt;
+                &lt;option value=&quot;cafeteria&quot;&gt;Cafetería&lt;/option&gt;
+              &lt;/optgroup&gt;
+              &lt;optgroup label=&quot;Turismo&quot; data-categoria=&quot;turismo&quot;&gt;
+                &lt;option value=&quot;mirador&quot;&gt;Mirador&lt;/option&gt;
+                &lt;option value=&quot;parque&quot;&gt;Parque&lt;/option&gt;
+              &lt;/optgroup&gt;
+              &lt;optgroup label=&quot;Cultura&quot; data-categoria=&quot;cultura&quot;&gt;
+                &lt;option value=&quot;museo&quot;&gt;Museo&lt;/option&gt;
+                &lt;option value=&quot;teatro&quot;&gt;Teatro&lt;/option&gt;
+              &lt;/optgroup&gt;
+              &lt;optgroup label=&quot;Comercio&quot; data-categoria=&quot;comercio&quot;&gt;
+                &lt;option value=&quot;feria&quot;&gt;Feria&lt;/option&gt;
+                &lt;option value=&quot;mercado&quot;&gt;Mercado&lt;/option&gt;
+              &lt;/optgroup&gt;
+              &lt;optgroup label=&quot;Deporte&quot; data-categoria=&quot;deporte&quot;&gt;
+                &lt;option value=&quot;circuito-deportivo&quot;&gt;Circuito deportivo&lt;/option&gt;
+                &lt;option value=&quot;cancha&quot;&gt;Cancha&lt;/option&gt;
+              &lt;/optgroup&gt;
+              &lt;optgroup label=&quot;Servicios&quot; data-categoria=&quot;servicios&quot;&gt;
+                &lt;option value=&quot;punto-de-informacion&quot;&gt;Punto de información&lt;/option&gt;
+                &lt;option value=&quot;alquiler-de-bicicletas&quot;&gt;Alquiler de bicicletas&lt;/option&gt;
+              &lt;/optgroup&gt;
+            &lt;/select&gt;
+          &lt;/p&gt;
+          &lt;p&gt;
+            &lt;label for=&quot;descripcion-lugar&quot;&gt;¿Qué se puede hacer allí? *&lt;/label&gt;&lt;br&gt;
+            &lt;textarea id=&quot;descripcion-lugar&quot; name=&quot;descripcion&quot; rows=&quot;4&quot; cols=&quot;26&quot; maxlength=&quot;800&quot; required&gt;&lt;/textarea&gt;
+          &lt;/p&gt;
+          &lt;fieldset&gt;
+            &lt;legend&gt;Etiquetas del lugar&lt;/legend&gt;
+            &lt;label&gt;&lt;input type=&quot;checkbox&quot; name=&quot;etiquetas&quot; value=&quot;patio&quot;&gt; Patio&lt;/label&gt;
+            &lt;label&gt;&lt;input type=&quot;checkbox&quot; name=&quot;etiquetas&quot; value=&quot;aire-libre&quot;&gt; Al aire libre&lt;/label&gt;
+            &lt;label&gt;&lt;input type=&quot;checkbox&quot; name=&quot;etiquetas&quot; value=&quot;familiar&quot;&gt; En familia&lt;/label&gt;
+            &lt;label&gt;&lt;input type=&quot;checkbox&quot; name=&quot;etiquetas&quot; value=&quot;gratis&quot;&gt; Entrada libre&lt;/label&gt;
+            &lt;label&gt;&lt;input type=&quot;checkbox&quot; name=&quot;etiquetas&quot; value=&quot;artesania&quot;&gt; Artesanía&lt;/label&gt;
+          &lt;/fieldset&gt;
+        &lt;/fieldset&gt;
+        &lt;fieldset&gt;
+          &lt;legend&gt;Ubicación y fuente&lt;/legend&gt;
+          &lt;p&gt;
+            &lt;label for=&quot;zona-lugar&quot;&gt;Zona de Cochabamba *&lt;/label&gt;
+            &lt;select id=&quot;zona-lugar&quot; name=&quot;zona&quot; required&gt;
+              &lt;option value=&quot;&quot;&gt;Elige una zona&lt;/option&gt;
+              &lt;option value=&quot;centro&quot;&gt;Centro&lt;/option&gt;
+              &lt;option value=&quot;norte&quot;&gt;Norte&lt;/option&gt;
+              &lt;option value=&quot;sur&quot;&gt;Sur&lt;/option&gt;
+              &lt;option value=&quot;este&quot;&gt;Este&lt;/option&gt;
+              &lt;option value=&quot;oeste&quot;&gt;Oeste&lt;/option&gt;
+            &lt;/select&gt;
+          &lt;/p&gt;
+          &lt;p&gt;
+            &lt;label for=&quot;direccion-lugar&quot;&gt;Dirección y referencias *&lt;/label&gt;
+            &lt;input id=&quot;direccion-lugar&quot; name=&quot;direccion&quot; maxlength=&quot;200&quot; required&gt;
+          &lt;/p&gt;
+          &lt;p&gt;
+            &lt;label for=&quot;fuente-lugar&quot;&gt;Fuente de la información *&lt;/label&gt;
+            &lt;input id=&quot;fuente-lugar&quot; name=&quot;fuente&quot; placeholder=&quot;Enlace o referencia&quot; maxlength=&quot;500&quot; required&gt;
+          &lt;/p&gt;
+          &lt;p&gt;
+            &lt;label for=&quot;foto-lugar&quot;&gt;Enlace a una foto autorizada (opcional)&lt;/label&gt;
+            &lt;input type=&quot;url&quot; id=&quot;foto-lugar&quot; name=&quot;foto&quot; placeholder=&quot;https://&quot;&gt;
+          &lt;/p&gt;
+        &lt;/fieldset&gt;
+        &lt;p&gt;
+          &lt;button type=&quot;submit&quot; disabled&gt;Enviar a revisión&lt;/button&gt;
+          &lt;button type=&quot;reset&quot;&gt;Limpiar formulario&lt;/button&gt;
+        &lt;/p&gt;
+        &lt;p id=&quot;estado-propuesta&quot; role=&quot;status&quot;&gt;&lt;/p&gt;
+      &lt;/form&gt;
+      &lt;ul id=&quot;propuestas&quot;&gt;&lt;/ul&gt;
+    &lt;/section&gt;
+
+    &lt;!-- RF04: insertar la galería solo si hay fotos. Añadir la imagen con su texto alternativo
+         y mostrar los controles únicamente cuando haya más de una foto. --&gt;
+    &lt;template id=&quot;plantilla-galeria&quot;&gt;
+      &lt;figure&gt;
+        &lt;div data-foto&gt;&lt;/div&gt;
+        &lt;figcaption data-pie&gt;&lt;/figcaption&gt;
+      &lt;/figure&gt;
+      &lt;div data-controles hidden&gt;
+        &lt;button type=&quot;button&quot; data-accion=&quot;anterior&quot; aria-label=&quot;Foto anterior&quot;&gt;←&lt;/button&gt;
+        &lt;output data-posicion&gt;&lt;/output&gt;
+        &lt;button type=&quot;button&quot; data-accion=&quot;siguiente&quot; aria-label=&quot;Foto siguiente&quot;&gt;→&lt;/button&gt;
+      &lt;/div&gt;
+    &lt;/template&gt;
+
+    &lt;!-- RF05 y RF08: insertar en la ficha correspondiente. Solo las reseñas publicadas
+         deben aparecer en la lista y contar para el promedio. --&gt;
+    &lt;template id=&quot;plantilla-resena&quot;&gt;
+      &lt;form method=&quot;post&quot; data-form-resena&gt;
+        &lt;input type=&quot;hidden&quot; name=&quot;lugar&quot;&gt;
+        &lt;fieldset&gt;
+          &lt;legend&gt;Comparte tu experiencia&lt;/legend&gt;
+          &lt;label&gt;Calificación
+            &lt;select name=&quot;calificacion&quot; required&gt;
+              &lt;option value=&quot;&quot;&gt;Elige una puntuación&lt;/option&gt;
+              &lt;option value=&quot;1&quot;&gt;1 de 5&lt;/option&gt;
+              &lt;option value=&quot;2&quot;&gt;2 de 5&lt;/option&gt;
+              &lt;option value=&quot;3&quot;&gt;3 de 5&lt;/option&gt;
+              &lt;option value=&quot;4&quot;&gt;4 de 5&lt;/option&gt;
+              &lt;option value=&quot;5&quot;&gt;5 de 5&lt;/option&gt;
+            &lt;/select&gt;
+          &lt;/label&gt;
+          &lt;p&gt;
+            &lt;label&gt;Comentario&lt;br&gt;
+              &lt;textarea name=&quot;comentario&quot; rows=&quot;3&quot; maxlength=&quot;500&quot; required&gt;&lt;/textarea&gt;
+            &lt;/label&gt;
+          &lt;/p&gt;
+          &lt;button type=&quot;submit&quot; disabled&gt;Enviar reseña a revisión&lt;/button&gt;
+        &lt;/fieldset&gt;
+      &lt;/form&gt;
+    &lt;/template&gt;
+  &lt;/main&gt;
+
+  &lt;footer&gt;
+    &lt;p&gt;&lt;a href=&quot;#inicio&quot;&gt;Volver al inicio&lt;/a&gt;&lt;/p&gt;
+    &lt;small&gt;Descubre Cochabamba · Proyecto académico de Diseño Web II · Grupo 3&lt;/small&gt;
+  &lt;/footer&gt;
+  &lt;script src=&quot;https://code.jquery.com/jquery-3.7.1.min.js&quot;&gt;&lt;/script&gt;
+  &lt;script src=&quot;js/app.js&quot;&gt;&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+</pre>
+<h2 style="page-break-before:always">C. css/estilos.css</h2><pre>/* Estilos básicos de Descubre Cochabamba */
+
+/* Para que los elementos con &quot;hidden&quot; realmente se oculten */
+[hidden] {
+  display: none;
+}
+
+/* Todo el sitio */
+body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  color: #002b11;
+  line-height: 1.5;
+}
+
+a {
+  color: #007a30;
+}
+
+/* Cabecera */
+header {
+  background-color: #002b11;
+  color: white;
+  padding: 20px;
+}
+
+header a {
+  color: white;
+  margin-right: 10px;
+}
+
+header h1 {
+  margin: 0;
+}
+
+/* Contenido principal */
+main {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+section {
+  margin-bottom: 30px;
+}
+
+/* Formularios */
+form {
+  background-color: #f4f7f5;
+  padding: 15px;
+  border: 1px solid #cccccc;
+  border-radius: 8px;
+}
+
+label {
+  display: block;
+  margin-bottom: 10px;
+}
+
+input,
+select,
+textarea {
+  padding: 6px;
+  font-size: 1rem;
+}
+
+fieldset {
+  border: 1px solid #cccccc;
+  margin-bottom: 10px;
+}
+
+/* Botones */
+button {
+  background-color: #00eb5b;
+  color: #002b11;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 20px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+button:hover {
+  background-color: #00c94d;
+}
+
+button:disabled {
+  background-color: #cccccc;
+  cursor: not-allowed;
+}
+
+/* Tarjetas de lugares */
+#lista-lugares {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+article {
+  width: 300px;
+  border: 1px solid #cccccc;
+  border-radius: 8px;
+  padding: 15px;
+}
+
+/* Ventana de la ficha */
+dialog {
+  max-width: 500px;
+  border-radius: 8px;
+}
+
+/* Pie de página */
+footer {
+  background-color: #002b11;
+  color: white;
+  padding: 20px;
+  text-align: center;
+}
+
+footer a {
+  color: white;
+}
+</pre>
+</body></html>
