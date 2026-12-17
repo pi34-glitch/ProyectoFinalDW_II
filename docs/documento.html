@@ -12,7 +12,53 @@ p { text-align: justify; margin: 6px 0; }
 table { border-collapse: collapse; width: 100%; margin: 8px 0; font-size: 10.5pt; line-height: 1.3; }
 th, td { border: 1px solid #444; padding: 4px 6px; vertical-align: top; text-align: left; }
 th { background: #e8e8e8; }
-pre { font-family: "DejaVu Sans Mono", monospace; font-size: 7.3pt; line-height: 1.25; white-space: pre-wrap; word-break: break-word; border: 1px solid #bbb; background: #f6f6f6; padding: 6px; }
+pre { margin:0; font-family: "DejaVu Sans Mono", monospace; font-size: 7.3pt; line-height: 1.25; white-space: pre-wrap; word-break: break-word; border: 1px solid #bbb; background: #f6f6f6; padding: 6px; }
+.hl { border: 1px solid #c8c8c8; background: #ffffff; padding: 6px 8px; border-radius: 4px; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.hl pre { border: none; background: none; padding: 0; }
+.hl .linenos { color: #237893; padding-right: 10px; user-select: none; }
+pre { line-height: 125%; }
+td.linenos .normal { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+span.linenos { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+td.linenos .special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+.hl .hll { background-color: #ffffcc }
+.hl .c { color: #008000 } /* Comment */
+.hl .err { border: 1px solid #F00 } /* Error */
+.hl .k { color: #00F } /* Keyword */
+.hl .ch { color: #008000 } /* Comment.Hashbang */
+.hl .cm { color: #008000 } /* Comment.Multiline */
+.hl .cp { color: #00F } /* Comment.Preproc */
+.hl .cpf { color: #008000 } /* Comment.PreprocFile */
+.hl .c1 { color: #008000 } /* Comment.Single */
+.hl .cs { color: #008000 } /* Comment.Special */
+.hl .ge { font-style: italic } /* Generic.Emph */
+.hl .ges { font-weight: bold; font-style: italic } /* Generic.EmphStrong */
+.hl .gh { font-weight: bold } /* Generic.Heading */
+.hl .gp { font-weight: bold } /* Generic.Prompt */
+.hl .gs { font-weight: bold } /* Generic.Strong */
+.hl .gu { font-weight: bold } /* Generic.Subheading */
+.hl .kc { color: #00F } /* Keyword.Constant */
+.hl .kd { color: #00F } /* Keyword.Declaration */
+.hl .kn { color: #00F } /* Keyword.Namespace */
+.hl .kp { color: #00F } /* Keyword.Pseudo */
+.hl .kr { color: #00F } /* Keyword.Reserved */
+.hl .kt { color: #2B91AF } /* Keyword.Type */
+.hl .s { color: #A31515 } /* Literal.String */
+.hl .nc { color: #2B91AF } /* Name.Class */
+.hl .ow { color: #00F } /* Operator.Word */
+.hl .sa { color: #A31515 } /* Literal.String.Affix */
+.hl .sb { color: #A31515 } /* Literal.String.Backtick */
+.hl .sc { color: #A31515 } /* Literal.String.Char */
+.hl .dl { color: #A31515 } /* Literal.String.Delimiter */
+.hl .sd { color: #A31515 } /* Literal.String.Doc */
+.hl .s2 { color: #A31515 } /* Literal.String.Double */
+.hl .se { color: #A31515 } /* Literal.String.Escape */
+.hl .sh { color: #A31515 } /* Literal.String.Heredoc */
+.hl .si { color: #A31515 } /* Literal.String.Interpol */
+.hl .sx { color: #A31515 } /* Literal.String.Other */
+.hl .sr { color: #A31515 } /* Literal.String.Regex */
+.hl .s1 { color: #A31515 } /* Literal.String.Single */
+.hl .ss { color: #A31515 } /* Literal.String.Symbol */
 code { font-family: monospace; font-size: 10.5pt; }
 figure { margin: 10px 0; text-align: center; page-break-inside: avoid; }
 figure img { width: 13.5cm; border: 1px solid #888; }
@@ -73,675 +119,678 @@ figcaption { margin-bottom: 4px; font-size: 11pt; }
 <table><tr><th>N.º</th><th>Prueba</th><th>Resultado obtenido</th><th>Estado</th></tr><tr><td>1</td><td>Cargar la página con jQuery</td><td>jQuery cargado correctamente (typeof $ = function)</td><td>Correcto</td></tr><tr><td>2</td><td>Total de lugares al iniciar</td><td>7 lugares</td><td>Correcto</td></tr><tr><td>3</td><td>Buscar “museo”</td><td>2 lugares | visibles: 2</td><td>Correcto</td></tr><tr><td>4</td><td>Limpiar filtros</td><td>7 lugares</td><td>Correcto</td></tr><tr><td>5</td><td>Categoría Cultura + zona Centro</td><td>1 lugar</td><td>Correcto</td></tr><tr><td>6</td><td>Buscar “zzz” (sin resultados)</td><td>0 lugares | mensaje visible: true</td><td>Correcto</td></tr><tr><td>7</td><td>Restablecer tras no tener resultados</td><td>7 lugares</td><td>Correcto</td></tr><tr><td>8</td><td>Pasar el mouse sobre una tarjeta</td><td>Color de fondo rgb(227, 252, 236)</td><td>Correcto</td></tr><tr><td>9</td><td>Escribir en la descripción</td><td>Contador: 33 / 800</td><td>Correcto</td></tr><tr><td>10</td><td>Enviar una propuesta</td><td>¡Gracias! Tu propuesta "Parque de la Familia" fue enviada a revisión.; 1 -> Propuesta enviada: Parque de la Familia</td><td>Correcto</td></tr><tr><td>11</td><td>Contador tras enviar</td><td>0 / 800</td><td>Correcto</td></tr></table>
 
 <h1 class="seccion">Anexo. Código completo del proyecto</h1>
-<h2>A. js/app.js (jQuery)</h2><pre>// jQuery básico - Descubre Cochabamba
-// $(function () {...}) espera a que la página termine de cargar.
-$(function () {
+<h2>A. js/app.js (jQuery)</h2><div class="hl"><pre><span></span><span class="linenos"> 1</span><span class="c1">// jQuery básico - Descubre Cochabamba</span>
+<span class="linenos"> 2</span><span class="c1">// $(function () {...}) espera a que la página termine de cargar.</span>
+<span class="linenos"> 3</span><span class="nx">$</span><span class="p">(</span><span class="kd">function</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="linenos"> 4</span>
+<span class="linenos"> 5</span><span class="w">  </span><span class="c1">// ============================================================</span>
+<span class="linenos"> 6</span><span class="w">  </span><span class="c1">// 1. FILTRAR LOS LUGARES (DOM + eventos + efectos)</span>
+<span class="linenos"> 7</span><span class="w">  </span><span class="c1">// ============================================================</span>
+<span class="linenos"> 8</span><span class="w">  </span><span class="kd">function</span><span class="w"> </span><span class="nx">filtrar</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="linenos"> 9</span><span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="nx">texto</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">$</span><span class="p">(</span><span class="s2">&quot;#busqueda&quot;</span><span class="p">).</span><span class="nx">val</span><span class="p">().</span><span class="nx">toLowerCase</span><span class="p">();</span><span class="w">   </span><span class="c1">// lo que escribió el usuario</span>
+<span class="linenos">10</span><span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="nx">categoria</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">$</span><span class="p">(</span><span class="s2">&quot;#categoria&quot;</span><span class="p">).</span><span class="nx">val</span><span class="p">();</span><span class="w">            </span><span class="c1">// categoría elegida</span>
+<span class="linenos">11</span><span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="nx">zona</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">$</span><span class="p">(</span><span class="s2">&quot;#zona&quot;</span><span class="p">).</span><span class="nx">val</span><span class="p">();</span><span class="w">                      </span><span class="c1">// zona elegida</span>
+<span class="linenos">12</span><span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="nx">total</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0</span><span class="p">;</span>
+<span class="linenos">13</span>
+<span class="linenos">14</span><span class="w">    </span><span class="c1">// Recorremos cada tarjeta (article) del catálogo</span>
+<span class="linenos">15</span><span class="w">    </span><span class="nx">$</span><span class="p">(</span><span class="s2">&quot;#lista-lugares article&quot;</span><span class="p">).</span><span class="nx">each</span><span class="p">(</span><span class="kd">function</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="linenos">16</span><span class="w">      </span><span class="kd">let</span><span class="w"> </span><span class="nx">nombre</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">$</span><span class="p">(</span><span class="k">this</span><span class="p">).</span><span class="nx">find</span><span class="p">(</span><span class="s2">&quot;h3&quot;</span><span class="p">).</span><span class="nx">text</span><span class="p">().</span><span class="nx">toLowerCase</span><span class="p">();</span>
+<span class="linenos">17</span><span class="w">      </span><span class="kd">let</span><span class="w"> </span><span class="nx">coincide</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">nombre</span><span class="p">.</span><span class="nx">includes</span><span class="p">(</span><span class="nx">texto</span><span class="p">);</span>
+<span class="linenos">18</span>
+<span class="linenos">19</span><span class="w">      </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nx">categoria</span><span class="w"> </span><span class="o">!==</span><span class="w"> </span><span class="s2">&quot;&quot;</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nx">$</span><span class="p">(</span><span class="k">this</span><span class="p">).</span><span class="nx">data</span><span class="p">(</span><span class="s2">&quot;categoria&quot;</span><span class="p">)</span><span class="w"> </span><span class="o">!==</span><span class="w"> </span><span class="nx">categoria</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="linenos">20</span><span class="w">        </span><span class="nx">coincide</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">false</span><span class="p">;</span>
+<span class="linenos">21</span><span class="w">      </span><span class="p">}</span>
+<span class="linenos">22</span><span class="w">      </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nx">zona</span><span class="w"> </span><span class="o">!==</span><span class="w"> </span><span class="s2">&quot;&quot;</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nx">$</span><span class="p">(</span><span class="k">this</span><span class="p">).</span><span class="nx">data</span><span class="p">(</span><span class="s2">&quot;zona&quot;</span><span class="p">)</span><span class="w"> </span><span class="o">!==</span><span class="w"> </span><span class="nx">zona</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="linenos">23</span><span class="w">        </span><span class="nx">coincide</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">false</span><span class="p">;</span>
+<span class="linenos">24</span><span class="w">      </span><span class="p">}</span>
+<span class="linenos">25</span>
+<span class="linenos">26</span><span class="w">      </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nx">coincide</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="linenos">27</span><span class="w">        </span><span class="nx">$</span><span class="p">(</span><span class="k">this</span><span class="p">).</span><span class="nx">fadeIn</span><span class="p">(</span><span class="mf">300</span><span class="p">);</span><span class="w">    </span><span class="c1">// efecto: aparece suavemente</span>
+<span class="linenos">28</span><span class="w">        </span><span class="nx">total</span><span class="o">++</span><span class="p">;</span>
+<span class="linenos">29</span><span class="w">      </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span>
+<span class="linenos">30</span><span class="w">        </span><span class="nx">$</span><span class="p">(</span><span class="k">this</span><span class="p">).</span><span class="nx">fadeOut</span><span class="p">(</span><span class="mf">300</span><span class="p">);</span><span class="w">   </span><span class="c1">// efecto: desaparece suavemente</span>
+<span class="linenos">31</span><span class="w">      </span><span class="p">}</span>
+<span class="linenos">32</span><span class="w">    </span><span class="p">});</span>
+<span class="linenos">33</span>
+<span class="linenos">34</span><span class="w">    </span><span class="c1">// Actualizamos los textos de la página</span>
+<span class="linenos">35</span><span class="w">    </span><span class="nx">$</span><span class="p">(</span><span class="s2">&quot;#resultados&quot;</span><span class="p">).</span><span class="nx">text</span><span class="p">(</span><span class="nx">total</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="mf">1</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="s2">&quot;1 lugar&quot;</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="nx">total</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s2">&quot; lugares&quot;</span><span class="p">);</span>
+<span class="linenos">36</span><span class="w">    </span><span class="nx">$</span><span class="p">(</span><span class="s2">&quot;#sin-resultados&quot;</span><span class="p">).</span><span class="nx">prop</span><span class="p">(</span><span class="s2">&quot;hidden&quot;</span><span class="p">,</span><span class="w"> </span><span class="nx">total</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mf">0</span><span class="p">);</span>
+<span class="linenos">37</span><span class="w">  </span><span class="p">}</span>
+<span class="linenos">38</span>
+<span class="linenos">39</span><span class="w">  </span><span class="c1">// Eventos: se filtra al escribir, al cambiar un select o al enviar el formulario</span>
+<span class="linenos">40</span><span class="w">  </span><span class="nx">$</span><span class="p">(</span><span class="s2">&quot;#busqueda&quot;</span><span class="p">).</span><span class="nx">keyup</span><span class="p">(</span><span class="nx">filtrar</span><span class="p">);</span>
+<span class="linenos">41</span><span class="w">  </span><span class="nx">$</span><span class="p">(</span><span class="s2">&quot;#categoria&quot;</span><span class="p">).</span><span class="nx">change</span><span class="p">(</span><span class="nx">filtrar</span><span class="p">);</span>
+<span class="linenos">42</span><span class="w">  </span><span class="nx">$</span><span class="p">(</span><span class="s2">&quot;#zona&quot;</span><span class="p">).</span><span class="nx">change</span><span class="p">(</span><span class="nx">filtrar</span><span class="p">);</span>
+<span class="linenos">43</span>
+<span class="linenos">44</span><span class="w">  </span><span class="nx">$</span><span class="p">(</span><span class="s2">&quot;#aplicar-filtros&quot;</span><span class="p">).</span><span class="nx">prop</span><span class="p">(</span><span class="s2">&quot;disabled&quot;</span><span class="p">,</span><span class="w"> </span><span class="kc">false</span><span class="p">);</span><span class="w">   </span><span class="c1">// el botón venía desactivado</span>
+<span class="linenos">45</span><span class="w">  </span><span class="nx">$</span><span class="p">(</span><span class="s2">&quot;#form-filtros&quot;</span><span class="p">).</span><span class="nx">submit</span><span class="p">(</span><span class="kd">function</span><span class="w"> </span><span class="p">(</span><span class="nx">evento</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="linenos">46</span><span class="w">    </span><span class="nx">evento</span><span class="p">.</span><span class="nx">preventDefault</span><span class="p">();</span><span class="w">    </span><span class="c1">// evita que se recargue la página</span>
+<span class="linenos">47</span><span class="w">    </span><span class="nx">filtrar</span><span class="p">();</span>
+<span class="linenos">48</span><span class="w">  </span><span class="p">});</span>
+<span class="linenos">49</span>
+<span class="linenos">50</span><span class="w">  </span><span class="c1">// Al limpiar el formulario se vuelven a mostrar todos los lugares</span>
+<span class="linenos">51</span><span class="w">  </span><span class="nx">$</span><span class="p">(</span><span class="s2">&quot;#form-filtros&quot;</span><span class="p">).</span><span class="nx">on</span><span class="p">(</span><span class="s2">&quot;reset&quot;</span><span class="p">,</span><span class="w"> </span><span class="kd">function</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="linenos">52</span><span class="w">    </span><span class="nx">setTimeout</span><span class="p">(</span><span class="nx">filtrar</span><span class="p">,</span><span class="w"> </span><span class="mf">0</span><span class="p">);</span><span class="w">     </span><span class="c1">// esperamos a que se vacíen los campos</span>
+<span class="linenos">53</span><span class="w">  </span><span class="p">});</span>
+<span class="linenos">54</span>
+<span class="linenos">55</span><span class="w">  </span><span class="c1">// ============================================================</span>
+<span class="linenos">56</span><span class="w">  </span><span class="c1">// 2. TARJETAS: cambiar color al pasar el mouse</span>
+<span class="linenos">57</span><span class="w">  </span><span class="c1">// ============================================================</span>
+<span class="linenos">58</span><span class="w">  </span><span class="nx">$</span><span class="p">(</span><span class="s2">&quot;#lista-lugares article&quot;</span><span class="p">).</span><span class="nx">mouseenter</span><span class="p">(</span><span class="kd">function</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="linenos">59</span><span class="w">    </span><span class="nx">$</span><span class="p">(</span><span class="k">this</span><span class="p">).</span><span class="nx">css</span><span class="p">(</span><span class="s2">&quot;background-color&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;#e3fcec&quot;</span><span class="p">);</span>
+<span class="linenos">60</span><span class="w">  </span><span class="p">});</span>
+<span class="linenos">61</span><span class="w">  </span><span class="nx">$</span><span class="p">(</span><span class="s2">&quot;#lista-lugares article&quot;</span><span class="p">).</span><span class="nx">mouseleave</span><span class="p">(</span><span class="kd">function</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="linenos">62</span><span class="w">    </span><span class="nx">$</span><span class="p">(</span><span class="k">this</span><span class="p">).</span><span class="nx">css</span><span class="p">(</span><span class="s2">&quot;background-color&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;&quot;</span><span class="p">);</span>
+<span class="linenos">63</span><span class="w">  </span><span class="p">});</span>
+<span class="linenos">64</span>
+<span class="linenos">65</span><span class="w">  </span><span class="c1">// ============================================================</span>
+<span class="linenos">66</span><span class="w">  </span><span class="c1">// 3. FORMULARIO &quot;PROPONER UN LUGAR&quot;</span>
+<span class="linenos">67</span><span class="w">  </span><span class="c1">// ============================================================</span>
+<span class="linenos">68</span><span class="w">  </span><span class="nx">$</span><span class="p">(</span><span class="s2">&quot;#form-lugar button[type=submit]&quot;</span><span class="p">).</span><span class="nx">prop</span><span class="p">(</span><span class="s2">&quot;disabled&quot;</span><span class="p">,</span><span class="w"> </span><span class="kc">false</span><span class="p">);</span>
+<span class="linenos">69</span>
+<span class="linenos">70</span><span class="w">  </span><span class="c1">// Contador de letras: creamos un elemento nuevo debajo del textarea</span>
+<span class="linenos">71</span><span class="w">  </span><span class="nx">$</span><span class="p">(</span><span class="s2">&quot;#descripcion-lugar&quot;</span><span class="p">).</span><span class="nx">after</span><span class="p">(</span><span class="s2">&quot;&lt;small id=&#39;contador&#39;&gt;0 / 800&lt;/small&gt;&quot;</span><span class="p">);</span>
+<span class="linenos">72</span><span class="w">  </span><span class="nx">$</span><span class="p">(</span><span class="s2">&quot;#descripcion-lugar&quot;</span><span class="p">).</span><span class="nx">keyup</span><span class="p">(</span><span class="kd">function</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="linenos">73</span><span class="w">    </span><span class="nx">$</span><span class="p">(</span><span class="s2">&quot;#contador&quot;</span><span class="p">).</span><span class="nx">text</span><span class="p">(</span><span class="nx">$</span><span class="p">(</span><span class="k">this</span><span class="p">).</span><span class="nx">val</span><span class="p">().</span><span class="nx">length</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s2">&quot; / 800&quot;</span><span class="p">);</span>
+<span class="linenos">74</span><span class="w">  </span><span class="p">});</span>
+<span class="linenos">75</span>
+<span class="linenos">76</span><span class="w">  </span><span class="nx">$</span><span class="p">(</span><span class="s2">&quot;#form-lugar&quot;</span><span class="p">).</span><span class="nx">submit</span><span class="p">(</span><span class="kd">function</span><span class="w"> </span><span class="p">(</span><span class="nx">evento</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="linenos">77</span><span class="w">    </span><span class="nx">evento</span><span class="p">.</span><span class="nx">preventDefault</span><span class="p">();</span>
+<span class="linenos">78</span><span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="nx">nombre</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">$</span><span class="p">(</span><span class="s2">&quot;#nombre-lugar&quot;</span><span class="p">).</span><span class="nx">val</span><span class="p">();</span>
+<span class="linenos">79</span>
+<span class="linenos">80</span><span class="w">    </span><span class="c1">// Mensaje con efecto: primero se oculta, luego baja suavemente</span>
+<span class="linenos">81</span><span class="w">    </span><span class="nx">$</span><span class="p">(</span><span class="s2">&quot;#estado-propuesta&quot;</span><span class="p">)</span>
+<span class="linenos">82</span><span class="w">      </span><span class="p">.</span><span class="nx">hide</span><span class="p">()</span>
+<span class="linenos">83</span><span class="w">      </span><span class="p">.</span><span class="nx">text</span><span class="p">(</span><span class="s2">&quot;¡Gracias! Tu propuesta \&quot;&quot;</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nx">nombre</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s2">&quot;\&quot; fue enviada a revisión.&quot;</span><span class="p">)</span>
+<span class="linenos">84</span><span class="w">      </span><span class="p">.</span><span class="nx">slideDown</span><span class="p">(</span><span class="mf">400</span><span class="p">);</span>
+<span class="linenos">85</span>
+<span class="linenos">86</span><span class="w">    </span><span class="c1">// Agregamos el nombre a la lista de propuestas</span>
+<span class="linenos">87</span><span class="w">    </span><span class="nx">$</span><span class="p">(</span><span class="s2">&quot;#propuestas&quot;</span><span class="p">).</span><span class="nx">append</span><span class="p">(</span><span class="nx">$</span><span class="p">(</span><span class="s2">&quot;&lt;li&gt;&quot;</span><span class="p">).</span><span class="nx">text</span><span class="p">(</span><span class="s2">&quot;Propuesta enviada: &quot;</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nx">nombre</span><span class="p">));</span>
+<span class="linenos">88</span>
+<span class="linenos">89</span><span class="w">    </span><span class="k">this</span><span class="p">.</span><span class="nx">reset</span><span class="p">();</span><span class="w">                 </span><span class="c1">// vacía el formulario</span>
+<span class="linenos">90</span><span class="w">    </span><span class="nx">$</span><span class="p">(</span><span class="s2">&quot;#contador&quot;</span><span class="p">).</span><span class="nx">text</span><span class="p">(</span><span class="s2">&quot;0 / 800&quot;</span><span class="p">);</span>
+<span class="linenos">91</span><span class="w">  </span><span class="p">});</span>
+<span class="linenos">92</span>
+<span class="linenos">93</span><span class="p">});</span>
+</pre></div>
 
-  // ============================================================
-  // 1. FILTRAR LOS LUGARES (DOM + eventos + efectos)
-  // ============================================================
-  function filtrar() {
-    let texto = $(&quot;#busqueda&quot;).val().toLowerCase();   // lo que escribió el usuario
-    let categoria = $(&quot;#categoria&quot;).val();            // categoría elegida
-    let zona = $(&quot;#zona&quot;).val();                      // zona elegida
-    let total = 0;
+<h2 class="seccion" style="page-break-before:always">B. index.html</h2><div class="hl"><pre><span></span><span class="linenos">  1</span><span class="cp">&lt;!DOCTYPE html&gt;</span>
+<span class="linenos">  2</span><span class="p">&lt;</span><span class="nt">html</span> <span class="na">lang</span><span class="o">=</span><span class="s">&quot;es-BO&quot;</span><span class="p">&gt;</span>
+<span class="linenos">  3</span><span class="p">&lt;</span><span class="nt">head</span><span class="p">&gt;</span>
+<span class="linenos">  4</span>  <span class="p">&lt;</span><span class="nt">meta</span> <span class="na">charset</span><span class="o">=</span><span class="s">&quot;UTF-8&quot;</span><span class="p">&gt;</span>
+<span class="linenos">  5</span>  <span class="p">&lt;</span><span class="nt">meta</span> <span class="na">name</span><span class="o">=</span><span class="s">&quot;viewport&quot;</span> <span class="na">content</span><span class="o">=</span><span class="s">&quot;width=device-width, initial-scale=1.0&quot;</span><span class="p">&gt;</span>
+<span class="linenos">  6</span>  <span class="p">&lt;</span><span class="nt">meta</span> <span class="na">name</span><span class="o">=</span><span class="s">&quot;description&quot;</span> <span class="na">content</span><span class="o">=</span><span class="s">&quot;Explora lugares de Cochabamba por zona, actividad e intereses y propone nuevos sitios para el catálogo.&quot;</span><span class="p">&gt;</span>
+<span class="linenos">  7</span>  <span class="p">&lt;</span><span class="nt">title</span><span class="p">&gt;</span>Descubre Cochabamba | Guía de lugares<span class="p">&lt;/</span><span class="nt">title</span><span class="p">&gt;</span>
+<span class="linenos">  8</span>  <span class="p">&lt;</span><span class="nt">link</span> <span class="na">rel</span><span class="o">=</span><span class="s">&quot;stylesheet&quot;</span> <span class="na">href</span><span class="o">=</span><span class="s">&quot;css/estilos.css&quot;</span><span class="p">&gt;</span>
+<span class="linenos">  9</span><span class="p">&lt;/</span><span class="nt">head</span><span class="p">&gt;</span>
+<span class="linenos"> 10</span><span class="p">&lt;</span><span class="nt">body</span><span class="p">&gt;</span>
+<span class="linenos"> 11</span>  <span class="p">&lt;</span><span class="nt">header</span> <span class="na">id</span><span class="o">=</span><span class="s">&quot;inicio&quot;</span><span class="p">&gt;</span>
+<span class="linenos"> 12</span>    <span class="p">&lt;</span><span class="nt">h1</span><span class="p">&gt;</span>Descubre Cochabamba<span class="p">&lt;/</span><span class="nt">h1</span><span class="p">&gt;</span>
+<span class="linenos"> 13</span>    <span class="p">&lt;</span><span class="nt">p</span><span class="p">&gt;</span>¿Qué te gustaría hacer en la ciudad?<span class="p">&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
+<span class="linenos"> 14</span>    <span class="p">&lt;</span><span class="nt">nav</span> <span class="na">aria-label</span><span class="o">=</span><span class="s">&quot;Principal&quot;</span><span class="p">&gt;</span>
+<span class="linenos"> 15</span>      <span class="p">&lt;</span><span class="nt">a</span> <span class="na">href</span><span class="o">=</span><span class="s">&quot;#filtros&quot;</span><span class="p">&gt;</span>Buscar lugares<span class="p">&lt;/</span><span class="nt">a</span><span class="p">&gt;</span> ·
+<span class="linenos"> 16</span>      <span class="p">&lt;</span><span class="nt">a</span> <span class="na">href</span><span class="o">=</span><span class="s">&quot;#catalogo&quot;</span><span class="p">&gt;</span>Ver catálogo<span class="p">&lt;/</span><span class="nt">a</span><span class="p">&gt;</span> ·
+<span class="linenos"> 17</span>      <span class="p">&lt;</span><span class="nt">a</span> <span class="na">href</span><span class="o">=</span><span class="s">&quot;#proponer&quot;</span><span class="p">&gt;</span>Proponer un lugar<span class="p">&lt;/</span><span class="nt">a</span><span class="p">&gt;</span>
+<span class="linenos"> 18</span>    <span class="p">&lt;/</span><span class="nt">nav</span><span class="p">&gt;</span>
+<span class="linenos"> 19</span>    <span class="cm">&lt;!-- RF01: los enlaces saltan a la primera tarjeta de cada categoría. --&gt;</span>
+<span class="linenos"> 20</span>    <span class="p">&lt;</span><span class="nt">nav</span> <span class="na">aria-label</span><span class="o">=</span><span class="s">&quot;Categorías&quot;</span><span class="p">&gt;</span>
+<span class="linenos"> 21</span>      <span class="p">&lt;</span><span class="nt">p</span><span class="p">&gt;</span>
+<span class="linenos"> 22</span>        <span class="p">&lt;</span><span class="nt">a</span> <span class="na">href</span><span class="o">=</span><span class="s">&quot;#gastronomia&quot;</span> <span class="na">data-categoria</span><span class="o">=</span><span class="s">&quot;gastronomia&quot;</span><span class="p">&gt;</span>Gastronomía<span class="p">&lt;/</span><span class="nt">a</span><span class="p">&gt;</span> ·
+<span class="linenos"> 23</span>        <span class="p">&lt;</span><span class="nt">a</span> <span class="na">href</span><span class="o">=</span><span class="s">&quot;#turismo&quot;</span> <span class="na">data-categoria</span><span class="o">=</span><span class="s">&quot;turismo&quot;</span><span class="p">&gt;</span>Turismo<span class="p">&lt;/</span><span class="nt">a</span><span class="p">&gt;</span> ·
+<span class="linenos"> 24</span>        <span class="p">&lt;</span><span class="nt">a</span> <span class="na">href</span><span class="o">=</span><span class="s">&quot;#cultura&quot;</span> <span class="na">data-categoria</span><span class="o">=</span><span class="s">&quot;cultura&quot;</span><span class="p">&gt;</span>Cultura<span class="p">&lt;/</span><span class="nt">a</span><span class="p">&gt;</span> ·
+<span class="linenos"> 25</span>        <span class="p">&lt;</span><span class="nt">a</span> <span class="na">href</span><span class="o">=</span><span class="s">&quot;#comercio&quot;</span> <span class="na">data-categoria</span><span class="o">=</span><span class="s">&quot;comercio&quot;</span><span class="p">&gt;</span>Comercio<span class="p">&lt;/</span><span class="nt">a</span><span class="p">&gt;</span> ·
+<span class="linenos"> 26</span>        <span class="p">&lt;</span><span class="nt">a</span> <span class="na">href</span><span class="o">=</span><span class="s">&quot;#deporte&quot;</span> <span class="na">data-categoria</span><span class="o">=</span><span class="s">&quot;deporte&quot;</span><span class="p">&gt;</span>Deporte<span class="p">&lt;/</span><span class="nt">a</span><span class="p">&gt;</span> ·
+<span class="linenos"> 27</span>        <span class="p">&lt;</span><span class="nt">a</span> <span class="na">href</span><span class="o">=</span><span class="s">&quot;#servicios&quot;</span> <span class="na">data-categoria</span><span class="o">=</span><span class="s">&quot;servicios&quot;</span><span class="p">&gt;</span>Servicios<span class="p">&lt;/</span><span class="nt">a</span><span class="p">&gt;</span>
+<span class="linenos"> 28</span>      <span class="p">&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
+<span class="linenos"> 29</span>    <span class="p">&lt;/</span><span class="nt">nav</span><span class="p">&gt;</span>
+<span class="linenos"> 30</span>  <span class="p">&lt;/</span><span class="nt">header</span><span class="p">&gt;</span>
+<span class="linenos"> 31</span>
+<span class="linenos"> 32</span>  <span class="p">&lt;</span><span class="nt">main</span> <span class="na">id</span><span class="o">=</span><span class="s">&quot;app&quot;</span><span class="p">&gt;</span>
+<span class="linenos"> 33</span>    <span class="p">&lt;</span><span class="nt">section</span> <span class="na">id</span><span class="o">=</span><span class="s">&quot;filtros&quot;</span> <span class="na">aria-labelledby</span><span class="o">=</span><span class="s">&quot;titulo-filtros&quot;</span><span class="p">&gt;</span>
+<span class="linenos"> 34</span>      <span class="p">&lt;</span><span class="nt">h2</span> <span class="na">id</span><span class="o">=</span><span class="s">&quot;titulo-filtros&quot;</span><span class="p">&gt;</span>Buscar lugares<span class="p">&lt;/</span><span class="nt">h2</span><span class="p">&gt;</span>
+<span class="linenos"> 35</span>      <span class="cm">&lt;!-- RF02: combinar los criterios, limitar las subcategorías y actualizar el total al filtrar o limpiar. --&gt;</span>
+<span class="linenos"> 36</span>      <span class="p">&lt;</span><span class="nt">form</span> <span class="na">id</span><span class="o">=</span><span class="s">&quot;form-filtros&quot;</span> <span class="na">role</span><span class="o">=</span><span class="s">&quot;search&quot;</span> <span class="na">aria-describedby</span><span class="o">=</span><span class="s">&quot;aviso-filtros&quot;</span><span class="p">&gt;</span>
+<span class="linenos"> 37</span>        <span class="p">&lt;</span><span class="nt">p</span> <span class="na">id</span><span class="o">=</span><span class="s">&quot;aviso-filtros&quot;</span><span class="p">&gt;</span>Puedes elegir y limpiar los filtros. En esta maqueta se muestran todos los lugares.<span class="p">&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
+<span class="linenos"> 38</span>        <span class="p">&lt;</span><span class="nt">p</span><span class="p">&gt;</span>
+<span class="linenos"> 39</span>          <span class="p">&lt;</span><span class="nt">label</span> <span class="na">for</span><span class="o">=</span><span class="s">&quot;busqueda&quot;</span><span class="p">&gt;</span>Nombre del lugar<span class="p">&lt;/</span><span class="nt">label</span><span class="p">&gt;</span>
+<span class="linenos"> 40</span>          <span class="p">&lt;</span><span class="nt">input</span> <span class="na">type</span><span class="o">=</span><span class="s">&quot;search&quot;</span> <span class="na">id</span><span class="o">=</span><span class="s">&quot;busqueda&quot;</span> <span class="na">name</span><span class="o">=</span><span class="s">&quot;busqueda&quot;</span> <span class="na">placeholder</span><span class="o">=</span><span class="s">&quot;Ej. Museo del Valle&quot;</span><span class="p">&gt;</span>
+<span class="linenos"> 41</span>        <span class="p">&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
+<span class="linenos"> 42</span>        <span class="p">&lt;</span><span class="nt">p</span><span class="p">&gt;</span>
+<span class="linenos"> 43</span>          <span class="p">&lt;</span><span class="nt">label</span> <span class="na">for</span><span class="o">=</span><span class="s">&quot;categoria&quot;</span><span class="p">&gt;</span>Categoría<span class="p">&lt;/</span><span class="nt">label</span><span class="p">&gt;</span>
+<span class="linenos"> 44</span>          <span class="p">&lt;</span><span class="nt">select</span> <span class="na">id</span><span class="o">=</span><span class="s">&quot;categoria&quot;</span> <span class="na">name</span><span class="o">=</span><span class="s">&quot;categoria&quot;</span><span class="p">&gt;</span>
+<span class="linenos"> 45</span>            <span class="p">&lt;</span><span class="nt">option</span> <span class="na">value</span><span class="o">=</span><span class="s">&quot;&quot;</span><span class="p">&gt;</span>Todas las categorías<span class="p">&lt;/</span><span class="nt">option</span><span class="p">&gt;</span>
+<span class="linenos"> 46</span>            <span class="p">&lt;</span><span class="nt">option</span> <span class="na">value</span><span class="o">=</span><span class="s">&quot;gastronomia&quot;</span><span class="p">&gt;</span>Gastronomía<span class="p">&lt;/</span><span class="nt">option</span><span class="p">&gt;</span>
+<span class="linenos"> 47</span>            <span class="p">&lt;</span><span class="nt">option</span> <span class="na">value</span><span class="o">=</span><span class="s">&quot;turismo&quot;</span><span class="p">&gt;</span>Turismo<span class="p">&lt;/</span><span class="nt">option</span><span class="p">&gt;</span>
+<span class="linenos"> 48</span>            <span class="p">&lt;</span><span class="nt">option</span> <span class="na">value</span><span class="o">=</span><span class="s">&quot;cultura&quot;</span><span class="p">&gt;</span>Cultura<span class="p">&lt;/</span><span class="nt">option</span><span class="p">&gt;</span>
+<span class="linenos"> 49</span>            <span class="p">&lt;</span><span class="nt">option</span> <span class="na">value</span><span class="o">=</span><span class="s">&quot;comercio&quot;</span><span class="p">&gt;</span>Comercio<span class="p">&lt;/</span><span class="nt">option</span><span class="p">&gt;</span>
+<span class="linenos"> 50</span>            <span class="p">&lt;</span><span class="nt">option</span> <span class="na">value</span><span class="o">=</span><span class="s">&quot;deporte&quot;</span><span class="p">&gt;</span>Deporte<span class="p">&lt;/</span><span class="nt">option</span><span class="p">&gt;</span>
+<span class="linenos"> 51</span>            <span class="p">&lt;</span><span class="nt">option</span> <span class="na">value</span><span class="o">=</span><span class="s">&quot;servicios&quot;</span><span class="p">&gt;</span>Servicios<span class="p">&lt;/</span><span class="nt">option</span><span class="p">&gt;</span>
+<span class="linenos"> 52</span>          <span class="p">&lt;/</span><span class="nt">select</span><span class="p">&gt;</span>
+<span class="linenos"> 53</span>        <span class="p">&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
+<span class="linenos"> 54</span>        <span class="p">&lt;</span><span class="nt">p</span><span class="p">&gt;</span>
+<span class="linenos"> 55</span>          <span class="p">&lt;</span><span class="nt">label</span> <span class="na">for</span><span class="o">=</span><span class="s">&quot;zona&quot;</span><span class="p">&gt;</span>Zona<span class="p">&lt;/</span><span class="nt">label</span><span class="p">&gt;</span>
+<span class="linenos"> 56</span>          <span class="p">&lt;</span><span class="nt">select</span> <span class="na">id</span><span class="o">=</span><span class="s">&quot;zona&quot;</span> <span class="na">name</span><span class="o">=</span><span class="s">&quot;zona&quot;</span><span class="p">&gt;</span>
+<span class="linenos"> 57</span>            <span class="p">&lt;</span><span class="nt">option</span> <span class="na">value</span><span class="o">=</span><span class="s">&quot;&quot;</span><span class="p">&gt;</span>Todas las zonas<span class="p">&lt;/</span><span class="nt">option</span><span class="p">&gt;</span>
+<span class="linenos"> 58</span>            <span class="p">&lt;</span><span class="nt">option</span> <span class="na">value</span><span class="o">=</span><span class="s">&quot;centro&quot;</span><span class="p">&gt;</span>Centro<span class="p">&lt;/</span><span class="nt">option</span><span class="p">&gt;</span>
+<span class="linenos"> 59</span>            <span class="p">&lt;</span><span class="nt">option</span> <span class="na">value</span><span class="o">=</span><span class="s">&quot;norte&quot;</span><span class="p">&gt;</span>Norte<span class="p">&lt;/</span><span class="nt">option</span><span class="p">&gt;</span>
+<span class="linenos"> 60</span>            <span class="p">&lt;</span><span class="nt">option</span> <span class="na">value</span><span class="o">=</span><span class="s">&quot;sur&quot;</span><span class="p">&gt;</span>Sur<span class="p">&lt;/</span><span class="nt">option</span><span class="p">&gt;</span>
+<span class="linenos"> 61</span>            <span class="p">&lt;</span><span class="nt">option</span> <span class="na">value</span><span class="o">=</span><span class="s">&quot;este&quot;</span><span class="p">&gt;</span>Este<span class="p">&lt;/</span><span class="nt">option</span><span class="p">&gt;</span>
+<span class="linenos"> 62</span>            <span class="p">&lt;</span><span class="nt">option</span> <span class="na">value</span><span class="o">=</span><span class="s">&quot;oeste&quot;</span><span class="p">&gt;</span>Oeste<span class="p">&lt;/</span><span class="nt">option</span><span class="p">&gt;</span>
+<span class="linenos"> 63</span>          <span class="p">&lt;/</span><span class="nt">select</span><span class="p">&gt;</span>
+<span class="linenos"> 64</span>        <span class="p">&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
+<span class="linenos"> 65</span>        <span class="p">&lt;</span><span class="nt">details</span><span class="p">&gt;</span>
+<span class="linenos"> 66</span>          <span class="p">&lt;</span><span class="nt">summary</span><span class="p">&gt;</span>Subcategorías y etiquetas<span class="p">&lt;/</span><span class="nt">summary</span><span class="p">&gt;</span>
+<span class="linenos"> 67</span>          <span class="p">&lt;</span><span class="nt">p</span><span class="p">&gt;</span>
+<span class="linenos"> 68</span>            <span class="p">&lt;</span><span class="nt">label</span> <span class="na">for</span><span class="o">=</span><span class="s">&quot;subcategoria&quot;</span><span class="p">&gt;</span>Subcategoría<span class="p">&lt;/</span><span class="nt">label</span><span class="p">&gt;</span>
+<span class="linenos"> 69</span>            <span class="p">&lt;</span><span class="nt">select</span> <span class="na">id</span><span class="o">=</span><span class="s">&quot;subcategoria&quot;</span> <span class="na">name</span><span class="o">=</span><span class="s">&quot;subcategoria&quot;</span><span class="p">&gt;</span>
+<span class="linenos"> 70</span>              <span class="p">&lt;</span><span class="nt">option</span> <span class="na">value</span><span class="o">=</span><span class="s">&quot;&quot;</span><span class="p">&gt;</span>Todas<span class="p">&lt;/</span><span class="nt">option</span><span class="p">&gt;</span>
+<span class="linenos"> 71</span>              <span class="p">&lt;</span><span class="nt">optgroup</span> <span class="na">label</span><span class="o">=</span><span class="s">&quot;Gastronomía&quot;</span> <span class="na">data-categoria</span><span class="o">=</span><span class="s">&quot;gastronomia&quot;</span><span class="p">&gt;</span>
+<span class="linenos"> 72</span>                <span class="p">&lt;</span><span class="nt">option</span> <span class="na">value</span><span class="o">=</span><span class="s">&quot;comida-tradicional&quot;</span><span class="p">&gt;</span>Comida tradicional<span class="p">&lt;/</span><span class="nt">option</span><span class="p">&gt;</span>
+<span class="linenos"> 73</span>                <span class="p">&lt;</span><span class="nt">option</span> <span class="na">value</span><span class="o">=</span><span class="s">&quot;cafeteria&quot;</span><span class="p">&gt;</span>Cafetería<span class="p">&lt;/</span><span class="nt">option</span><span class="p">&gt;</span>
+<span class="linenos"> 74</span>              <span class="p">&lt;/</span><span class="nt">optgroup</span><span class="p">&gt;</span>
+<span class="linenos"> 75</span>              <span class="p">&lt;</span><span class="nt">optgroup</span> <span class="na">label</span><span class="o">=</span><span class="s">&quot;Turismo&quot;</span> <span class="na">data-categoria</span><span class="o">=</span><span class="s">&quot;turismo&quot;</span><span class="p">&gt;</span>
+<span class="linenos"> 76</span>                <span class="p">&lt;</span><span class="nt">option</span> <span class="na">value</span><span class="o">=</span><span class="s">&quot;mirador&quot;</span><span class="p">&gt;</span>Mirador<span class="p">&lt;/</span><span class="nt">option</span><span class="p">&gt;</span>
+<span class="linenos"> 77</span>                <span class="p">&lt;</span><span class="nt">option</span> <span class="na">value</span><span class="o">=</span><span class="s">&quot;parque&quot;</span><span class="p">&gt;</span>Parque<span class="p">&lt;/</span><span class="nt">option</span><span class="p">&gt;</span>
+<span class="linenos"> 78</span>              <span class="p">&lt;/</span><span class="nt">optgroup</span><span class="p">&gt;</span>
+<span class="linenos"> 79</span>              <span class="p">&lt;</span><span class="nt">optgroup</span> <span class="na">label</span><span class="o">=</span><span class="s">&quot;Cultura&quot;</span> <span class="na">data-categoria</span><span class="o">=</span><span class="s">&quot;cultura&quot;</span><span class="p">&gt;</span>
+<span class="linenos"> 80</span>                <span class="p">&lt;</span><span class="nt">option</span> <span class="na">value</span><span class="o">=</span><span class="s">&quot;museo&quot;</span><span class="p">&gt;</span>Museo<span class="p">&lt;/</span><span class="nt">option</span><span class="p">&gt;</span>
+<span class="linenos"> 81</span>                <span class="p">&lt;</span><span class="nt">option</span> <span class="na">value</span><span class="o">=</span><span class="s">&quot;teatro&quot;</span><span class="p">&gt;</span>Teatro<span class="p">&lt;/</span><span class="nt">option</span><span class="p">&gt;</span>
+<span class="linenos"> 82</span>              <span class="p">&lt;/</span><span class="nt">optgroup</span><span class="p">&gt;</span>
+<span class="linenos"> 83</span>              <span class="p">&lt;</span><span class="nt">optgroup</span> <span class="na">label</span><span class="o">=</span><span class="s">&quot;Comercio&quot;</span> <span class="na">data-categoria</span><span class="o">=</span><span class="s">&quot;comercio&quot;</span><span class="p">&gt;</span>
+<span class="linenos"> 84</span>                <span class="p">&lt;</span><span class="nt">option</span> <span class="na">value</span><span class="o">=</span><span class="s">&quot;feria&quot;</span><span class="p">&gt;</span>Feria<span class="p">&lt;/</span><span class="nt">option</span><span class="p">&gt;</span>
+<span class="linenos"> 85</span>                <span class="p">&lt;</span><span class="nt">option</span> <span class="na">value</span><span class="o">=</span><span class="s">&quot;mercado&quot;</span><span class="p">&gt;</span>Mercado<span class="p">&lt;/</span><span class="nt">option</span><span class="p">&gt;</span>
+<span class="linenos"> 86</span>              <span class="p">&lt;/</span><span class="nt">optgroup</span><span class="p">&gt;</span>
+<span class="linenos"> 87</span>              <span class="p">&lt;</span><span class="nt">optgroup</span> <span class="na">label</span><span class="o">=</span><span class="s">&quot;Deporte&quot;</span> <span class="na">data-categoria</span><span class="o">=</span><span class="s">&quot;deporte&quot;</span><span class="p">&gt;</span>
+<span class="linenos"> 88</span>                <span class="p">&lt;</span><span class="nt">option</span> <span class="na">value</span><span class="o">=</span><span class="s">&quot;circuito-deportivo&quot;</span><span class="p">&gt;</span>Circuito deportivo<span class="p">&lt;/</span><span class="nt">option</span><span class="p">&gt;</span>
+<span class="linenos"> 89</span>                <span class="p">&lt;</span><span class="nt">option</span> <span class="na">value</span><span class="o">=</span><span class="s">&quot;cancha&quot;</span><span class="p">&gt;</span>Cancha<span class="p">&lt;/</span><span class="nt">option</span><span class="p">&gt;</span>
+<span class="linenos"> 90</span>              <span class="p">&lt;/</span><span class="nt">optgroup</span><span class="p">&gt;</span>
+<span class="linenos"> 91</span>              <span class="p">&lt;</span><span class="nt">optgroup</span> <span class="na">label</span><span class="o">=</span><span class="s">&quot;Servicios&quot;</span> <span class="na">data-categoria</span><span class="o">=</span><span class="s">&quot;servicios&quot;</span><span class="p">&gt;</span>
+<span class="linenos"> 92</span>                <span class="p">&lt;</span><span class="nt">option</span> <span class="na">value</span><span class="o">=</span><span class="s">&quot;punto-de-informacion&quot;</span><span class="p">&gt;</span>Punto de información<span class="p">&lt;/</span><span class="nt">option</span><span class="p">&gt;</span>
+<span class="linenos"> 93</span>                <span class="p">&lt;</span><span class="nt">option</span> <span class="na">value</span><span class="o">=</span><span class="s">&quot;alquiler-de-bicicletas&quot;</span><span class="p">&gt;</span>Alquiler de bicicletas<span class="p">&lt;/</span><span class="nt">option</span><span class="p">&gt;</span>
+<span class="linenos"> 94</span>              <span class="p">&lt;/</span><span class="nt">optgroup</span><span class="p">&gt;</span>
+<span class="linenos"> 95</span>            <span class="p">&lt;/</span><span class="nt">select</span><span class="p">&gt;</span>
+<span class="linenos"> 96</span>          <span class="p">&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
+<span class="linenos"> 97</span>          <span class="p">&lt;</span><span class="nt">fieldset</span><span class="p">&gt;</span>
+<span class="linenos"> 98</span>            <span class="p">&lt;</span><span class="nt">legend</span><span class="p">&gt;</span>Etiquetas<span class="p">&lt;/</span><span class="nt">legend</span><span class="p">&gt;</span>
+<span class="linenos"> 99</span>            <span class="p">&lt;</span><span class="nt">label</span><span class="p">&gt;&lt;</span><span class="nt">input</span> <span class="na">type</span><span class="o">=</span><span class="s">&quot;checkbox&quot;</span> <span class="na">name</span><span class="o">=</span><span class="s">&quot;etiquetas&quot;</span> <span class="na">value</span><span class="o">=</span><span class="s">&quot;patio&quot;</span><span class="p">&gt;</span> Patio<span class="p">&lt;/</span><span class="nt">label</span><span class="p">&gt;</span>
+<span class="linenos">100</span>            <span class="p">&lt;</span><span class="nt">label</span><span class="p">&gt;&lt;</span><span class="nt">input</span> <span class="na">type</span><span class="o">=</span><span class="s">&quot;checkbox&quot;</span> <span class="na">name</span><span class="o">=</span><span class="s">&quot;etiquetas&quot;</span> <span class="na">value</span><span class="o">=</span><span class="s">&quot;aire-libre&quot;</span><span class="p">&gt;</span> Al aire libre<span class="p">&lt;/</span><span class="nt">label</span><span class="p">&gt;</span>
+<span class="linenos">101</span>            <span class="p">&lt;</span><span class="nt">label</span><span class="p">&gt;&lt;</span><span class="nt">input</span> <span class="na">type</span><span class="o">=</span><span class="s">&quot;checkbox&quot;</span> <span class="na">name</span><span class="o">=</span><span class="s">&quot;etiquetas&quot;</span> <span class="na">value</span><span class="o">=</span><span class="s">&quot;familiar&quot;</span><span class="p">&gt;</span> En familia<span class="p">&lt;/</span><span class="nt">label</span><span class="p">&gt;</span>
+<span class="linenos">102</span>            <span class="p">&lt;</span><span class="nt">label</span><span class="p">&gt;&lt;</span><span class="nt">input</span> <span class="na">type</span><span class="o">=</span><span class="s">&quot;checkbox&quot;</span> <span class="na">name</span><span class="o">=</span><span class="s">&quot;etiquetas&quot;</span> <span class="na">value</span><span class="o">=</span><span class="s">&quot;gratis&quot;</span><span class="p">&gt;</span> Entrada libre<span class="p">&lt;/</span><span class="nt">label</span><span class="p">&gt;</span>
+<span class="linenos">103</span>            <span class="p">&lt;</span><span class="nt">label</span><span class="p">&gt;&lt;</span><span class="nt">input</span> <span class="na">type</span><span class="o">=</span><span class="s">&quot;checkbox&quot;</span> <span class="na">name</span><span class="o">=</span><span class="s">&quot;etiquetas&quot;</span> <span class="na">value</span><span class="o">=</span><span class="s">&quot;artesania&quot;</span><span class="p">&gt;</span> Artesanía<span class="p">&lt;/</span><span class="nt">label</span><span class="p">&gt;</span>
+<span class="linenos">104</span>          <span class="p">&lt;/</span><span class="nt">fieldset</span><span class="p">&gt;</span>
+<span class="linenos">105</span>        <span class="p">&lt;/</span><span class="nt">details</span><span class="p">&gt;</span>
+<span class="linenos">106</span>        <span class="p">&lt;</span><span class="nt">p</span><span class="p">&gt;</span>
+<span class="linenos">107</span>          <span class="p">&lt;</span><span class="nt">button</span> <span class="na">type</span><span class="o">=</span><span class="s">&quot;submit&quot;</span> <span class="na">id</span><span class="o">=</span><span class="s">&quot;aplicar-filtros&quot;</span> <span class="na">disabled</span><span class="p">&gt;</span>Aplicar filtros<span class="p">&lt;/</span><span class="nt">button</span><span class="p">&gt;</span>
+<span class="linenos">108</span>          <span class="p">&lt;</span><span class="nt">button</span> <span class="na">type</span><span class="o">=</span><span class="s">&quot;reset&quot;</span> <span class="na">id</span><span class="o">=</span><span class="s">&quot;limpiar&quot;</span><span class="p">&gt;</span>Limpiar filtros<span class="p">&lt;/</span><span class="nt">button</span><span class="p">&gt;</span>
+<span class="linenos">109</span>        <span class="p">&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
+<span class="linenos">110</span>      <span class="p">&lt;/</span><span class="nt">form</span><span class="p">&gt;</span>
+<span class="linenos">111</span>    <span class="p">&lt;/</span><span class="nt">section</span><span class="p">&gt;</span>
+<span class="linenos">112</span>
+<span class="linenos">113</span>    <span class="p">&lt;</span><span class="nt">section</span> <span class="na">id</span><span class="o">=</span><span class="s">&quot;catalogo&quot;</span> <span class="na">aria-labelledby</span><span class="o">=</span><span class="s">&quot;titulo-catalogo&quot;</span><span class="p">&gt;</span>
+<span class="linenos">114</span>      <span class="p">&lt;</span><span class="nt">h2</span> <span class="na">id</span><span class="o">=</span><span class="s">&quot;titulo-catalogo&quot;</span><span class="p">&gt;</span>Lugares para descubrir<span class="p">&lt;/</span><span class="nt">h2</span><span class="p">&gt;</span>
+<span class="linenos">115</span>      <span class="p">&lt;</span><span class="nt">p</span><span class="p">&gt;&lt;</span><span class="nt">strong</span><span class="p">&gt;</span>Catálogo de muestra.<span class="p">&lt;/</span><span class="nt">strong</span><span class="p">&gt;</span> Los nombres, las direcciones y las descripciones son ficticios.<span class="p">&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
+<span class="linenos">116</span>      <span class="p">&lt;</span><span class="nt">p</span><span class="p">&gt;&lt;</span><span class="nt">output</span> <span class="na">id</span><span class="o">=</span><span class="s">&quot;resultados&quot;</span> <span class="na">form</span><span class="o">=</span><span class="s">&quot;form-filtros&quot;</span><span class="p">&gt;</span>7 lugares<span class="p">&lt;/</span><span class="nt">output</span><span class="p">&gt;&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
+<span class="linenos">117</span>      <span class="p">&lt;</span><span class="nt">p</span> <span class="na">id</span><span class="o">=</span><span class="s">&quot;sin-resultados&quot;</span> <span class="na">hidden</span><span class="p">&gt;</span>Sin coincidencias. Prueba otra zona o <span class="p">&lt;</span><span class="nt">a</span> <span class="na">href</span><span class="o">=</span><span class="s">&quot;#filtros&quot;</span><span class="p">&gt;</span>revisa los filtros<span class="p">&lt;/</span><span class="nt">a</span><span class="p">&gt;</span>.<span class="p">&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
+<span class="linenos">118</span>
+<span class="linenos">119</span>      <span class="cm">&lt;!-- RF01 y RF03: usar los mismos identificadores al generar las tarjetas desde datos reales.</span>
+<span class="linenos">120</span><span class="cm">           Insertar en data-portada la primera foto autorizada con su texto alternativo.</span>
+<span class="linenos">121</span><span class="cm">           Cada botón abre su ficha mediante HTML nativo. Reservar el desenfoque para la fase de estilos. --&gt;</span>
+<span class="linenos">122</span>      <span class="p">&lt;</span><span class="nt">div</span> <span class="na">id</span><span class="o">=</span><span class="s">&quot;lista-lugares&quot;</span><span class="p">&gt;</span>
+<span class="linenos">123</span>        <span class="p">&lt;</span><span class="nt">article</span> <span class="na">id</span><span class="o">=</span><span class="s">&quot;gastronomia&quot;</span> <span class="na">data-lugar</span><span class="o">=</span><span class="s">&quot;patio-del-silpancho&quot;</span> <span class="na">data-categoria</span><span class="o">=</span><span class="s">&quot;gastronomia&quot;</span>
+<span class="linenos">124</span>                 <span class="na">data-subcategoria</span><span class="o">=</span><span class="s">&quot;comida-tradicional&quot;</span> <span class="na">data-zona</span><span class="o">=</span><span class="s">&quot;centro&quot;</span> <span class="na">data-etiquetas</span><span class="o">=</span><span class="s">&quot;patio familiar&quot;</span><span class="p">&gt;</span>
+<span class="linenos">125</span>          <span class="p">&lt;</span><span class="nt">div</span> <span class="na">data-portada</span> <span class="na">hidden</span><span class="p">&gt;&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+<span class="linenos">126</span>          <span class="p">&lt;</span><span class="nt">h3</span><span class="p">&gt;</span>Patio del Silpancho<span class="p">&lt;/</span><span class="nt">h3</span><span class="p">&gt;</span>
+<span class="linenos">127</span>          <span class="p">&lt;</span><span class="nt">p</span><span class="p">&gt;</span>Gastronomía · Comida tradicional · Zona Centro<span class="p">&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
+<span class="linenos">128</span>          <span class="p">&lt;</span><span class="nt">p</span><span class="p">&gt;</span>Prueba un silpancho en un patio con mesas compartidas.<span class="p">&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
+<span class="linenos">129</span>          <span class="p">&lt;</span><span class="nt">p</span><span class="p">&gt;&lt;</span><span class="nt">small</span><span class="p">&gt;</span>Patio · En familia<span class="p">&lt;/</span><span class="nt">small</span><span class="p">&gt;&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
+<span class="linenos">130</span>          <span class="p">&lt;</span><span class="nt">button</span> <span class="na">type</span><span class="o">=</span><span class="s">&quot;button&quot;</span> <span class="na">commandfor</span><span class="o">=</span><span class="s">&quot;ficha-patio-del-silpancho&quot;</span> <span class="na">command</span><span class="o">=</span><span class="s">&quot;show-modal&quot;</span>
+<span class="linenos">131</span>                  <span class="na">aria-label</span><span class="o">=</span><span class="s">&quot;Ver ficha de Patio del Silpancho&quot;</span><span class="p">&gt;</span>Ver ficha<span class="p">&lt;/</span><span class="nt">button</span><span class="p">&gt;</span>
+<span class="linenos">132</span>
+<span class="linenos">133</span>          <span class="p">&lt;</span><span class="nt">dialog</span> <span class="na">id</span><span class="o">=</span><span class="s">&quot;ficha-patio-del-silpancho&quot;</span> <span class="na">aria-labelledby</span><span class="o">=</span><span class="s">&quot;titulo-patio-del-silpancho&quot;</span><span class="p">&gt;</span>
+<span class="linenos">134</span>            <span class="p">&lt;</span><span class="nt">h4</span> <span class="na">id</span><span class="o">=</span><span class="s">&quot;titulo-patio-del-silpancho&quot;</span><span class="p">&gt;</span>Patio del Silpancho<span class="p">&lt;/</span><span class="nt">h4</span><span class="p">&gt;</span>
+<span class="linenos">135</span>            <span class="p">&lt;</span><span class="nt">div</span> <span class="na">data-galeria</span> <span class="na">hidden</span><span class="p">&gt;&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+<span class="linenos">136</span>            <span class="p">&lt;</span><span class="nt">p</span><span class="p">&gt;</span>Los puestos ofrecen distintas versiones del plato y refrescos de fruta de temporada.<span class="p">&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
+<span class="linenos">137</span>            <span class="p">&lt;</span><span class="nt">p</span><span class="p">&gt;&lt;</span><span class="nt">strong</span><span class="p">&gt;</span>Ubicación de ejemplo<span class="p">&lt;/</span><span class="nt">strong</span><span class="p">&gt;</span> · Zona Centro, Cochabamba. Pasaje del Batán, esquina con la plazuela del Trigo.<span class="p">&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
+<span class="linenos">138</span>            <span class="p">&lt;</span><span class="nt">section</span> <span class="na">data-resenas</span><span class="p">&gt;</span>
+<span class="linenos">139</span>              <span class="p">&lt;</span><span class="nt">h5</span><span class="p">&gt;</span>Calificación y comentarios<span class="p">&lt;/</span><span class="nt">h5</span><span class="p">&gt;</span>
+<span class="linenos">140</span>              <span class="p">&lt;</span><span class="nt">p</span> <span class="na">data-promedio</span><span class="p">&gt;</span>Sin calificaciones<span class="p">&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
+<span class="linenos">141</span>              <span class="p">&lt;</span><span class="nt">p</span> <span class="na">data-sin-resenas</span><span class="p">&gt;</span>Todavía no hay comentarios.<span class="p">&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
+<span class="linenos">142</span>              <span class="p">&lt;</span><span class="nt">ul</span> <span class="na">data-comentarios</span><span class="p">&gt;&lt;/</span><span class="nt">ul</span><span class="p">&gt;</span>
+<span class="linenos">143</span>            <span class="p">&lt;/</span><span class="nt">section</span><span class="p">&gt;</span>
+<span class="linenos">144</span>            <span class="p">&lt;</span><span class="nt">form</span> <span class="na">method</span><span class="o">=</span><span class="s">&quot;dialog&quot;</span><span class="p">&gt;</span>
+<span class="linenos">145</span>              <span class="p">&lt;</span><span class="nt">button</span> <span class="na">type</span><span class="o">=</span><span class="s">&quot;submit&quot;</span> <span class="na">autofocus</span><span class="p">&gt;</span>Cerrar ficha<span class="p">&lt;/</span><span class="nt">button</span><span class="p">&gt;</span>
+<span class="linenos">146</span>            <span class="p">&lt;/</span><span class="nt">form</span><span class="p">&gt;</span>
+<span class="linenos">147</span>          <span class="p">&lt;/</span><span class="nt">dialog</span><span class="p">&gt;</span>
+<span class="linenos">148</span>        <span class="p">&lt;/</span><span class="nt">article</span><span class="p">&gt;</span>
+<span class="linenos">149</span>
+<span class="linenos">150</span>        <span class="p">&lt;</span><span class="nt">article</span> <span class="na">id</span><span class="o">=</span><span class="s">&quot;turismo&quot;</span> <span class="na">data-lugar</span><span class="o">=</span><span class="s">&quot;mirador-del-tunari&quot;</span> <span class="na">data-categoria</span><span class="o">=</span><span class="s">&quot;turismo&quot;</span>
+<span class="linenos">151</span>                 <span class="na">data-subcategoria</span><span class="o">=</span><span class="s">&quot;mirador&quot;</span> <span class="na">data-zona</span><span class="o">=</span><span class="s">&quot;norte&quot;</span> <span class="na">data-etiquetas</span><span class="o">=</span><span class="s">&quot;aire-libre gratis&quot;</span><span class="p">&gt;</span>
+<span class="linenos">152</span>          <span class="p">&lt;</span><span class="nt">div</span> <span class="na">data-portada</span> <span class="na">hidden</span><span class="p">&gt;&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+<span class="linenos">153</span>          <span class="p">&lt;</span><span class="nt">h3</span><span class="p">&gt;</span>Mirador del Tunari<span class="p">&lt;/</span><span class="nt">h3</span><span class="p">&gt;</span>
+<span class="linenos">154</span>          <span class="p">&lt;</span><span class="nt">p</span><span class="p">&gt;</span>Turismo · Mirador · Zona Norte<span class="p">&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
+<span class="linenos">155</span>          <span class="p">&lt;</span><span class="nt">p</span><span class="p">&gt;</span>Contempla el valle desde un sendero con vista a la cordillera.<span class="p">&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
+<span class="linenos">156</span>          <span class="p">&lt;</span><span class="nt">p</span><span class="p">&gt;&lt;</span><span class="nt">small</span><span class="p">&gt;</span>Al aire libre · Entrada libre<span class="p">&lt;/</span><span class="nt">small</span><span class="p">&gt;&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
+<span class="linenos">157</span>          <span class="p">&lt;</span><span class="nt">button</span> <span class="na">type</span><span class="o">=</span><span class="s">&quot;button&quot;</span> <span class="na">commandfor</span><span class="o">=</span><span class="s">&quot;ficha-mirador-del-tunari&quot;</span> <span class="na">command</span><span class="o">=</span><span class="s">&quot;show-modal&quot;</span>
+<span class="linenos">158</span>                  <span class="na">aria-label</span><span class="o">=</span><span class="s">&quot;Ver ficha de Mirador del Tunari&quot;</span><span class="p">&gt;</span>Ver ficha<span class="p">&lt;/</span><span class="nt">button</span><span class="p">&gt;</span>
+<span class="linenos">159</span>
+<span class="linenos">160</span>          <span class="p">&lt;</span><span class="nt">dialog</span> <span class="na">id</span><span class="o">=</span><span class="s">&quot;ficha-mirador-del-tunari&quot;</span> <span class="na">aria-labelledby</span><span class="o">=</span><span class="s">&quot;titulo-mirador-del-tunari&quot;</span><span class="p">&gt;</span>
+<span class="linenos">161</span>            <span class="p">&lt;</span><span class="nt">h4</span> <span class="na">id</span><span class="o">=</span><span class="s">&quot;titulo-mirador-del-tunari&quot;</span><span class="p">&gt;</span>Mirador del Tunari<span class="p">&lt;/</span><span class="nt">h4</span><span class="p">&gt;</span>
+<span class="linenos">162</span>            <span class="p">&lt;</span><span class="nt">div</span> <span class="na">data-galeria</span> <span class="na">hidden</span><span class="p">&gt;&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+<span class="linenos">163</span>            <span class="p">&lt;</span><span class="nt">p</span><span class="p">&gt;</span>El recorrido pasa por dos descansos antes de llegar al mirador. Lleva agua y protección para el sol.<span class="p">&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
+<span class="linenos">164</span>            <span class="p">&lt;</span><span class="nt">p</span><span class="p">&gt;&lt;</span><span class="nt">strong</span><span class="p">&gt;</span>Ubicación de ejemplo<span class="p">&lt;/</span><span class="nt">strong</span><span class="p">&gt;</span> · Zona Norte, Cochabamba. Final de la avenida de las Quewiñas, acceso peatonal.<span class="p">&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
+<span class="linenos">165</span>            <span class="p">&lt;</span><span class="nt">section</span> <span class="na">data-resenas</span><span class="p">&gt;</span>
+<span class="linenos">166</span>              <span class="p">&lt;</span><span class="nt">h5</span><span class="p">&gt;</span>Calificación y comentarios<span class="p">&lt;/</span><span class="nt">h5</span><span class="p">&gt;</span>
+<span class="linenos">167</span>              <span class="p">&lt;</span><span class="nt">p</span> <span class="na">data-promedio</span><span class="p">&gt;</span>Sin calificaciones<span class="p">&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
+<span class="linenos">168</span>              <span class="p">&lt;</span><span class="nt">p</span> <span class="na">data-sin-resenas</span><span class="p">&gt;</span>Todavía no hay comentarios.<span class="p">&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
+<span class="linenos">169</span>              <span class="p">&lt;</span><span class="nt">ul</span> <span class="na">data-comentarios</span><span class="p">&gt;&lt;/</span><span class="nt">ul</span><span class="p">&gt;</span>
+<span class="linenos">170</span>            <span class="p">&lt;/</span><span class="nt">section</span><span class="p">&gt;</span>
+<span class="linenos">171</span>            <span class="p">&lt;</span><span class="nt">form</span> <span class="na">method</span><span class="o">=</span><span class="s">&quot;dialog&quot;</span><span class="p">&gt;</span>
+<span class="linenos">172</span>              <span class="p">&lt;</span><span class="nt">button</span> <span class="na">type</span><span class="o">=</span><span class="s">&quot;submit&quot;</span> <span class="na">autofocus</span><span class="p">&gt;</span>Cerrar ficha<span class="p">&lt;/</span><span class="nt">button</span><span class="p">&gt;</span>
+<span class="linenos">173</span>            <span class="p">&lt;/</span><span class="nt">form</span><span class="p">&gt;</span>
+<span class="linenos">174</span>          <span class="p">&lt;/</span><span class="nt">dialog</span><span class="p">&gt;</span>
+<span class="linenos">175</span>        <span class="p">&lt;/</span><span class="nt">article</span><span class="p">&gt;</span>
+<span class="linenos">176</span>
+<span class="linenos">177</span>        <span class="p">&lt;</span><span class="nt">article</span> <span class="na">id</span><span class="o">=</span><span class="s">&quot;cultura&quot;</span> <span class="na">data-lugar</span><span class="o">=</span><span class="s">&quot;museo-del-valle&quot;</span> <span class="na">data-categoria</span><span class="o">=</span><span class="s">&quot;cultura&quot;</span>
+<span class="linenos">178</span>                 <span class="na">data-subcategoria</span><span class="o">=</span><span class="s">&quot;museo&quot;</span> <span class="na">data-zona</span><span class="o">=</span><span class="s">&quot;centro&quot;</span> <span class="na">data-etiquetas</span><span class="o">=</span><span class="s">&quot;patio familiar artesania&quot;</span><span class="p">&gt;</span>
+<span class="linenos">179</span>          <span class="p">&lt;</span><span class="nt">div</span> <span class="na">data-portada</span> <span class="na">hidden</span><span class="p">&gt;&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+<span class="linenos">180</span>          <span class="p">&lt;</span><span class="nt">h3</span><span class="p">&gt;</span>Museo del Valle<span class="p">&lt;/</span><span class="nt">h3</span><span class="p">&gt;</span>
+<span class="linenos">181</span>          <span class="p">&lt;</span><span class="nt">p</span><span class="p">&gt;</span>Cultura · Museo · Zona Centro<span class="p">&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
+<span class="linenos">182</span>          <span class="p">&lt;</span><span class="nt">p</span><span class="p">&gt;</span>Conoce las técnicas de las alfareras del valle.<span class="p">&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
+<span class="linenos">183</span>          <span class="p">&lt;</span><span class="nt">p</span><span class="p">&gt;&lt;</span><span class="nt">small</span><span class="p">&gt;</span>Patio · En familia · Artesanía<span class="p">&lt;/</span><span class="nt">small</span><span class="p">&gt;&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
+<span class="linenos">184</span>          <span class="p">&lt;</span><span class="nt">button</span> <span class="na">type</span><span class="o">=</span><span class="s">&quot;button&quot;</span> <span class="na">commandfor</span><span class="o">=</span><span class="s">&quot;ficha-museo-del-valle&quot;</span> <span class="na">command</span><span class="o">=</span><span class="s">&quot;show-modal&quot;</span>
+<span class="linenos">185</span>                  <span class="na">aria-label</span><span class="o">=</span><span class="s">&quot;Ver ficha de Museo del Valle&quot;</span><span class="p">&gt;</span>Ver ficha<span class="p">&lt;/</span><span class="nt">button</span><span class="p">&gt;</span>
+<span class="linenos">186</span>
+<span class="linenos">187</span>          <span class="p">&lt;</span><span class="nt">dialog</span> <span class="na">id</span><span class="o">=</span><span class="s">&quot;ficha-museo-del-valle&quot;</span> <span class="na">aria-labelledby</span><span class="o">=</span><span class="s">&quot;titulo-museo-del-valle&quot;</span><span class="p">&gt;</span>
+<span class="linenos">188</span>            <span class="p">&lt;</span><span class="nt">h4</span> <span class="na">id</span><span class="o">=</span><span class="s">&quot;titulo-museo-del-valle&quot;</span><span class="p">&gt;</span>Museo del Valle<span class="p">&lt;/</span><span class="nt">h4</span><span class="p">&gt;</span>
+<span class="linenos">189</span>            <span class="p">&lt;</span><span class="nt">div</span> <span class="na">data-galeria</span> <span class="na">hidden</span><span class="p">&gt;&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+<span class="linenos">190</span>            <span class="p">&lt;</span><span class="nt">p</span><span class="p">&gt;</span>La visita comienza con una colección de vasijas y termina en el patio, donde se modela la arcilla.<span class="p">&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
+<span class="linenos">191</span>            <span class="p">&lt;</span><span class="nt">p</span><span class="p">&gt;&lt;</span><span class="nt">strong</span><span class="p">&gt;</span>Ubicación de ejemplo<span class="p">&lt;/</span><span class="nt">strong</span><span class="p">&gt;</span> · Zona Centro, Cochabamba. Calle del Cántaro, frente a la plazuela de la Arcilla.<span class="p">&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
+<span class="linenos">192</span>            <span class="p">&lt;</span><span class="nt">section</span> <span class="na">data-resenas</span><span class="p">&gt;</span>
+<span class="linenos">193</span>              <span class="p">&lt;</span><span class="nt">h5</span><span class="p">&gt;</span>Calificación y comentarios<span class="p">&lt;/</span><span class="nt">h5</span><span class="p">&gt;</span>
+<span class="linenos">194</span>              <span class="p">&lt;</span><span class="nt">p</span> <span class="na">data-promedio</span><span class="p">&gt;</span>Sin calificaciones<span class="p">&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
+<span class="linenos">195</span>              <span class="p">&lt;</span><span class="nt">p</span> <span class="na">data-sin-resenas</span><span class="p">&gt;</span>Todavía no hay comentarios.<span class="p">&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
+<span class="linenos">196</span>              <span class="p">&lt;</span><span class="nt">ul</span> <span class="na">data-comentarios</span><span class="p">&gt;&lt;/</span><span class="nt">ul</span><span class="p">&gt;</span>
+<span class="linenos">197</span>            <span class="p">&lt;/</span><span class="nt">section</span><span class="p">&gt;</span>
+<span class="linenos">198</span>            <span class="p">&lt;</span><span class="nt">form</span> <span class="na">method</span><span class="o">=</span><span class="s">&quot;dialog&quot;</span><span class="p">&gt;</span>
+<span class="linenos">199</span>              <span class="p">&lt;</span><span class="nt">button</span> <span class="na">type</span><span class="o">=</span><span class="s">&quot;submit&quot;</span> <span class="na">autofocus</span><span class="p">&gt;</span>Cerrar ficha<span class="p">&lt;/</span><span class="nt">button</span><span class="p">&gt;</span>
+<span class="linenos">200</span>            <span class="p">&lt;/</span><span class="nt">form</span><span class="p">&gt;</span>
+<span class="linenos">201</span>          <span class="p">&lt;/</span><span class="nt">dialog</span><span class="p">&gt;</span>
+<span class="linenos">202</span>        <span class="p">&lt;/</span><span class="nt">article</span><span class="p">&gt;</span>
+<span class="linenos">203</span>
+<span class="linenos">204</span>        <span class="p">&lt;</span><span class="nt">article</span> <span class="na">id</span><span class="o">=</span><span class="s">&quot;museo-de-la-memoria-barrial&quot;</span> <span class="na">data-lugar</span><span class="o">=</span><span class="s">&quot;museo-de-la-memoria-barrial&quot;</span> <span class="na">data-categoria</span><span class="o">=</span><span class="s">&quot;cultura&quot;</span>
+<span class="linenos">205</span>                 <span class="na">data-subcategoria</span><span class="o">=</span><span class="s">&quot;museo&quot;</span> <span class="na">data-zona</span><span class="o">=</span><span class="s">&quot;oeste&quot;</span> <span class="na">data-etiquetas</span><span class="o">=</span><span class="s">&quot;gratis familiar&quot;</span><span class="p">&gt;</span>
+<span class="linenos">206</span>          <span class="p">&lt;</span><span class="nt">div</span> <span class="na">data-portada</span> <span class="na">hidden</span><span class="p">&gt;&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+<span class="linenos">207</span>          <span class="p">&lt;</span><span class="nt">h3</span><span class="p">&gt;</span>Museo de la Memoria Barrial<span class="p">&lt;/</span><span class="nt">h3</span><span class="p">&gt;</span>
+<span class="linenos">208</span>          <span class="p">&lt;</span><span class="nt">p</span><span class="p">&gt;</span>Cultura · Museo · Zona Oeste<span class="p">&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
+<span class="linenos">209</span>          <span class="p">&lt;</span><span class="nt">p</span><span class="p">&gt;</span>Explora la historia de los barrios a través de fotografías y relatos.<span class="p">&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
+<span class="linenos">210</span>          <span class="p">&lt;</span><span class="nt">p</span><span class="p">&gt;&lt;</span><span class="nt">small</span><span class="p">&gt;</span>Entrada libre · En familia<span class="p">&lt;/</span><span class="nt">small</span><span class="p">&gt;&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
+<span class="linenos">211</span>          <span class="p">&lt;</span><span class="nt">button</span> <span class="na">type</span><span class="o">=</span><span class="s">&quot;button&quot;</span> <span class="na">commandfor</span><span class="o">=</span><span class="s">&quot;ficha-museo-de-la-memoria-barrial&quot;</span> <span class="na">command</span><span class="o">=</span><span class="s">&quot;show-modal&quot;</span>
+<span class="linenos">212</span>                  <span class="na">aria-label</span><span class="o">=</span><span class="s">&quot;Ver ficha de Museo de la Memoria Barrial&quot;</span><span class="p">&gt;</span>Ver ficha<span class="p">&lt;/</span><span class="nt">button</span><span class="p">&gt;</span>
+<span class="linenos">213</span>
+<span class="linenos">214</span>          <span class="p">&lt;</span><span class="nt">dialog</span> <span class="na">id</span><span class="o">=</span><span class="s">&quot;ficha-museo-de-la-memoria-barrial&quot;</span> <span class="na">aria-labelledby</span><span class="o">=</span><span class="s">&quot;titulo-museo-de-la-memoria-barrial&quot;</span><span class="p">&gt;</span>
+<span class="linenos">215</span>            <span class="p">&lt;</span><span class="nt">h4</span> <span class="na">id</span><span class="o">=</span><span class="s">&quot;titulo-museo-de-la-memoria-barrial&quot;</span><span class="p">&gt;</span>Museo de la Memoria Barrial<span class="p">&lt;/</span><span class="nt">h4</span><span class="p">&gt;</span>
+<span class="linenos">216</span>            <span class="p">&lt;</span><span class="nt">div</span> <span class="na">data-galeria</span> <span class="na">hidden</span><span class="p">&gt;&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+<span class="linenos">217</span>            <span class="p">&lt;</span><span class="nt">p</span><span class="p">&gt;</span>En las salas se pueden comparar fotografías antiguas con vistas actuales de las mismas calles.<span class="p">&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
+<span class="linenos">218</span>            <span class="p">&lt;</span><span class="nt">p</span><span class="p">&gt;&lt;</span><span class="nt">strong</span><span class="p">&gt;</span>Ubicación de ejemplo<span class="p">&lt;/</span><span class="nt">strong</span><span class="p">&gt;</span> · Zona Oeste, Cochabamba. Pasaje de la Estación, planta baja del centro vecinal.<span class="p">&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
+<span class="linenos">219</span>            <span class="p">&lt;</span><span class="nt">section</span> <span class="na">data-resenas</span><span class="p">&gt;</span>
+<span class="linenos">220</span>              <span class="p">&lt;</span><span class="nt">h5</span><span class="p">&gt;</span>Calificación y comentarios<span class="p">&lt;/</span><span class="nt">h5</span><span class="p">&gt;</span>
+<span class="linenos">221</span>              <span class="p">&lt;</span><span class="nt">p</span> <span class="na">data-promedio</span><span class="p">&gt;</span>Sin calificaciones<span class="p">&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
+<span class="linenos">222</span>              <span class="p">&lt;</span><span class="nt">p</span> <span class="na">data-sin-resenas</span><span class="p">&gt;</span>Todavía no hay comentarios.<span class="p">&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
+<span class="linenos">223</span>              <span class="p">&lt;</span><span class="nt">ul</span> <span class="na">data-comentarios</span><span class="p">&gt;&lt;/</span><span class="nt">ul</span><span class="p">&gt;</span>
+<span class="linenos">224</span>            <span class="p">&lt;/</span><span class="nt">section</span><span class="p">&gt;</span>
+<span class="linenos">225</span>            <span class="p">&lt;</span><span class="nt">form</span> <span class="na">method</span><span class="o">=</span><span class="s">&quot;dialog&quot;</span><span class="p">&gt;</span>
+<span class="linenos">226</span>              <span class="p">&lt;</span><span class="nt">button</span> <span class="na">type</span><span class="o">=</span><span class="s">&quot;submit&quot;</span> <span class="na">autofocus</span><span class="p">&gt;</span>Cerrar ficha<span class="p">&lt;/</span><span class="nt">button</span><span class="p">&gt;</span>
+<span class="linenos">227</span>            <span class="p">&lt;/</span><span class="nt">form</span><span class="p">&gt;</span>
+<span class="linenos">228</span>          <span class="p">&lt;/</span><span class="nt">dialog</span><span class="p">&gt;</span>
+<span class="linenos">229</span>        <span class="p">&lt;/</span><span class="nt">article</span><span class="p">&gt;</span>
+<span class="linenos">230</span>
+<span class="linenos">231</span>        <span class="p">&lt;</span><span class="nt">article</span> <span class="na">id</span><span class="o">=</span><span class="s">&quot;comercio&quot;</span> <span class="na">data-lugar</span><span class="o">=</span><span class="s">&quot;feria-de-los-artesanos&quot;</span> <span class="na">data-categoria</span><span class="o">=</span><span class="s">&quot;comercio&quot;</span>
+<span class="linenos">232</span>                 <span class="na">data-subcategoria</span><span class="o">=</span><span class="s">&quot;feria&quot;</span> <span class="na">data-zona</span><span class="o">=</span><span class="s">&quot;sur&quot;</span> <span class="na">data-etiquetas</span><span class="o">=</span><span class="s">&quot;aire-libre artesania gratis&quot;</span><span class="p">&gt;</span>
+<span class="linenos">233</span>          <span class="p">&lt;</span><span class="nt">div</span> <span class="na">data-portada</span> <span class="na">hidden</span><span class="p">&gt;&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+<span class="linenos">234</span>          <span class="p">&lt;</span><span class="nt">h3</span><span class="p">&gt;</span>Feria de los Artesanos<span class="p">&lt;/</span><span class="nt">h3</span><span class="p">&gt;</span>
+<span class="linenos">235</span>          <span class="p">&lt;</span><span class="nt">p</span><span class="p">&gt;</span>Comercio · Feria · Zona Sur<span class="p">&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
+<span class="linenos">236</span>          <span class="p">&lt;</span><span class="nt">p</span><span class="p">&gt;</span>Encuentra tejidos, cerámica y trabajos en cuero de productores locales.<span class="p">&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
+<span class="linenos">237</span>          <span class="p">&lt;</span><span class="nt">p</span><span class="p">&gt;&lt;</span><span class="nt">small</span><span class="p">&gt;</span>Al aire libre · Artesanía · Entrada libre<span class="p">&lt;/</span><span class="nt">small</span><span class="p">&gt;&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
+<span class="linenos">238</span>          <span class="p">&lt;</span><span class="nt">button</span> <span class="na">type</span><span class="o">=</span><span class="s">&quot;button&quot;</span> <span class="na">commandfor</span><span class="o">=</span><span class="s">&quot;ficha-feria-de-los-artesanos&quot;</span> <span class="na">command</span><span class="o">=</span><span class="s">&quot;show-modal&quot;</span>
+<span class="linenos">239</span>                  <span class="na">aria-label</span><span class="o">=</span><span class="s">&quot;Ver ficha de Feria de los Artesanos&quot;</span><span class="p">&gt;</span>Ver ficha<span class="p">&lt;/</span><span class="nt">button</span><span class="p">&gt;</span>
+<span class="linenos">240</span>
+<span class="linenos">241</span>          <span class="p">&lt;</span><span class="nt">dialog</span> <span class="na">id</span><span class="o">=</span><span class="s">&quot;ficha-feria-de-los-artesanos&quot;</span> <span class="na">aria-labelledby</span><span class="o">=</span><span class="s">&quot;titulo-feria-de-los-artesanos&quot;</span><span class="p">&gt;</span>
+<span class="linenos">242</span>            <span class="p">&lt;</span><span class="nt">h4</span> <span class="na">id</span><span class="o">=</span><span class="s">&quot;titulo-feria-de-los-artesanos&quot;</span><span class="p">&gt;</span>Feria de los Artesanos<span class="p">&lt;/</span><span class="nt">h4</span><span class="p">&gt;</span>
+<span class="linenos">243</span>            <span class="p">&lt;</span><span class="nt">div</span> <span class="na">data-galeria</span> <span class="na">hidden</span><span class="p">&gt;&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+<span class="linenos">244</span>            <span class="p">&lt;</span><span class="nt">p</span><span class="p">&gt;</span>Los puestos se agrupan por oficio. En el sector de tejidos se pueden conocer los materiales y las técnicas de cada pieza.<span class="p">&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
+<span class="linenos">245</span>            <span class="p">&lt;</span><span class="nt">p</span><span class="p">&gt;&lt;</span><span class="nt">strong</span><span class="p">&gt;</span>Ubicación de ejemplo<span class="p">&lt;/</span><span class="nt">strong</span><span class="p">&gt;</span> · Zona Sur, Cochabamba. Plazuela del Telar, ingreso por la calle de los Tejedores.<span class="p">&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
+<span class="linenos">246</span>            <span class="p">&lt;</span><span class="nt">section</span> <span class="na">data-resenas</span><span class="p">&gt;</span>
+<span class="linenos">247</span>              <span class="p">&lt;</span><span class="nt">h5</span><span class="p">&gt;</span>Calificación y comentarios<span class="p">&lt;/</span><span class="nt">h5</span><span class="p">&gt;</span>
+<span class="linenos">248</span>              <span class="p">&lt;</span><span class="nt">p</span> <span class="na">data-promedio</span><span class="p">&gt;</span>Sin calificaciones<span class="p">&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
+<span class="linenos">249</span>              <span class="p">&lt;</span><span class="nt">p</span> <span class="na">data-sin-resenas</span><span class="p">&gt;</span>Todavía no hay comentarios.<span class="p">&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
+<span class="linenos">250</span>              <span class="p">&lt;</span><span class="nt">ul</span> <span class="na">data-comentarios</span><span class="p">&gt;&lt;/</span><span class="nt">ul</span><span class="p">&gt;</span>
+<span class="linenos">251</span>            <span class="p">&lt;/</span><span class="nt">section</span><span class="p">&gt;</span>
+<span class="linenos">252</span>            <span class="p">&lt;</span><span class="nt">form</span> <span class="na">method</span><span class="o">=</span><span class="s">&quot;dialog&quot;</span><span class="p">&gt;</span>
+<span class="linenos">253</span>              <span class="p">&lt;</span><span class="nt">button</span> <span class="na">type</span><span class="o">=</span><span class="s">&quot;submit&quot;</span> <span class="na">autofocus</span><span class="p">&gt;</span>Cerrar ficha<span class="p">&lt;/</span><span class="nt">button</span><span class="p">&gt;</span>
+<span class="linenos">254</span>            <span class="p">&lt;/</span><span class="nt">form</span><span class="p">&gt;</span>
+<span class="linenos">255</span>          <span class="p">&lt;/</span><span class="nt">dialog</span><span class="p">&gt;</span>
+<span class="linenos">256</span>        <span class="p">&lt;/</span><span class="nt">article</span><span class="p">&gt;</span>
+<span class="linenos">257</span>
+<span class="linenos">258</span>        <span class="p">&lt;</span><span class="nt">article</span> <span class="na">id</span><span class="o">=</span><span class="s">&quot;deporte&quot;</span> <span class="na">data-lugar</span><span class="o">=</span><span class="s">&quot;circuito-de-los-molles&quot;</span> <span class="na">data-categoria</span><span class="o">=</span><span class="s">&quot;deporte&quot;</span>
+<span class="linenos">259</span>                 <span class="na">data-subcategoria</span><span class="o">=</span><span class="s">&quot;circuito-deportivo&quot;</span> <span class="na">data-zona</span><span class="o">=</span><span class="s">&quot;este&quot;</span> <span class="na">data-etiquetas</span><span class="o">=</span><span class="s">&quot;aire-libre familiar gratis&quot;</span><span class="p">&gt;</span>
+<span class="linenos">260</span>          <span class="p">&lt;</span><span class="nt">div</span> <span class="na">data-portada</span> <span class="na">hidden</span><span class="p">&gt;&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+<span class="linenos">261</span>          <span class="p">&lt;</span><span class="nt">h3</span><span class="p">&gt;</span>Circuito de los Molles<span class="p">&lt;/</span><span class="nt">h3</span><span class="p">&gt;</span>
+<span class="linenos">262</span>          <span class="p">&lt;</span><span class="nt">p</span><span class="p">&gt;</span>Deporte · Circuito deportivo · Zona Este<span class="p">&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
+<span class="linenos">263</span>          <span class="p">&lt;</span><span class="nt">p</span><span class="p">&gt;</span>Sal a caminar o correr entre molles y áreas de descanso.<span class="p">&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
+<span class="linenos">264</span>          <span class="p">&lt;</span><span class="nt">p</span><span class="p">&gt;&lt;</span><span class="nt">small</span><span class="p">&gt;</span>Al aire libre · En familia · Entrada libre<span class="p">&lt;/</span><span class="nt">small</span><span class="p">&gt;&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
+<span class="linenos">265</span>          <span class="p">&lt;</span><span class="nt">button</span> <span class="na">type</span><span class="o">=</span><span class="s">&quot;button&quot;</span> <span class="na">commandfor</span><span class="o">=</span><span class="s">&quot;ficha-circuito-de-los-molles&quot;</span> <span class="na">command</span><span class="o">=</span><span class="s">&quot;show-modal&quot;</span>
+<span class="linenos">266</span>                  <span class="na">aria-label</span><span class="o">=</span><span class="s">&quot;Ver ficha de Circuito de los Molles&quot;</span><span class="p">&gt;</span>Ver ficha<span class="p">&lt;/</span><span class="nt">button</span><span class="p">&gt;</span>
+<span class="linenos">267</span>
+<span class="linenos">268</span>          <span class="p">&lt;</span><span class="nt">dialog</span> <span class="na">id</span><span class="o">=</span><span class="s">&quot;ficha-circuito-de-los-molles&quot;</span> <span class="na">aria-labelledby</span><span class="o">=</span><span class="s">&quot;titulo-circuito-de-los-molles&quot;</span><span class="p">&gt;</span>
+<span class="linenos">269</span>            <span class="p">&lt;</span><span class="nt">h4</span> <span class="na">id</span><span class="o">=</span><span class="s">&quot;titulo-circuito-de-los-molles&quot;</span><span class="p">&gt;</span>Circuito de los Molles<span class="p">&lt;/</span><span class="nt">h4</span><span class="p">&gt;</span>
+<span class="linenos">270</span>            <span class="p">&lt;</span><span class="nt">div</span> <span class="na">data-galeria</span> <span class="na">hidden</span><span class="p">&gt;&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+<span class="linenos">271</span>            <span class="p">&lt;</span><span class="nt">p</span><span class="p">&gt;</span>El circuito tiene un tramo corto para caminatas en familia y otro más largo para correr.<span class="p">&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
+<span class="linenos">272</span>            <span class="p">&lt;</span><span class="nt">p</span><span class="p">&gt;&lt;</span><span class="nt">strong</span><span class="p">&gt;</span>Ubicación de ejemplo<span class="p">&lt;/</span><span class="nt">strong</span><span class="p">&gt;</span> · Zona Este, Cochabamba. Parque de los Molles, acceso por el lado este.<span class="p">&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
+<span class="linenos">273</span>            <span class="p">&lt;</span><span class="nt">section</span> <span class="na">data-resenas</span><span class="p">&gt;</span>
+<span class="linenos">274</span>              <span class="p">&lt;</span><span class="nt">h5</span><span class="p">&gt;</span>Calificación y comentarios<span class="p">&lt;/</span><span class="nt">h5</span><span class="p">&gt;</span>
+<span class="linenos">275</span>              <span class="p">&lt;</span><span class="nt">p</span> <span class="na">data-promedio</span><span class="p">&gt;</span>Sin calificaciones<span class="p">&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
+<span class="linenos">276</span>              <span class="p">&lt;</span><span class="nt">p</span> <span class="na">data-sin-resenas</span><span class="p">&gt;</span>Todavía no hay comentarios.<span class="p">&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
+<span class="linenos">277</span>              <span class="p">&lt;</span><span class="nt">ul</span> <span class="na">data-comentarios</span><span class="p">&gt;&lt;/</span><span class="nt">ul</span><span class="p">&gt;</span>
+<span class="linenos">278</span>            <span class="p">&lt;/</span><span class="nt">section</span><span class="p">&gt;</span>
+<span class="linenos">279</span>            <span class="p">&lt;</span><span class="nt">form</span> <span class="na">method</span><span class="o">=</span><span class="s">&quot;dialog&quot;</span><span class="p">&gt;</span>
+<span class="linenos">280</span>              <span class="p">&lt;</span><span class="nt">button</span> <span class="na">type</span><span class="o">=</span><span class="s">&quot;submit&quot;</span> <span class="na">autofocus</span><span class="p">&gt;</span>Cerrar ficha<span class="p">&lt;/</span><span class="nt">button</span><span class="p">&gt;</span>
+<span class="linenos">281</span>            <span class="p">&lt;/</span><span class="nt">form</span><span class="p">&gt;</span>
+<span class="linenos">282</span>          <span class="p">&lt;/</span><span class="nt">dialog</span><span class="p">&gt;</span>
+<span class="linenos">283</span>        <span class="p">&lt;/</span><span class="nt">article</span><span class="p">&gt;</span>
+<span class="linenos">284</span>
+<span class="linenos">285</span>        <span class="p">&lt;</span><span class="nt">article</span> <span class="na">id</span><span class="o">=</span><span class="s">&quot;servicios&quot;</span> <span class="na">data-lugar</span><span class="o">=</span><span class="s">&quot;punto-de-orientacion-del-valle&quot;</span> <span class="na">data-categoria</span><span class="o">=</span><span class="s">&quot;servicios&quot;</span>
+<span class="linenos">286</span>                 <span class="na">data-subcategoria</span><span class="o">=</span><span class="s">&quot;punto-de-informacion&quot;</span> <span class="na">data-zona</span><span class="o">=</span><span class="s">&quot;centro&quot;</span> <span class="na">data-etiquetas</span><span class="o">=</span><span class="s">&quot;gratis&quot;</span><span class="p">&gt;</span>
+<span class="linenos">287</span>          <span class="p">&lt;</span><span class="nt">div</span> <span class="na">data-portada</span> <span class="na">hidden</span><span class="p">&gt;&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+<span class="linenos">288</span>          <span class="p">&lt;</span><span class="nt">h3</span><span class="p">&gt;</span>Punto de Orientación del Valle<span class="p">&lt;/</span><span class="nt">h3</span><span class="p">&gt;</span>
+<span class="linenos">289</span>          <span class="p">&lt;</span><span class="nt">p</span><span class="p">&gt;</span>Servicios · Punto de información · Zona Centro<span class="p">&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
+<span class="linenos">290</span>          <span class="p">&lt;</span><span class="nt">p</span><span class="p">&gt;</span>Planifica un recorrido por los barrios de Cochabamba.<span class="p">&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
+<span class="linenos">291</span>          <span class="p">&lt;</span><span class="nt">p</span><span class="p">&gt;&lt;</span><span class="nt">small</span><span class="p">&gt;</span>Entrada libre<span class="p">&lt;/</span><span class="nt">small</span><span class="p">&gt;&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
+<span class="linenos">292</span>          <span class="p">&lt;</span><span class="nt">button</span> <span class="na">type</span><span class="o">=</span><span class="s">&quot;button&quot;</span> <span class="na">commandfor</span><span class="o">=</span><span class="s">&quot;ficha-punto-de-orientacion-del-valle&quot;</span> <span class="na">command</span><span class="o">=</span><span class="s">&quot;show-modal&quot;</span>
+<span class="linenos">293</span>                  <span class="na">aria-label</span><span class="o">=</span><span class="s">&quot;Ver ficha de Punto de Orientación del Valle&quot;</span><span class="p">&gt;</span>Ver ficha<span class="p">&lt;/</span><span class="nt">button</span><span class="p">&gt;</span>
+<span class="linenos">294</span>
+<span class="linenos">295</span>          <span class="p">&lt;</span><span class="nt">dialog</span> <span class="na">id</span><span class="o">=</span><span class="s">&quot;ficha-punto-de-orientacion-del-valle&quot;</span> <span class="na">aria-labelledby</span><span class="o">=</span><span class="s">&quot;titulo-punto-de-orientacion-del-valle&quot;</span><span class="p">&gt;</span>
+<span class="linenos">296</span>            <span class="p">&lt;</span><span class="nt">h4</span> <span class="na">id</span><span class="o">=</span><span class="s">&quot;titulo-punto-de-orientacion-del-valle&quot;</span><span class="p">&gt;</span>Punto de Orientación del Valle<span class="p">&lt;/</span><span class="nt">h4</span><span class="p">&gt;</span>
+<span class="linenos">297</span>            <span class="p">&lt;</span><span class="nt">div</span> <span class="na">data-galeria</span> <span class="na">hidden</span><span class="p">&gt;&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+<span class="linenos">298</span>            <span class="p">&lt;</span><span class="nt">p</span><span class="p">&gt;</span>Consulta mapas de recorridos a pie y combina paradas culturales y gastronómicas en el mismo barrio.<span class="p">&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
+<span class="linenos">299</span>            <span class="p">&lt;</span><span class="nt">p</span><span class="p">&gt;&lt;</span><span class="nt">strong</span><span class="p">&gt;</span>Ubicación de ejemplo<span class="p">&lt;/</span><span class="nt">strong</span><span class="p">&gt;</span> · Zona Centro, Cochabamba. Galería del Valle, junto al ingreso principal.<span class="p">&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
+<span class="linenos">300</span>            <span class="p">&lt;</span><span class="nt">section</span> <span class="na">data-resenas</span><span class="p">&gt;</span>
+<span class="linenos">301</span>              <span class="p">&lt;</span><span class="nt">h5</span><span class="p">&gt;</span>Calificación y comentarios<span class="p">&lt;/</span><span class="nt">h5</span><span class="p">&gt;</span>
+<span class="linenos">302</span>              <span class="p">&lt;</span><span class="nt">p</span> <span class="na">data-promedio</span><span class="p">&gt;</span>Sin calificaciones<span class="p">&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
+<span class="linenos">303</span>              <span class="p">&lt;</span><span class="nt">p</span> <span class="na">data-sin-resenas</span><span class="p">&gt;</span>Todavía no hay comentarios.<span class="p">&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
+<span class="linenos">304</span>              <span class="p">&lt;</span><span class="nt">ul</span> <span class="na">data-comentarios</span><span class="p">&gt;&lt;/</span><span class="nt">ul</span><span class="p">&gt;</span>
+<span class="linenos">305</span>            <span class="p">&lt;/</span><span class="nt">section</span><span class="p">&gt;</span>
+<span class="linenos">306</span>            <span class="p">&lt;</span><span class="nt">form</span> <span class="na">method</span><span class="o">=</span><span class="s">&quot;dialog&quot;</span><span class="p">&gt;</span>
+<span class="linenos">307</span>              <span class="p">&lt;</span><span class="nt">button</span> <span class="na">type</span><span class="o">=</span><span class="s">&quot;submit&quot;</span> <span class="na">autofocus</span><span class="p">&gt;</span>Cerrar ficha<span class="p">&lt;/</span><span class="nt">button</span><span class="p">&gt;</span>
+<span class="linenos">308</span>            <span class="p">&lt;/</span><span class="nt">form</span><span class="p">&gt;</span>
+<span class="linenos">309</span>          <span class="p">&lt;/</span><span class="nt">dialog</span><span class="p">&gt;</span>
+<span class="linenos">310</span>        <span class="p">&lt;/</span><span class="nt">article</span><span class="p">&gt;</span>
+<span class="linenos">311</span>      <span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+<span class="linenos">312</span>      <span class="p">&lt;</span><span class="nt">p</span><span class="p">&gt;&lt;</span><span class="nt">a</span> <span class="na">href</span><span class="o">=</span><span class="s">&quot;#filtros&quot;</span><span class="p">&gt;</span>Volver a los filtros<span class="p">&lt;/</span><span class="nt">a</span><span class="p">&gt;&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
+<span class="linenos">313</span>    <span class="p">&lt;/</span><span class="nt">section</span><span class="p">&gt;</span>
+<span class="linenos">314</span>
+<span class="linenos">315</span>    <span class="cm">&lt;!-- RF06 y RF07: habilitar el envío al integrar el almacenamiento de propuestas pendientes. --&gt;</span>
+<span class="linenos">316</span>    <span class="p">&lt;</span><span class="nt">section</span> <span class="na">id</span><span class="o">=</span><span class="s">&quot;proponer&quot;</span> <span class="na">aria-labelledby</span><span class="o">=</span><span class="s">&quot;titulo-proponer&quot;</span><span class="p">&gt;</span>
+<span class="linenos">317</span>      <span class="p">&lt;</span><span class="nt">h2</span> <span class="na">id</span><span class="o">=</span><span class="s">&quot;titulo-proponer&quot;</span><span class="p">&gt;</span>Proponer un lugar<span class="p">&lt;/</span><span class="nt">h2</span><span class="p">&gt;</span>
+<span class="linenos">318</span>      <span class="p">&lt;</span><span class="nt">p</span> <span class="na">id</span><span class="o">=</span><span class="s">&quot;aviso-propuesta&quot;</span><span class="p">&gt;</span>Completa los campos obligatorios marcados con *. Esta versión todavía no guarda ni envía datos.<span class="p">&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
+<span class="linenos">319</span>      <span class="p">&lt;</span><span class="nt">form</span> <span class="na">id</span><span class="o">=</span><span class="s">&quot;form-lugar&quot;</span> <span class="na">method</span><span class="o">=</span><span class="s">&quot;post&quot;</span> <span class="na">aria-describedby</span><span class="o">=</span><span class="s">&quot;aviso-propuesta&quot;</span><span class="p">&gt;</span>
+<span class="linenos">320</span>        <span class="p">&lt;</span><span class="nt">fieldset</span><span class="p">&gt;</span>
+<span class="linenos">321</span>          <span class="p">&lt;</span><span class="nt">legend</span><span class="p">&gt;</span>Datos del lugar<span class="p">&lt;/</span><span class="nt">legend</span><span class="p">&gt;</span>
+<span class="linenos">322</span>          <span class="p">&lt;</span><span class="nt">p</span><span class="p">&gt;</span>
+<span class="linenos">323</span>            <span class="p">&lt;</span><span class="nt">label</span> <span class="na">for</span><span class="o">=</span><span class="s">&quot;nombre-lugar&quot;</span><span class="p">&gt;</span>Nombre *<span class="p">&lt;/</span><span class="nt">label</span><span class="p">&gt;</span>
+<span class="linenos">324</span>            <span class="p">&lt;</span><span class="nt">input</span> <span class="na">id</span><span class="o">=</span><span class="s">&quot;nombre-lugar&quot;</span> <span class="na">name</span><span class="o">=</span><span class="s">&quot;nombre&quot;</span> <span class="na">required</span> <span class="na">maxlength</span><span class="o">=</span><span class="s">&quot;100&quot;</span><span class="p">&gt;</span>
+<span class="linenos">325</span>          <span class="p">&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
+<span class="linenos">326</span>          <span class="p">&lt;</span><span class="nt">p</span><span class="p">&gt;</span>
+<span class="linenos">327</span>            <span class="p">&lt;</span><span class="nt">label</span> <span class="na">for</span><span class="o">=</span><span class="s">&quot;tipo-lugar&quot;</span><span class="p">&gt;</span>Categoría y subcategoría *<span class="p">&lt;/</span><span class="nt">label</span><span class="p">&gt;</span>
+<span class="linenos">328</span>            <span class="p">&lt;</span><span class="nt">select</span> <span class="na">id</span><span class="o">=</span><span class="s">&quot;tipo-lugar&quot;</span> <span class="na">name</span><span class="o">=</span><span class="s">&quot;subcategoria&quot;</span> <span class="na">required</span><span class="p">&gt;</span>
+<span class="linenos">329</span>              <span class="p">&lt;</span><span class="nt">option</span> <span class="na">value</span><span class="o">=</span><span class="s">&quot;&quot;</span><span class="p">&gt;</span>Elige una opción<span class="p">&lt;/</span><span class="nt">option</span><span class="p">&gt;</span>
+<span class="linenos">330</span>              <span class="p">&lt;</span><span class="nt">optgroup</span> <span class="na">label</span><span class="o">=</span><span class="s">&quot;Gastronomía&quot;</span> <span class="na">data-categoria</span><span class="o">=</span><span class="s">&quot;gastronomia&quot;</span><span class="p">&gt;</span>
+<span class="linenos">331</span>                <span class="p">&lt;</span><span class="nt">option</span> <span class="na">value</span><span class="o">=</span><span class="s">&quot;comida-tradicional&quot;</span><span class="p">&gt;</span>Comida tradicional<span class="p">&lt;/</span><span class="nt">option</span><span class="p">&gt;</span>
+<span class="linenos">332</span>                <span class="p">&lt;</span><span class="nt">option</span> <span class="na">value</span><span class="o">=</span><span class="s">&quot;cafeteria&quot;</span><span class="p">&gt;</span>Cafetería<span class="p">&lt;/</span><span class="nt">option</span><span class="p">&gt;</span>
+<span class="linenos">333</span>              <span class="p">&lt;/</span><span class="nt">optgroup</span><span class="p">&gt;</span>
+<span class="linenos">334</span>              <span class="p">&lt;</span><span class="nt">optgroup</span> <span class="na">label</span><span class="o">=</span><span class="s">&quot;Turismo&quot;</span> <span class="na">data-categoria</span><span class="o">=</span><span class="s">&quot;turismo&quot;</span><span class="p">&gt;</span>
+<span class="linenos">335</span>                <span class="p">&lt;</span><span class="nt">option</span> <span class="na">value</span><span class="o">=</span><span class="s">&quot;mirador&quot;</span><span class="p">&gt;</span>Mirador<span class="p">&lt;/</span><span class="nt">option</span><span class="p">&gt;</span>
+<span class="linenos">336</span>                <span class="p">&lt;</span><span class="nt">option</span> <span class="na">value</span><span class="o">=</span><span class="s">&quot;parque&quot;</span><span class="p">&gt;</span>Parque<span class="p">&lt;/</span><span class="nt">option</span><span class="p">&gt;</span>
+<span class="linenos">337</span>              <span class="p">&lt;/</span><span class="nt">optgroup</span><span class="p">&gt;</span>
+<span class="linenos">338</span>              <span class="p">&lt;</span><span class="nt">optgroup</span> <span class="na">label</span><span class="o">=</span><span class="s">&quot;Cultura&quot;</span> <span class="na">data-categoria</span><span class="o">=</span><span class="s">&quot;cultura&quot;</span><span class="p">&gt;</span>
+<span class="linenos">339</span>                <span class="p">&lt;</span><span class="nt">option</span> <span class="na">value</span><span class="o">=</span><span class="s">&quot;museo&quot;</span><span class="p">&gt;</span>Museo<span class="p">&lt;/</span><span class="nt">option</span><span class="p">&gt;</span>
+<span class="linenos">340</span>                <span class="p">&lt;</span><span class="nt">option</span> <span class="na">value</span><span class="o">=</span><span class="s">&quot;teatro&quot;</span><span class="p">&gt;</span>Teatro<span class="p">&lt;/</span><span class="nt">option</span><span class="p">&gt;</span>
+<span class="linenos">341</span>              <span class="p">&lt;/</span><span class="nt">optgroup</span><span class="p">&gt;</span>
+<span class="linenos">342</span>              <span class="p">&lt;</span><span class="nt">optgroup</span> <span class="na">label</span><span class="o">=</span><span class="s">&quot;Comercio&quot;</span> <span class="na">data-categoria</span><span class="o">=</span><span class="s">&quot;comercio&quot;</span><span class="p">&gt;</span>
+<span class="linenos">343</span>                <span class="p">&lt;</span><span class="nt">option</span> <span class="na">value</span><span class="o">=</span><span class="s">&quot;feria&quot;</span><span class="p">&gt;</span>Feria<span class="p">&lt;/</span><span class="nt">option</span><span class="p">&gt;</span>
+<span class="linenos">344</span>                <span class="p">&lt;</span><span class="nt">option</span> <span class="na">value</span><span class="o">=</span><span class="s">&quot;mercado&quot;</span><span class="p">&gt;</span>Mercado<span class="p">&lt;/</span><span class="nt">option</span><span class="p">&gt;</span>
+<span class="linenos">345</span>              <span class="p">&lt;/</span><span class="nt">optgroup</span><span class="p">&gt;</span>
+<span class="linenos">346</span>              <span class="p">&lt;</span><span class="nt">optgroup</span> <span class="na">label</span><span class="o">=</span><span class="s">&quot;Deporte&quot;</span> <span class="na">data-categoria</span><span class="o">=</span><span class="s">&quot;deporte&quot;</span><span class="p">&gt;</span>
+<span class="linenos">347</span>                <span class="p">&lt;</span><span class="nt">option</span> <span class="na">value</span><span class="o">=</span><span class="s">&quot;circuito-deportivo&quot;</span><span class="p">&gt;</span>Circuito deportivo<span class="p">&lt;/</span><span class="nt">option</span><span class="p">&gt;</span>
+<span class="linenos">348</span>                <span class="p">&lt;</span><span class="nt">option</span> <span class="na">value</span><span class="o">=</span><span class="s">&quot;cancha&quot;</span><span class="p">&gt;</span>Cancha<span class="p">&lt;/</span><span class="nt">option</span><span class="p">&gt;</span>
+<span class="linenos">349</span>              <span class="p">&lt;/</span><span class="nt">optgroup</span><span class="p">&gt;</span>
+<span class="linenos">350</span>              <span class="p">&lt;</span><span class="nt">optgroup</span> <span class="na">label</span><span class="o">=</span><span class="s">&quot;Servicios&quot;</span> <span class="na">data-categoria</span><span class="o">=</span><span class="s">&quot;servicios&quot;</span><span class="p">&gt;</span>
+<span class="linenos">351</span>                <span class="p">&lt;</span><span class="nt">option</span> <span class="na">value</span><span class="o">=</span><span class="s">&quot;punto-de-informacion&quot;</span><span class="p">&gt;</span>Punto de información<span class="p">&lt;/</span><span class="nt">option</span><span class="p">&gt;</span>
+<span class="linenos">352</span>                <span class="p">&lt;</span><span class="nt">option</span> <span class="na">value</span><span class="o">=</span><span class="s">&quot;alquiler-de-bicicletas&quot;</span><span class="p">&gt;</span>Alquiler de bicicletas<span class="p">&lt;/</span><span class="nt">option</span><span class="p">&gt;</span>
+<span class="linenos">353</span>              <span class="p">&lt;/</span><span class="nt">optgroup</span><span class="p">&gt;</span>
+<span class="linenos">354</span>            <span class="p">&lt;/</span><span class="nt">select</span><span class="p">&gt;</span>
+<span class="linenos">355</span>          <span class="p">&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
+<span class="linenos">356</span>          <span class="p">&lt;</span><span class="nt">p</span><span class="p">&gt;</span>
+<span class="linenos">357</span>            <span class="p">&lt;</span><span class="nt">label</span> <span class="na">for</span><span class="o">=</span><span class="s">&quot;descripcion-lugar&quot;</span><span class="p">&gt;</span>¿Qué se puede hacer allí? *<span class="p">&lt;/</span><span class="nt">label</span><span class="p">&gt;&lt;</span><span class="nt">br</span><span class="p">&gt;</span>
+<span class="linenos">358</span>            <span class="p">&lt;</span><span class="nt">textarea</span> <span class="na">id</span><span class="o">=</span><span class="s">&quot;descripcion-lugar&quot;</span> <span class="na">name</span><span class="o">=</span><span class="s">&quot;descripcion&quot;</span> <span class="na">rows</span><span class="o">=</span><span class="s">&quot;4&quot;</span> <span class="na">cols</span><span class="o">=</span><span class="s">&quot;26&quot;</span> <span class="na">maxlength</span><span class="o">=</span><span class="s">&quot;800&quot;</span> <span class="na">required</span><span class="p">&gt;&lt;/</span><span class="nt">textarea</span><span class="p">&gt;</span>
+<span class="linenos">359</span>          <span class="p">&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
+<span class="linenos">360</span>          <span class="p">&lt;</span><span class="nt">fieldset</span><span class="p">&gt;</span>
+<span class="linenos">361</span>            <span class="p">&lt;</span><span class="nt">legend</span><span class="p">&gt;</span>Etiquetas del lugar<span class="p">&lt;/</span><span class="nt">legend</span><span class="p">&gt;</span>
+<span class="linenos">362</span>            <span class="p">&lt;</span><span class="nt">label</span><span class="p">&gt;&lt;</span><span class="nt">input</span> <span class="na">type</span><span class="o">=</span><span class="s">&quot;checkbox&quot;</span> <span class="na">name</span><span class="o">=</span><span class="s">&quot;etiquetas&quot;</span> <span class="na">value</span><span class="o">=</span><span class="s">&quot;patio&quot;</span><span class="p">&gt;</span> Patio<span class="p">&lt;/</span><span class="nt">label</span><span class="p">&gt;</span>
+<span class="linenos">363</span>            <span class="p">&lt;</span><span class="nt">label</span><span class="p">&gt;&lt;</span><span class="nt">input</span> <span class="na">type</span><span class="o">=</span><span class="s">&quot;checkbox&quot;</span> <span class="na">name</span><span class="o">=</span><span class="s">&quot;etiquetas&quot;</span> <span class="na">value</span><span class="o">=</span><span class="s">&quot;aire-libre&quot;</span><span class="p">&gt;</span> Al aire libre<span class="p">&lt;/</span><span class="nt">label</span><span class="p">&gt;</span>
+<span class="linenos">364</span>            <span class="p">&lt;</span><span class="nt">label</span><span class="p">&gt;&lt;</span><span class="nt">input</span> <span class="na">type</span><span class="o">=</span><span class="s">&quot;checkbox&quot;</span> <span class="na">name</span><span class="o">=</span><span class="s">&quot;etiquetas&quot;</span> <span class="na">value</span><span class="o">=</span><span class="s">&quot;familiar&quot;</span><span class="p">&gt;</span> En familia<span class="p">&lt;/</span><span class="nt">label</span><span class="p">&gt;</span>
+<span class="linenos">365</span>            <span class="p">&lt;</span><span class="nt">label</span><span class="p">&gt;&lt;</span><span class="nt">input</span> <span class="na">type</span><span class="o">=</span><span class="s">&quot;checkbox&quot;</span> <span class="na">name</span><span class="o">=</span><span class="s">&quot;etiquetas&quot;</span> <span class="na">value</span><span class="o">=</span><span class="s">&quot;gratis&quot;</span><span class="p">&gt;</span> Entrada libre<span class="p">&lt;/</span><span class="nt">label</span><span class="p">&gt;</span>
+<span class="linenos">366</span>            <span class="p">&lt;</span><span class="nt">label</span><span class="p">&gt;&lt;</span><span class="nt">input</span> <span class="na">type</span><span class="o">=</span><span class="s">&quot;checkbox&quot;</span> <span class="na">name</span><span class="o">=</span><span class="s">&quot;etiquetas&quot;</span> <span class="na">value</span><span class="o">=</span><span class="s">&quot;artesania&quot;</span><span class="p">&gt;</span> Artesanía<span class="p">&lt;/</span><span class="nt">label</span><span class="p">&gt;</span>
+<span class="linenos">367</span>          <span class="p">&lt;/</span><span class="nt">fieldset</span><span class="p">&gt;</span>
+<span class="linenos">368</span>        <span class="p">&lt;/</span><span class="nt">fieldset</span><span class="p">&gt;</span>
+<span class="linenos">369</span>        <span class="p">&lt;</span><span class="nt">fieldset</span><span class="p">&gt;</span>
+<span class="linenos">370</span>          <span class="p">&lt;</span><span class="nt">legend</span><span class="p">&gt;</span>Ubicación y fuente<span class="p">&lt;/</span><span class="nt">legend</span><span class="p">&gt;</span>
+<span class="linenos">371</span>          <span class="p">&lt;</span><span class="nt">p</span><span class="p">&gt;</span>
+<span class="linenos">372</span>            <span class="p">&lt;</span><span class="nt">label</span> <span class="na">for</span><span class="o">=</span><span class="s">&quot;zona-lugar&quot;</span><span class="p">&gt;</span>Zona de Cochabamba *<span class="p">&lt;/</span><span class="nt">label</span><span class="p">&gt;</span>
+<span class="linenos">373</span>            <span class="p">&lt;</span><span class="nt">select</span> <span class="na">id</span><span class="o">=</span><span class="s">&quot;zona-lugar&quot;</span> <span class="na">name</span><span class="o">=</span><span class="s">&quot;zona&quot;</span> <span class="na">required</span><span class="p">&gt;</span>
+<span class="linenos">374</span>              <span class="p">&lt;</span><span class="nt">option</span> <span class="na">value</span><span class="o">=</span><span class="s">&quot;&quot;</span><span class="p">&gt;</span>Elige una zona<span class="p">&lt;/</span><span class="nt">option</span><span class="p">&gt;</span>
+<span class="linenos">375</span>              <span class="p">&lt;</span><span class="nt">option</span> <span class="na">value</span><span class="o">=</span><span class="s">&quot;centro&quot;</span><span class="p">&gt;</span>Centro<span class="p">&lt;/</span><span class="nt">option</span><span class="p">&gt;</span>
+<span class="linenos">376</span>              <span class="p">&lt;</span><span class="nt">option</span> <span class="na">value</span><span class="o">=</span><span class="s">&quot;norte&quot;</span><span class="p">&gt;</span>Norte<span class="p">&lt;/</span><span class="nt">option</span><span class="p">&gt;</span>
+<span class="linenos">377</span>              <span class="p">&lt;</span><span class="nt">option</span> <span class="na">value</span><span class="o">=</span><span class="s">&quot;sur&quot;</span><span class="p">&gt;</span>Sur<span class="p">&lt;/</span><span class="nt">option</span><span class="p">&gt;</span>
+<span class="linenos">378</span>              <span class="p">&lt;</span><span class="nt">option</span> <span class="na">value</span><span class="o">=</span><span class="s">&quot;este&quot;</span><span class="p">&gt;</span>Este<span class="p">&lt;/</span><span class="nt">option</span><span class="p">&gt;</span>
+<span class="linenos">379</span>              <span class="p">&lt;</span><span class="nt">option</span> <span class="na">value</span><span class="o">=</span><span class="s">&quot;oeste&quot;</span><span class="p">&gt;</span>Oeste<span class="p">&lt;/</span><span class="nt">option</span><span class="p">&gt;</span>
+<span class="linenos">380</span>            <span class="p">&lt;/</span><span class="nt">select</span><span class="p">&gt;</span>
+<span class="linenos">381</span>          <span class="p">&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
+<span class="linenos">382</span>          <span class="p">&lt;</span><span class="nt">p</span><span class="p">&gt;</span>
+<span class="linenos">383</span>            <span class="p">&lt;</span><span class="nt">label</span> <span class="na">for</span><span class="o">=</span><span class="s">&quot;direccion-lugar&quot;</span><span class="p">&gt;</span>Dirección y referencias *<span class="p">&lt;/</span><span class="nt">label</span><span class="p">&gt;</span>
+<span class="linenos">384</span>            <span class="p">&lt;</span><span class="nt">input</span> <span class="na">id</span><span class="o">=</span><span class="s">&quot;direccion-lugar&quot;</span> <span class="na">name</span><span class="o">=</span><span class="s">&quot;direccion&quot;</span> <span class="na">maxlength</span><span class="o">=</span><span class="s">&quot;200&quot;</span> <span class="na">required</span><span class="p">&gt;</span>
+<span class="linenos">385</span>          <span class="p">&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
+<span class="linenos">386</span>          <span class="p">&lt;</span><span class="nt">p</span><span class="p">&gt;</span>
+<span class="linenos">387</span>            <span class="p">&lt;</span><span class="nt">label</span> <span class="na">for</span><span class="o">=</span><span class="s">&quot;fuente-lugar&quot;</span><span class="p">&gt;</span>Fuente de la información *<span class="p">&lt;/</span><span class="nt">label</span><span class="p">&gt;</span>
+<span class="linenos">388</span>            <span class="p">&lt;</span><span class="nt">input</span> <span class="na">id</span><span class="o">=</span><span class="s">&quot;fuente-lugar&quot;</span> <span class="na">name</span><span class="o">=</span><span class="s">&quot;fuente&quot;</span> <span class="na">placeholder</span><span class="o">=</span><span class="s">&quot;Enlace o referencia&quot;</span> <span class="na">maxlength</span><span class="o">=</span><span class="s">&quot;500&quot;</span> <span class="na">required</span><span class="p">&gt;</span>
+<span class="linenos">389</span>          <span class="p">&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
+<span class="linenos">390</span>          <span class="p">&lt;</span><span class="nt">p</span><span class="p">&gt;</span>
+<span class="linenos">391</span>            <span class="p">&lt;</span><span class="nt">label</span> <span class="na">for</span><span class="o">=</span><span class="s">&quot;foto-lugar&quot;</span><span class="p">&gt;</span>Enlace a una foto autorizada (opcional)<span class="p">&lt;/</span><span class="nt">label</span><span class="p">&gt;</span>
+<span class="linenos">392</span>            <span class="p">&lt;</span><span class="nt">input</span> <span class="na">type</span><span class="o">=</span><span class="s">&quot;url&quot;</span> <span class="na">id</span><span class="o">=</span><span class="s">&quot;foto-lugar&quot;</span> <span class="na">name</span><span class="o">=</span><span class="s">&quot;foto&quot;</span> <span class="na">placeholder</span><span class="o">=</span><span class="s">&quot;https://&quot;</span><span class="p">&gt;</span>
+<span class="linenos">393</span>          <span class="p">&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
+<span class="linenos">394</span>        <span class="p">&lt;/</span><span class="nt">fieldset</span><span class="p">&gt;</span>
+<span class="linenos">395</span>        <span class="p">&lt;</span><span class="nt">p</span><span class="p">&gt;</span>
+<span class="linenos">396</span>          <span class="p">&lt;</span><span class="nt">button</span> <span class="na">type</span><span class="o">=</span><span class="s">&quot;submit&quot;</span> <span class="na">disabled</span><span class="p">&gt;</span>Enviar a revisión<span class="p">&lt;/</span><span class="nt">button</span><span class="p">&gt;</span>
+<span class="linenos">397</span>          <span class="p">&lt;</span><span class="nt">button</span> <span class="na">type</span><span class="o">=</span><span class="s">&quot;reset&quot;</span><span class="p">&gt;</span>Limpiar formulario<span class="p">&lt;/</span><span class="nt">button</span><span class="p">&gt;</span>
+<span class="linenos">398</span>        <span class="p">&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
+<span class="linenos">399</span>        <span class="p">&lt;</span><span class="nt">p</span> <span class="na">id</span><span class="o">=</span><span class="s">&quot;estado-propuesta&quot;</span> <span class="na">role</span><span class="o">=</span><span class="s">&quot;status&quot;</span><span class="p">&gt;&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
+<span class="linenos">400</span>      <span class="p">&lt;/</span><span class="nt">form</span><span class="p">&gt;</span>
+<span class="linenos">401</span>      <span class="p">&lt;</span><span class="nt">ul</span> <span class="na">id</span><span class="o">=</span><span class="s">&quot;propuestas&quot;</span><span class="p">&gt;&lt;/</span><span class="nt">ul</span><span class="p">&gt;</span>
+<span class="linenos">402</span>    <span class="p">&lt;/</span><span class="nt">section</span><span class="p">&gt;</span>
+<span class="linenos">403</span>
+<span class="linenos">404</span>    <span class="cm">&lt;!-- RF04: insertar la galería solo si hay fotos. Añadir la imagen con su texto alternativo</span>
+<span class="linenos">405</span><span class="cm">         y mostrar los controles únicamente cuando haya más de una foto. --&gt;</span>
+<span class="linenos">406</span>    <span class="p">&lt;</span><span class="nt">template</span> <span class="na">id</span><span class="o">=</span><span class="s">&quot;plantilla-galeria&quot;</span><span class="p">&gt;</span>
+<span class="linenos">407</span>      <span class="p">&lt;</span><span class="nt">figure</span><span class="p">&gt;</span>
+<span class="linenos">408</span>        <span class="p">&lt;</span><span class="nt">div</span> <span class="na">data-foto</span><span class="p">&gt;&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+<span class="linenos">409</span>        <span class="p">&lt;</span><span class="nt">figcaption</span> <span class="na">data-pie</span><span class="p">&gt;&lt;/</span><span class="nt">figcaption</span><span class="p">&gt;</span>
+<span class="linenos">410</span>      <span class="p">&lt;/</span><span class="nt">figure</span><span class="p">&gt;</span>
+<span class="linenos">411</span>      <span class="p">&lt;</span><span class="nt">div</span> <span class="na">data-controles</span> <span class="na">hidden</span><span class="p">&gt;</span>
+<span class="linenos">412</span>        <span class="p">&lt;</span><span class="nt">button</span> <span class="na">type</span><span class="o">=</span><span class="s">&quot;button&quot;</span> <span class="na">data-accion</span><span class="o">=</span><span class="s">&quot;anterior&quot;</span> <span class="na">aria-label</span><span class="o">=</span><span class="s">&quot;Foto anterior&quot;</span><span class="p">&gt;</span>←<span class="p">&lt;/</span><span class="nt">button</span><span class="p">&gt;</span>
+<span class="linenos">413</span>        <span class="p">&lt;</span><span class="nt">output</span> <span class="na">data-posicion</span><span class="p">&gt;&lt;/</span><span class="nt">output</span><span class="p">&gt;</span>
+<span class="linenos">414</span>        <span class="p">&lt;</span><span class="nt">button</span> <span class="na">type</span><span class="o">=</span><span class="s">&quot;button&quot;</span> <span class="na">data-accion</span><span class="o">=</span><span class="s">&quot;siguiente&quot;</span> <span class="na">aria-label</span><span class="o">=</span><span class="s">&quot;Foto siguiente&quot;</span><span class="p">&gt;</span>→<span class="p">&lt;/</span><span class="nt">button</span><span class="p">&gt;</span>
+<span class="linenos">415</span>      <span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+<span class="linenos">416</span>    <span class="p">&lt;/</span><span class="nt">template</span><span class="p">&gt;</span>
+<span class="linenos">417</span>
+<span class="linenos">418</span>    <span class="cm">&lt;!-- RF05 y RF08: insertar en la ficha correspondiente. Solo las reseñas publicadas</span>
+<span class="linenos">419</span><span class="cm">         deben aparecer en la lista y contar para el promedio. --&gt;</span>
+<span class="linenos">420</span>    <span class="p">&lt;</span><span class="nt">template</span> <span class="na">id</span><span class="o">=</span><span class="s">&quot;plantilla-resena&quot;</span><span class="p">&gt;</span>
+<span class="linenos">421</span>      <span class="p">&lt;</span><span class="nt">form</span> <span class="na">method</span><span class="o">=</span><span class="s">&quot;post&quot;</span> <span class="na">data-form-resena</span><span class="p">&gt;</span>
+<span class="linenos">422</span>        <span class="p">&lt;</span><span class="nt">input</span> <span class="na">type</span><span class="o">=</span><span class="s">&quot;hidden&quot;</span> <span class="na">name</span><span class="o">=</span><span class="s">&quot;lugar&quot;</span><span class="p">&gt;</span>
+<span class="linenos">423</span>        <span class="p">&lt;</span><span class="nt">fieldset</span><span class="p">&gt;</span>
+<span class="linenos">424</span>          <span class="p">&lt;</span><span class="nt">legend</span><span class="p">&gt;</span>Comparte tu experiencia<span class="p">&lt;/</span><span class="nt">legend</span><span class="p">&gt;</span>
+<span class="linenos">425</span>          <span class="p">&lt;</span><span class="nt">label</span><span class="p">&gt;</span>Calificación
+<span class="linenos">426</span>            <span class="p">&lt;</span><span class="nt">select</span> <span class="na">name</span><span class="o">=</span><span class="s">&quot;calificacion&quot;</span> <span class="na">required</span><span class="p">&gt;</span>
+<span class="linenos">427</span>              <span class="p">&lt;</span><span class="nt">option</span> <span class="na">value</span><span class="o">=</span><span class="s">&quot;&quot;</span><span class="p">&gt;</span>Elige una puntuación<span class="p">&lt;/</span><span class="nt">option</span><span class="p">&gt;</span>
+<span class="linenos">428</span>              <span class="p">&lt;</span><span class="nt">option</span> <span class="na">value</span><span class="o">=</span><span class="s">&quot;1&quot;</span><span class="p">&gt;</span>1 de 5<span class="p">&lt;/</span><span class="nt">option</span><span class="p">&gt;</span>
+<span class="linenos">429</span>              <span class="p">&lt;</span><span class="nt">option</span> <span class="na">value</span><span class="o">=</span><span class="s">&quot;2&quot;</span><span class="p">&gt;</span>2 de 5<span class="p">&lt;/</span><span class="nt">option</span><span class="p">&gt;</span>
+<span class="linenos">430</span>              <span class="p">&lt;</span><span class="nt">option</span> <span class="na">value</span><span class="o">=</span><span class="s">&quot;3&quot;</span><span class="p">&gt;</span>3 de 5<span class="p">&lt;/</span><span class="nt">option</span><span class="p">&gt;</span>
+<span class="linenos">431</span>              <span class="p">&lt;</span><span class="nt">option</span> <span class="na">value</span><span class="o">=</span><span class="s">&quot;4&quot;</span><span class="p">&gt;</span>4 de 5<span class="p">&lt;/</span><span class="nt">option</span><span class="p">&gt;</span>
+<span class="linenos">432</span>              <span class="p">&lt;</span><span class="nt">option</span> <span class="na">value</span><span class="o">=</span><span class="s">&quot;5&quot;</span><span class="p">&gt;</span>5 de 5<span class="p">&lt;/</span><span class="nt">option</span><span class="p">&gt;</span>
+<span class="linenos">433</span>            <span class="p">&lt;/</span><span class="nt">select</span><span class="p">&gt;</span>
+<span class="linenos">434</span>          <span class="p">&lt;/</span><span class="nt">label</span><span class="p">&gt;</span>
+<span class="linenos">435</span>          <span class="p">&lt;</span><span class="nt">p</span><span class="p">&gt;</span>
+<span class="linenos">436</span>            <span class="p">&lt;</span><span class="nt">label</span><span class="p">&gt;</span>Comentario<span class="p">&lt;</span><span class="nt">br</span><span class="p">&gt;</span>
+<span class="linenos">437</span>              <span class="p">&lt;</span><span class="nt">textarea</span> <span class="na">name</span><span class="o">=</span><span class="s">&quot;comentario&quot;</span> <span class="na">rows</span><span class="o">=</span><span class="s">&quot;3&quot;</span> <span class="na">maxlength</span><span class="o">=</span><span class="s">&quot;500&quot;</span> <span class="na">required</span><span class="p">&gt;&lt;/</span><span class="nt">textarea</span><span class="p">&gt;</span>
+<span class="linenos">438</span>            <span class="p">&lt;/</span><span class="nt">label</span><span class="p">&gt;</span>
+<span class="linenos">439</span>          <span class="p">&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
+<span class="linenos">440</span>          <span class="p">&lt;</span><span class="nt">button</span> <span class="na">type</span><span class="o">=</span><span class="s">&quot;submit&quot;</span> <span class="na">disabled</span><span class="p">&gt;</span>Enviar reseña a revisión<span class="p">&lt;/</span><span class="nt">button</span><span class="p">&gt;</span>
+<span class="linenos">441</span>        <span class="p">&lt;/</span><span class="nt">fieldset</span><span class="p">&gt;</span>
+<span class="linenos">442</span>      <span class="p">&lt;/</span><span class="nt">form</span><span class="p">&gt;</span>
+<span class="linenos">443</span>    <span class="p">&lt;/</span><span class="nt">template</span><span class="p">&gt;</span>
+<span class="linenos">444</span>  <span class="p">&lt;/</span><span class="nt">main</span><span class="p">&gt;</span>
+<span class="linenos">445</span>
+<span class="linenos">446</span>  <span class="p">&lt;</span><span class="nt">footer</span><span class="p">&gt;</span>
+<span class="linenos">447</span>    <span class="p">&lt;</span><span class="nt">p</span><span class="p">&gt;&lt;</span><span class="nt">a</span> <span class="na">href</span><span class="o">=</span><span class="s">&quot;#inicio&quot;</span><span class="p">&gt;</span>Volver al inicio<span class="p">&lt;/</span><span class="nt">a</span><span class="p">&gt;&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
+<span class="linenos">448</span>    <span class="p">&lt;</span><span class="nt">small</span><span class="p">&gt;</span>Descubre Cochabamba · Proyecto académico de Diseño Web II · Grupo 3<span class="p">&lt;/</span><span class="nt">small</span><span class="p">&gt;</span>
+<span class="linenos">449</span>  <span class="p">&lt;/</span><span class="nt">footer</span><span class="p">&gt;</span>
+<span class="linenos">450</span>  <span class="p">&lt;</span><span class="nt">script</span> <span class="na">src</span><span class="o">=</span><span class="s">&quot;https://code.jquery.com/jquery-3.7.1.min.js&quot;</span><span class="p">&gt;&lt;/</span><span class="nt">script</span><span class="p">&gt;</span>
+<span class="linenos">451</span>  <span class="p">&lt;</span><span class="nt">script</span> <span class="na">src</span><span class="o">=</span><span class="s">&quot;js/app.js&quot;</span><span class="p">&gt;&lt;/</span><span class="nt">script</span><span class="p">&gt;</span>
+<span class="linenos">452</span><span class="p">&lt;/</span><span class="nt">body</span><span class="p">&gt;</span>
+<span class="linenos">453</span><span class="p">&lt;/</span><span class="nt">html</span><span class="p">&gt;</span>
+</pre></div>
 
-    // Recorremos cada tarjeta (article) del catálogo
-    $(&quot;#lista-lugares article&quot;).each(function () {
-      let nombre = $(this).find(&quot;h3&quot;).text().toLowerCase();
-      let coincide = nombre.includes(texto);
+<h2 style="page-break-before:always">C. css/estilos.css</h2><div class="hl"><pre><span></span><span class="linenos">  1</span><span class="c">/* Estilos básicos de Descubre Cochabamba */</span>
+<span class="linenos">  2</span>
+<span class="linenos">  3</span><span class="c">/* Para que los elementos con &quot;hidden&quot; realmente se oculten */</span>
+<span class="linenos">  4</span><span class="o">[</span><span class="nt">hidden</span><span class="o">]</span><span class="w"> </span><span class="p">{</span>
+<span class="linenos">  5</span><span class="w">  </span><span class="k">display</span><span class="p">:</span><span class="w"> </span><span class="kc">none</span><span class="p">;</span>
+<span class="linenos">  6</span><span class="p">}</span>
+<span class="linenos">  7</span>
+<span class="linenos">  8</span><span class="c">/* Todo el sitio */</span>
+<span class="linenos">  9</span><span class="nt">body</span><span class="w"> </span><span class="p">{</span>
+<span class="linenos"> 10</span><span class="w">  </span><span class="k">font-family</span><span class="p">:</span><span class="w"> </span><span class="n">Arial</span><span class="p">,</span><span class="w"> </span><span class="kc">sans-serif</span><span class="p">;</span>
+<span class="linenos"> 11</span><span class="w">  </span><span class="k">margin</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="linenos"> 12</span><span class="w">  </span><span class="k">color</span><span class="p">:</span><span class="w"> </span><span class="mh">#002b11</span><span class="p">;</span>
+<span class="linenos"> 13</span><span class="w">  </span><span class="k">line-height</span><span class="p">:</span><span class="w"> </span><span class="mf">1.5</span><span class="p">;</span>
+<span class="linenos"> 14</span><span class="p">}</span>
+<span class="linenos"> 15</span>
+<span class="linenos"> 16</span><span class="nt">a</span><span class="w"> </span><span class="p">{</span>
+<span class="linenos"> 17</span><span class="w">  </span><span class="k">color</span><span class="p">:</span><span class="w"> </span><span class="mh">#007a30</span><span class="p">;</span>
+<span class="linenos"> 18</span><span class="p">}</span>
+<span class="linenos"> 19</span>
+<span class="linenos"> 20</span><span class="c">/* Cabecera */</span>
+<span class="linenos"> 21</span><span class="nt">header</span><span class="w"> </span><span class="p">{</span>
+<span class="linenos"> 22</span><span class="w">  </span><span class="k">background-color</span><span class="p">:</span><span class="w"> </span><span class="mh">#002b11</span><span class="p">;</span>
+<span class="linenos"> 23</span><span class="w">  </span><span class="k">color</span><span class="p">:</span><span class="w"> </span><span class="kc">white</span><span class="p">;</span>
+<span class="linenos"> 24</span><span class="w">  </span><span class="k">padding</span><span class="p">:</span><span class="w"> </span><span class="mi">20</span><span class="kt">px</span><span class="p">;</span>
+<span class="linenos"> 25</span><span class="p">}</span>
+<span class="linenos"> 26</span>
+<span class="linenos"> 27</span><span class="nt">header</span><span class="w"> </span><span class="nt">a</span><span class="w"> </span><span class="p">{</span>
+<span class="linenos"> 28</span><span class="w">  </span><span class="k">color</span><span class="p">:</span><span class="w"> </span><span class="kc">white</span><span class="p">;</span>
+<span class="linenos"> 29</span><span class="w">  </span><span class="k">margin-right</span><span class="p">:</span><span class="w"> </span><span class="mi">10</span><span class="kt">px</span><span class="p">;</span>
+<span class="linenos"> 30</span><span class="p">}</span>
+<span class="linenos"> 31</span>
+<span class="linenos"> 32</span><span class="nt">header</span><span class="w"> </span><span class="nt">h1</span><span class="w"> </span><span class="p">{</span>
+<span class="linenos"> 33</span><span class="w">  </span><span class="k">margin</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="linenos"> 34</span><span class="p">}</span>
+<span class="linenos"> 35</span>
+<span class="linenos"> 36</span><span class="c">/* Contenido principal */</span>
+<span class="linenos"> 37</span><span class="nt">main</span><span class="w"> </span><span class="p">{</span>
+<span class="linenos"> 38</span><span class="w">  </span><span class="k">max-width</span><span class="p">:</span><span class="w"> </span><span class="mi">1000</span><span class="kt">px</span><span class="p">;</span>
+<span class="linenos"> 39</span><span class="w">  </span><span class="k">margin</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="kc">auto</span><span class="p">;</span>
+<span class="linenos"> 40</span><span class="w">  </span><span class="k">padding</span><span class="p">:</span><span class="w"> </span><span class="mi">20</span><span class="kt">px</span><span class="p">;</span>
+<span class="linenos"> 41</span><span class="p">}</span>
+<span class="linenos"> 42</span>
+<span class="linenos"> 43</span><span class="nt">section</span><span class="w"> </span><span class="p">{</span>
+<span class="linenos"> 44</span><span class="w">  </span><span class="k">margin-bottom</span><span class="p">:</span><span class="w"> </span><span class="mi">30</span><span class="kt">px</span><span class="p">;</span>
+<span class="linenos"> 45</span><span class="p">}</span>
+<span class="linenos"> 46</span>
+<span class="linenos"> 47</span><span class="c">/* Formularios */</span>
+<span class="linenos"> 48</span><span class="nt">form</span><span class="w"> </span><span class="p">{</span>
+<span class="linenos"> 49</span><span class="w">  </span><span class="k">background-color</span><span class="p">:</span><span class="w"> </span><span class="mh">#f4f7f5</span><span class="p">;</span>
+<span class="linenos"> 50</span><span class="w">  </span><span class="k">padding</span><span class="p">:</span><span class="w"> </span><span class="mi">15</span><span class="kt">px</span><span class="p">;</span>
+<span class="linenos"> 51</span><span class="w">  </span><span class="k">border</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="kt">px</span><span class="w"> </span><span class="kc">solid</span><span class="w"> </span><span class="mh">#cccccc</span><span class="p">;</span>
+<span class="linenos"> 52</span><span class="w">  </span><span class="k">border-radius</span><span class="p">:</span><span class="w"> </span><span class="mi">8</span><span class="kt">px</span><span class="p">;</span>
+<span class="linenos"> 53</span><span class="p">}</span>
+<span class="linenos"> 54</span>
+<span class="linenos"> 55</span><span class="nt">label</span><span class="w"> </span><span class="p">{</span>
+<span class="linenos"> 56</span><span class="w">  </span><span class="k">display</span><span class="p">:</span><span class="w"> </span><span class="kc">block</span><span class="p">;</span>
+<span class="linenos"> 57</span><span class="w">  </span><span class="k">margin-bottom</span><span class="p">:</span><span class="w"> </span><span class="mi">10</span><span class="kt">px</span><span class="p">;</span>
+<span class="linenos"> 58</span><span class="p">}</span>
+<span class="linenos"> 59</span>
+<span class="linenos"> 60</span><span class="nt">input</span><span class="o">,</span>
+<span class="linenos"> 61</span><span class="nt">select</span><span class="o">,</span>
+<span class="linenos"> 62</span><span class="nt">textarea</span><span class="w"> </span><span class="p">{</span>
+<span class="linenos"> 63</span><span class="w">  </span><span class="k">padding</span><span class="p">:</span><span class="w"> </span><span class="mi">6</span><span class="kt">px</span><span class="p">;</span>
+<span class="linenos"> 64</span><span class="w">  </span><span class="k">font-size</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="kt">rem</span><span class="p">;</span>
+<span class="linenos"> 65</span><span class="p">}</span>
+<span class="linenos"> 66</span>
+<span class="linenos"> 67</span><span class="nt">fieldset</span><span class="w"> </span><span class="p">{</span>
+<span class="linenos"> 68</span><span class="w">  </span><span class="k">border</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="kt">px</span><span class="w"> </span><span class="kc">solid</span><span class="w"> </span><span class="mh">#cccccc</span><span class="p">;</span>
+<span class="linenos"> 69</span><span class="w">  </span><span class="k">margin-bottom</span><span class="p">:</span><span class="w"> </span><span class="mi">10</span><span class="kt">px</span><span class="p">;</span>
+<span class="linenos"> 70</span><span class="p">}</span>
+<span class="linenos"> 71</span>
+<span class="linenos"> 72</span><span class="c">/* Botones */</span>
+<span class="linenos"> 73</span><span class="nt">button</span><span class="w"> </span><span class="p">{</span>
+<span class="linenos"> 74</span><span class="w">  </span><span class="k">background-color</span><span class="p">:</span><span class="w"> </span><span class="mh">#00eb5b</span><span class="p">;</span>
+<span class="linenos"> 75</span><span class="w">  </span><span class="k">color</span><span class="p">:</span><span class="w"> </span><span class="mh">#002b11</span><span class="p">;</span>
+<span class="linenos"> 76</span><span class="w">  </span><span class="k">border</span><span class="p">:</span><span class="w"> </span><span class="kc">none</span><span class="p">;</span>
+<span class="linenos"> 77</span><span class="w">  </span><span class="k">padding</span><span class="p">:</span><span class="w"> </span><span class="mi">8</span><span class="kt">px</span><span class="w"> </span><span class="mi">16</span><span class="kt">px</span><span class="p">;</span>
+<span class="linenos"> 78</span><span class="w">  </span><span class="k">border-radius</span><span class="p">:</span><span class="w"> </span><span class="mi">20</span><span class="kt">px</span><span class="p">;</span>
+<span class="linenos"> 79</span><span class="w">  </span><span class="k">font-weight</span><span class="p">:</span><span class="w"> </span><span class="kc">bold</span><span class="p">;</span>
+<span class="linenos"> 80</span><span class="w">  </span><span class="k">cursor</span><span class="p">:</span><span class="w"> </span><span class="kc">pointer</span><span class="p">;</span>
+<span class="linenos"> 81</span><span class="p">}</span>
+<span class="linenos"> 82</span>
+<span class="linenos"> 83</span><span class="nt">button</span><span class="p">:</span><span class="nd">hover</span><span class="w"> </span><span class="p">{</span>
+<span class="linenos"> 84</span><span class="w">  </span><span class="k">background-color</span><span class="p">:</span><span class="w"> </span><span class="mh">#00c94d</span><span class="p">;</span>
+<span class="linenos"> 85</span><span class="p">}</span>
+<span class="linenos"> 86</span>
+<span class="linenos"> 87</span><span class="nt">button</span><span class="p">:</span><span class="nd">disabled</span><span class="w"> </span><span class="p">{</span>
+<span class="linenos"> 88</span><span class="w">  </span><span class="k">background-color</span><span class="p">:</span><span class="w"> </span><span class="mh">#cccccc</span><span class="p">;</span>
+<span class="linenos"> 89</span><span class="w">  </span><span class="k">cursor</span><span class="p">:</span><span class="w"> </span><span class="kc">not-allowed</span><span class="p">;</span>
+<span class="linenos"> 90</span><span class="p">}</span>
+<span class="linenos"> 91</span>
+<span class="linenos"> 92</span><span class="c">/* Tarjetas de lugares */</span>
+<span class="linenos"> 93</span><span class="p">#</span><span class="nn">lista-lugares</span><span class="w"> </span><span class="p">{</span>
+<span class="linenos"> 94</span><span class="w">  </span><span class="k">display</span><span class="p">:</span><span class="w"> </span><span class="kc">flex</span><span class="p">;</span>
+<span class="linenos"> 95</span><span class="w">  </span><span class="k">flex-wrap</span><span class="p">:</span><span class="w"> </span><span class="kc">wrap</span><span class="p">;</span>
+<span class="linenos"> 96</span><span class="w">  </span><span class="k">gap</span><span class="p">:</span><span class="w"> </span><span class="mi">15</span><span class="kt">px</span><span class="p">;</span>
+<span class="linenos"> 97</span><span class="p">}</span>
+<span class="linenos"> 98</span>
+<span class="linenos"> 99</span><span class="nt">article</span><span class="w"> </span><span class="p">{</span>
+<span class="linenos">100</span><span class="w">  </span><span class="k">width</span><span class="p">:</span><span class="w"> </span><span class="mi">300</span><span class="kt">px</span><span class="p">;</span>
+<span class="linenos">101</span><span class="w">  </span><span class="k">border</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="kt">px</span><span class="w"> </span><span class="kc">solid</span><span class="w"> </span><span class="mh">#cccccc</span><span class="p">;</span>
+<span class="linenos">102</span><span class="w">  </span><span class="k">border-radius</span><span class="p">:</span><span class="w"> </span><span class="mi">8</span><span class="kt">px</span><span class="p">;</span>
+<span class="linenos">103</span><span class="w">  </span><span class="k">padding</span><span class="p">:</span><span class="w"> </span><span class="mi">15</span><span class="kt">px</span><span class="p">;</span>
+<span class="linenos">104</span><span class="p">}</span>
+<span class="linenos">105</span>
+<span class="linenos">106</span><span class="c">/* Ventana de la ficha */</span>
+<span class="linenos">107</span><span class="nt">dialog</span><span class="w"> </span><span class="p">{</span>
+<span class="linenos">108</span><span class="w">  </span><span class="k">max-width</span><span class="p">:</span><span class="w"> </span><span class="mi">500</span><span class="kt">px</span><span class="p">;</span>
+<span class="linenos">109</span><span class="w">  </span><span class="k">border-radius</span><span class="p">:</span><span class="w"> </span><span class="mi">8</span><span class="kt">px</span><span class="p">;</span>
+<span class="linenos">110</span><span class="p">}</span>
+<span class="linenos">111</span>
+<span class="linenos">112</span><span class="c">/* Pie de página */</span>
+<span class="linenos">113</span><span class="nt">footer</span><span class="w"> </span><span class="p">{</span>
+<span class="linenos">114</span><span class="w">  </span><span class="k">background-color</span><span class="p">:</span><span class="w"> </span><span class="mh">#002b11</span><span class="p">;</span>
+<span class="linenos">115</span><span class="w">  </span><span class="k">color</span><span class="p">:</span><span class="w"> </span><span class="kc">white</span><span class="p">;</span>
+<span class="linenos">116</span><span class="w">  </span><span class="k">padding</span><span class="p">:</span><span class="w"> </span><span class="mi">20</span><span class="kt">px</span><span class="p">;</span>
+<span class="linenos">117</span><span class="w">  </span><span class="k">text-align</span><span class="p">:</span><span class="w"> </span><span class="kc">center</span><span class="p">;</span>
+<span class="linenos">118</span><span class="p">}</span>
+<span class="linenos">119</span>
+<span class="linenos">120</span><span class="nt">footer</span><span class="w"> </span><span class="nt">a</span><span class="w"> </span><span class="p">{</span>
+<span class="linenos">121</span><span class="w">  </span><span class="k">color</span><span class="p">:</span><span class="w"> </span><span class="kc">white</span><span class="p">;</span>
+<span class="linenos">122</span><span class="p">}</span>
+</pre></div>
 
-      if (categoria !== &quot;&quot; &amp;&amp; $(this).data(&quot;categoria&quot;) !== categoria) {
-        coincide = false;
-      }
-      if (zona !== &quot;&quot; &amp;&amp; $(this).data(&quot;zona&quot;) !== zona) {
-        coincide = false;
-      }
-
-      if (coincide) {
-        $(this).fadeIn(300);    // efecto: aparece suavemente
-        total++;
-      } else {
-        $(this).fadeOut(300);   // efecto: desaparece suavemente
-      }
-    });
-
-    // Actualizamos los textos de la página
-    $(&quot;#resultados&quot;).text(total === 1 ? &quot;1 lugar&quot; : total + &quot; lugares&quot;);
-    $(&quot;#sin-resultados&quot;).prop(&quot;hidden&quot;, total &gt; 0);
-  }
-
-  // Eventos: se filtra al escribir, al cambiar un select o al enviar el formulario
-  $(&quot;#busqueda&quot;).keyup(filtrar);
-  $(&quot;#categoria&quot;).change(filtrar);
-  $(&quot;#zona&quot;).change(filtrar);
-
-  $(&quot;#aplicar-filtros&quot;).prop(&quot;disabled&quot;, false);   // el botón venía desactivado
-  $(&quot;#form-filtros&quot;).submit(function (evento) {
-    evento.preventDefault();    // evita que se recargue la página
-    filtrar();
-  });
-
-  // Al limpiar el formulario se vuelven a mostrar todos los lugares
-  $(&quot;#form-filtros&quot;).on(&quot;reset&quot;, function () {
-    setTimeout(filtrar, 0);     // esperamos a que se vacíen los campos
-  });
-
-  // ============================================================
-  // 2. TARJETAS: cambiar color al pasar el mouse
-  // ============================================================
-  $(&quot;#lista-lugares article&quot;).mouseenter(function () {
-    $(this).css(&quot;background-color&quot;, &quot;#e3fcec&quot;);
-  });
-  $(&quot;#lista-lugares article&quot;).mouseleave(function () {
-    $(this).css(&quot;background-color&quot;, &quot;&quot;);
-  });
-
-  // ============================================================
-  // 3. FORMULARIO &quot;PROPONER UN LUGAR&quot;
-  // ============================================================
-  $(&quot;#form-lugar button[type=submit]&quot;).prop(&quot;disabled&quot;, false);
-
-  // Contador de letras: creamos un elemento nuevo debajo del textarea
-  $(&quot;#descripcion-lugar&quot;).after(&quot;&lt;small id=&#x27;contador&#x27;&gt;0 / 800&lt;/small&gt;&quot;);
-  $(&quot;#descripcion-lugar&quot;).keyup(function () {
-    $(&quot;#contador&quot;).text($(this).val().length + &quot; / 800&quot;);
-  });
-
-  $(&quot;#form-lugar&quot;).submit(function (evento) {
-    evento.preventDefault();
-    let nombre = $(&quot;#nombre-lugar&quot;).val();
-
-    // Mensaje con efecto: primero se oculta, luego baja suavemente
-    $(&quot;#estado-propuesta&quot;)
-      .hide()
-      .text(&quot;¡Gracias! Tu propuesta \&quot;&quot; + nombre + &quot;\&quot; fue enviada a revisión.&quot;)
-      .slideDown(400);
-
-    // Agregamos el nombre a la lista de propuestas
-    $(&quot;#propuestas&quot;).append($(&quot;&lt;li&gt;&quot;).text(&quot;Propuesta enviada: &quot; + nombre));
-
-    this.reset();                 // vacía el formulario
-    $(&quot;#contador&quot;).text(&quot;0 / 800&quot;);
-  });
-
-});
-</pre>
-<h2 class="seccion" style="page-break-before:always">B. index.html</h2><pre>&lt;!DOCTYPE html&gt;
-&lt;html lang=&quot;es-BO&quot;&gt;
-&lt;head&gt;
-  &lt;meta charset=&quot;UTF-8&quot;&gt;
-  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
-  &lt;meta name=&quot;description&quot; content=&quot;Explora lugares de Cochabamba por zona, actividad e intereses y propone nuevos sitios para el catálogo.&quot;&gt;
-  &lt;title&gt;Descubre Cochabamba | Guía de lugares&lt;/title&gt;
-  &lt;link rel=&quot;stylesheet&quot; href=&quot;css/estilos.css&quot;&gt;
-&lt;/head&gt;
-&lt;body&gt;
-  &lt;header id=&quot;inicio&quot;&gt;
-    &lt;h1&gt;Descubre Cochabamba&lt;/h1&gt;
-    &lt;p&gt;¿Qué te gustaría hacer en la ciudad?&lt;/p&gt;
-    &lt;nav aria-label=&quot;Principal&quot;&gt;
-      &lt;a href=&quot;#filtros&quot;&gt;Buscar lugares&lt;/a&gt; ·
-      &lt;a href=&quot;#catalogo&quot;&gt;Ver catálogo&lt;/a&gt; ·
-      &lt;a href=&quot;#proponer&quot;&gt;Proponer un lugar&lt;/a&gt;
-    &lt;/nav&gt;
-    &lt;!-- RF01: los enlaces saltan a la primera tarjeta de cada categoría. --&gt;
-    &lt;nav aria-label=&quot;Categorías&quot;&gt;
-      &lt;p&gt;
-        &lt;a href=&quot;#gastronomia&quot; data-categoria=&quot;gastronomia&quot;&gt;Gastronomía&lt;/a&gt; ·
-        &lt;a href=&quot;#turismo&quot; data-categoria=&quot;turismo&quot;&gt;Turismo&lt;/a&gt; ·
-        &lt;a href=&quot;#cultura&quot; data-categoria=&quot;cultura&quot;&gt;Cultura&lt;/a&gt; ·
-        &lt;a href=&quot;#comercio&quot; data-categoria=&quot;comercio&quot;&gt;Comercio&lt;/a&gt; ·
-        &lt;a href=&quot;#deporte&quot; data-categoria=&quot;deporte&quot;&gt;Deporte&lt;/a&gt; ·
-        &lt;a href=&quot;#servicios&quot; data-categoria=&quot;servicios&quot;&gt;Servicios&lt;/a&gt;
-      &lt;/p&gt;
-    &lt;/nav&gt;
-  &lt;/header&gt;
-
-  &lt;main id=&quot;app&quot;&gt;
-    &lt;section id=&quot;filtros&quot; aria-labelledby=&quot;titulo-filtros&quot;&gt;
-      &lt;h2 id=&quot;titulo-filtros&quot;&gt;Buscar lugares&lt;/h2&gt;
-      &lt;!-- RF02: combinar los criterios, limitar las subcategorías y actualizar el total al filtrar o limpiar. --&gt;
-      &lt;form id=&quot;form-filtros&quot; role=&quot;search&quot; aria-describedby=&quot;aviso-filtros&quot;&gt;
-        &lt;p id=&quot;aviso-filtros&quot;&gt;Puedes elegir y limpiar los filtros. En esta maqueta se muestran todos los lugares.&lt;/p&gt;
-        &lt;p&gt;
-          &lt;label for=&quot;busqueda&quot;&gt;Nombre del lugar&lt;/label&gt;
-          &lt;input type=&quot;search&quot; id=&quot;busqueda&quot; name=&quot;busqueda&quot; placeholder=&quot;Ej. Museo del Valle&quot;&gt;
-        &lt;/p&gt;
-        &lt;p&gt;
-          &lt;label for=&quot;categoria&quot;&gt;Categoría&lt;/label&gt;
-          &lt;select id=&quot;categoria&quot; name=&quot;categoria&quot;&gt;
-            &lt;option value=&quot;&quot;&gt;Todas las categorías&lt;/option&gt;
-            &lt;option value=&quot;gastronomia&quot;&gt;Gastronomía&lt;/option&gt;
-            &lt;option value=&quot;turismo&quot;&gt;Turismo&lt;/option&gt;
-            &lt;option value=&quot;cultura&quot;&gt;Cultura&lt;/option&gt;
-            &lt;option value=&quot;comercio&quot;&gt;Comercio&lt;/option&gt;
-            &lt;option value=&quot;deporte&quot;&gt;Deporte&lt;/option&gt;
-            &lt;option value=&quot;servicios&quot;&gt;Servicios&lt;/option&gt;
-          &lt;/select&gt;
-        &lt;/p&gt;
-        &lt;p&gt;
-          &lt;label for=&quot;zona&quot;&gt;Zona&lt;/label&gt;
-          &lt;select id=&quot;zona&quot; name=&quot;zona&quot;&gt;
-            &lt;option value=&quot;&quot;&gt;Todas las zonas&lt;/option&gt;
-            &lt;option value=&quot;centro&quot;&gt;Centro&lt;/option&gt;
-            &lt;option value=&quot;norte&quot;&gt;Norte&lt;/option&gt;
-            &lt;option value=&quot;sur&quot;&gt;Sur&lt;/option&gt;
-            &lt;option value=&quot;este&quot;&gt;Este&lt;/option&gt;
-            &lt;option value=&quot;oeste&quot;&gt;Oeste&lt;/option&gt;
-          &lt;/select&gt;
-        &lt;/p&gt;
-        &lt;details&gt;
-          &lt;summary&gt;Subcategorías y etiquetas&lt;/summary&gt;
-          &lt;p&gt;
-            &lt;label for=&quot;subcategoria&quot;&gt;Subcategoría&lt;/label&gt;
-            &lt;select id=&quot;subcategoria&quot; name=&quot;subcategoria&quot;&gt;
-              &lt;option value=&quot;&quot;&gt;Todas&lt;/option&gt;
-              &lt;optgroup label=&quot;Gastronomía&quot; data-categoria=&quot;gastronomia&quot;&gt;
-                &lt;option value=&quot;comida-tradicional&quot;&gt;Comida tradicional&lt;/option&gt;
-                &lt;option value=&quot;cafeteria&quot;&gt;Cafetería&lt;/option&gt;
-              &lt;/optgroup&gt;
-              &lt;optgroup label=&quot;Turismo&quot; data-categoria=&quot;turismo&quot;&gt;
-                &lt;option value=&quot;mirador&quot;&gt;Mirador&lt;/option&gt;
-                &lt;option value=&quot;parque&quot;&gt;Parque&lt;/option&gt;
-              &lt;/optgroup&gt;
-              &lt;optgroup label=&quot;Cultura&quot; data-categoria=&quot;cultura&quot;&gt;
-                &lt;option value=&quot;museo&quot;&gt;Museo&lt;/option&gt;
-                &lt;option value=&quot;teatro&quot;&gt;Teatro&lt;/option&gt;
-              &lt;/optgroup&gt;
-              &lt;optgroup label=&quot;Comercio&quot; data-categoria=&quot;comercio&quot;&gt;
-                &lt;option value=&quot;feria&quot;&gt;Feria&lt;/option&gt;
-                &lt;option value=&quot;mercado&quot;&gt;Mercado&lt;/option&gt;
-              &lt;/optgroup&gt;
-              &lt;optgroup label=&quot;Deporte&quot; data-categoria=&quot;deporte&quot;&gt;
-                &lt;option value=&quot;circuito-deportivo&quot;&gt;Circuito deportivo&lt;/option&gt;
-                &lt;option value=&quot;cancha&quot;&gt;Cancha&lt;/option&gt;
-              &lt;/optgroup&gt;
-              &lt;optgroup label=&quot;Servicios&quot; data-categoria=&quot;servicios&quot;&gt;
-                &lt;option value=&quot;punto-de-informacion&quot;&gt;Punto de información&lt;/option&gt;
-                &lt;option value=&quot;alquiler-de-bicicletas&quot;&gt;Alquiler de bicicletas&lt;/option&gt;
-              &lt;/optgroup&gt;
-            &lt;/select&gt;
-          &lt;/p&gt;
-          &lt;fieldset&gt;
-            &lt;legend&gt;Etiquetas&lt;/legend&gt;
-            &lt;label&gt;&lt;input type=&quot;checkbox&quot; name=&quot;etiquetas&quot; value=&quot;patio&quot;&gt; Patio&lt;/label&gt;
-            &lt;label&gt;&lt;input type=&quot;checkbox&quot; name=&quot;etiquetas&quot; value=&quot;aire-libre&quot;&gt; Al aire libre&lt;/label&gt;
-            &lt;label&gt;&lt;input type=&quot;checkbox&quot; name=&quot;etiquetas&quot; value=&quot;familiar&quot;&gt; En familia&lt;/label&gt;
-            &lt;label&gt;&lt;input type=&quot;checkbox&quot; name=&quot;etiquetas&quot; value=&quot;gratis&quot;&gt; Entrada libre&lt;/label&gt;
-            &lt;label&gt;&lt;input type=&quot;checkbox&quot; name=&quot;etiquetas&quot; value=&quot;artesania&quot;&gt; Artesanía&lt;/label&gt;
-          &lt;/fieldset&gt;
-        &lt;/details&gt;
-        &lt;p&gt;
-          &lt;button type=&quot;submit&quot; id=&quot;aplicar-filtros&quot; disabled&gt;Aplicar filtros&lt;/button&gt;
-          &lt;button type=&quot;reset&quot; id=&quot;limpiar&quot;&gt;Limpiar filtros&lt;/button&gt;
-        &lt;/p&gt;
-      &lt;/form&gt;
-    &lt;/section&gt;
-
-    &lt;section id=&quot;catalogo&quot; aria-labelledby=&quot;titulo-catalogo&quot;&gt;
-      &lt;h2 id=&quot;titulo-catalogo&quot;&gt;Lugares para descubrir&lt;/h2&gt;
-      &lt;p&gt;&lt;strong&gt;Catálogo de muestra.&lt;/strong&gt; Los nombres, las direcciones y las descripciones son ficticios.&lt;/p&gt;
-      &lt;p&gt;&lt;output id=&quot;resultados&quot; form=&quot;form-filtros&quot;&gt;7 lugares&lt;/output&gt;&lt;/p&gt;
-      &lt;p id=&quot;sin-resultados&quot; hidden&gt;Sin coincidencias. Prueba otra zona o &lt;a href=&quot;#filtros&quot;&gt;revisa los filtros&lt;/a&gt;.&lt;/p&gt;
-
-      &lt;!-- RF01 y RF03: usar los mismos identificadores al generar las tarjetas desde datos reales.
-           Insertar en data-portada la primera foto autorizada con su texto alternativo.
-           Cada botón abre su ficha mediante HTML nativo. Reservar el desenfoque para la fase de estilos. --&gt;
-      &lt;div id=&quot;lista-lugares&quot;&gt;
-        &lt;article id=&quot;gastronomia&quot; data-lugar=&quot;patio-del-silpancho&quot; data-categoria=&quot;gastronomia&quot;
-                 data-subcategoria=&quot;comida-tradicional&quot; data-zona=&quot;centro&quot; data-etiquetas=&quot;patio familiar&quot;&gt;
-          &lt;div data-portada hidden&gt;&lt;/div&gt;
-          &lt;h3&gt;Patio del Silpancho&lt;/h3&gt;
-          &lt;p&gt;Gastronomía · Comida tradicional · Zona Centro&lt;/p&gt;
-          &lt;p&gt;Prueba un silpancho en un patio con mesas compartidas.&lt;/p&gt;
-          &lt;p&gt;&lt;small&gt;Patio · En familia&lt;/small&gt;&lt;/p&gt;
-          &lt;button type=&quot;button&quot; commandfor=&quot;ficha-patio-del-silpancho&quot; command=&quot;show-modal&quot;
-                  aria-label=&quot;Ver ficha de Patio del Silpancho&quot;&gt;Ver ficha&lt;/button&gt;
-
-          &lt;dialog id=&quot;ficha-patio-del-silpancho&quot; aria-labelledby=&quot;titulo-patio-del-silpancho&quot;&gt;
-            &lt;h4 id=&quot;titulo-patio-del-silpancho&quot;&gt;Patio del Silpancho&lt;/h4&gt;
-            &lt;div data-galeria hidden&gt;&lt;/div&gt;
-            &lt;p&gt;Los puestos ofrecen distintas versiones del plato y refrescos de fruta de temporada.&lt;/p&gt;
-            &lt;p&gt;&lt;strong&gt;Ubicación de ejemplo&lt;/strong&gt; · Zona Centro, Cochabamba. Pasaje del Batán, esquina con la plazuela del Trigo.&lt;/p&gt;
-            &lt;section data-resenas&gt;
-              &lt;h5&gt;Calificación y comentarios&lt;/h5&gt;
-              &lt;p data-promedio&gt;Sin calificaciones&lt;/p&gt;
-              &lt;p data-sin-resenas&gt;Todavía no hay comentarios.&lt;/p&gt;
-              &lt;ul data-comentarios&gt;&lt;/ul&gt;
-            &lt;/section&gt;
-            &lt;form method=&quot;dialog&quot;&gt;
-              &lt;button type=&quot;submit&quot; autofocus&gt;Cerrar ficha&lt;/button&gt;
-            &lt;/form&gt;
-          &lt;/dialog&gt;
-        &lt;/article&gt;
-
-        &lt;article id=&quot;turismo&quot; data-lugar=&quot;mirador-del-tunari&quot; data-categoria=&quot;turismo&quot;
-                 data-subcategoria=&quot;mirador&quot; data-zona=&quot;norte&quot; data-etiquetas=&quot;aire-libre gratis&quot;&gt;
-          &lt;div data-portada hidden&gt;&lt;/div&gt;
-          &lt;h3&gt;Mirador del Tunari&lt;/h3&gt;
-          &lt;p&gt;Turismo · Mirador · Zona Norte&lt;/p&gt;
-          &lt;p&gt;Contempla el valle desde un sendero con vista a la cordillera.&lt;/p&gt;
-          &lt;p&gt;&lt;small&gt;Al aire libre · Entrada libre&lt;/small&gt;&lt;/p&gt;
-          &lt;button type=&quot;button&quot; commandfor=&quot;ficha-mirador-del-tunari&quot; command=&quot;show-modal&quot;
-                  aria-label=&quot;Ver ficha de Mirador del Tunari&quot;&gt;Ver ficha&lt;/button&gt;
-
-          &lt;dialog id=&quot;ficha-mirador-del-tunari&quot; aria-labelledby=&quot;titulo-mirador-del-tunari&quot;&gt;
-            &lt;h4 id=&quot;titulo-mirador-del-tunari&quot;&gt;Mirador del Tunari&lt;/h4&gt;
-            &lt;div data-galeria hidden&gt;&lt;/div&gt;
-            &lt;p&gt;El recorrido pasa por dos descansos antes de llegar al mirador. Lleva agua y protección para el sol.&lt;/p&gt;
-            &lt;p&gt;&lt;strong&gt;Ubicación de ejemplo&lt;/strong&gt; · Zona Norte, Cochabamba. Final de la avenida de las Quewiñas, acceso peatonal.&lt;/p&gt;
-            &lt;section data-resenas&gt;
-              &lt;h5&gt;Calificación y comentarios&lt;/h5&gt;
-              &lt;p data-promedio&gt;Sin calificaciones&lt;/p&gt;
-              &lt;p data-sin-resenas&gt;Todavía no hay comentarios.&lt;/p&gt;
-              &lt;ul data-comentarios&gt;&lt;/ul&gt;
-            &lt;/section&gt;
-            &lt;form method=&quot;dialog&quot;&gt;
-              &lt;button type=&quot;submit&quot; autofocus&gt;Cerrar ficha&lt;/button&gt;
-            &lt;/form&gt;
-          &lt;/dialog&gt;
-        &lt;/article&gt;
-
-        &lt;article id=&quot;cultura&quot; data-lugar=&quot;museo-del-valle&quot; data-categoria=&quot;cultura&quot;
-                 data-subcategoria=&quot;museo&quot; data-zona=&quot;centro&quot; data-etiquetas=&quot;patio familiar artesania&quot;&gt;
-          &lt;div data-portada hidden&gt;&lt;/div&gt;
-          &lt;h3&gt;Museo del Valle&lt;/h3&gt;
-          &lt;p&gt;Cultura · Museo · Zona Centro&lt;/p&gt;
-          &lt;p&gt;Conoce las técnicas de las alfareras del valle.&lt;/p&gt;
-          &lt;p&gt;&lt;small&gt;Patio · En familia · Artesanía&lt;/small&gt;&lt;/p&gt;
-          &lt;button type=&quot;button&quot; commandfor=&quot;ficha-museo-del-valle&quot; command=&quot;show-modal&quot;
-                  aria-label=&quot;Ver ficha de Museo del Valle&quot;&gt;Ver ficha&lt;/button&gt;
-
-          &lt;dialog id=&quot;ficha-museo-del-valle&quot; aria-labelledby=&quot;titulo-museo-del-valle&quot;&gt;
-            &lt;h4 id=&quot;titulo-museo-del-valle&quot;&gt;Museo del Valle&lt;/h4&gt;
-            &lt;div data-galeria hidden&gt;&lt;/div&gt;
-            &lt;p&gt;La visita comienza con una colección de vasijas y termina en el patio, donde se modela la arcilla.&lt;/p&gt;
-            &lt;p&gt;&lt;strong&gt;Ubicación de ejemplo&lt;/strong&gt; · Zona Centro, Cochabamba. Calle del Cántaro, frente a la plazuela de la Arcilla.&lt;/p&gt;
-            &lt;section data-resenas&gt;
-              &lt;h5&gt;Calificación y comentarios&lt;/h5&gt;
-              &lt;p data-promedio&gt;Sin calificaciones&lt;/p&gt;
-              &lt;p data-sin-resenas&gt;Todavía no hay comentarios.&lt;/p&gt;
-              &lt;ul data-comentarios&gt;&lt;/ul&gt;
-            &lt;/section&gt;
-            &lt;form method=&quot;dialog&quot;&gt;
-              &lt;button type=&quot;submit&quot; autofocus&gt;Cerrar ficha&lt;/button&gt;
-            &lt;/form&gt;
-          &lt;/dialog&gt;
-        &lt;/article&gt;
-
-        &lt;article id=&quot;museo-de-la-memoria-barrial&quot; data-lugar=&quot;museo-de-la-memoria-barrial&quot; data-categoria=&quot;cultura&quot;
-                 data-subcategoria=&quot;museo&quot; data-zona=&quot;oeste&quot; data-etiquetas=&quot;gratis familiar&quot;&gt;
-          &lt;div data-portada hidden&gt;&lt;/div&gt;
-          &lt;h3&gt;Museo de la Memoria Barrial&lt;/h3&gt;
-          &lt;p&gt;Cultura · Museo · Zona Oeste&lt;/p&gt;
-          &lt;p&gt;Explora la historia de los barrios a través de fotografías y relatos.&lt;/p&gt;
-          &lt;p&gt;&lt;small&gt;Entrada libre · En familia&lt;/small&gt;&lt;/p&gt;
-          &lt;button type=&quot;button&quot; commandfor=&quot;ficha-museo-de-la-memoria-barrial&quot; command=&quot;show-modal&quot;
-                  aria-label=&quot;Ver ficha de Museo de la Memoria Barrial&quot;&gt;Ver ficha&lt;/button&gt;
-
-          &lt;dialog id=&quot;ficha-museo-de-la-memoria-barrial&quot; aria-labelledby=&quot;titulo-museo-de-la-memoria-barrial&quot;&gt;
-            &lt;h4 id=&quot;titulo-museo-de-la-memoria-barrial&quot;&gt;Museo de la Memoria Barrial&lt;/h4&gt;
-            &lt;div data-galeria hidden&gt;&lt;/div&gt;
-            &lt;p&gt;En las salas se pueden comparar fotografías antiguas con vistas actuales de las mismas calles.&lt;/p&gt;
-            &lt;p&gt;&lt;strong&gt;Ubicación de ejemplo&lt;/strong&gt; · Zona Oeste, Cochabamba. Pasaje de la Estación, planta baja del centro vecinal.&lt;/p&gt;
-            &lt;section data-resenas&gt;
-              &lt;h5&gt;Calificación y comentarios&lt;/h5&gt;
-              &lt;p data-promedio&gt;Sin calificaciones&lt;/p&gt;
-              &lt;p data-sin-resenas&gt;Todavía no hay comentarios.&lt;/p&gt;
-              &lt;ul data-comentarios&gt;&lt;/ul&gt;
-            &lt;/section&gt;
-            &lt;form method=&quot;dialog&quot;&gt;
-              &lt;button type=&quot;submit&quot; autofocus&gt;Cerrar ficha&lt;/button&gt;
-            &lt;/form&gt;
-          &lt;/dialog&gt;
-        &lt;/article&gt;
-
-        &lt;article id=&quot;comercio&quot; data-lugar=&quot;feria-de-los-artesanos&quot; data-categoria=&quot;comercio&quot;
-                 data-subcategoria=&quot;feria&quot; data-zona=&quot;sur&quot; data-etiquetas=&quot;aire-libre artesania gratis&quot;&gt;
-          &lt;div data-portada hidden&gt;&lt;/div&gt;
-          &lt;h3&gt;Feria de los Artesanos&lt;/h3&gt;
-          &lt;p&gt;Comercio · Feria · Zona Sur&lt;/p&gt;
-          &lt;p&gt;Encuentra tejidos, cerámica y trabajos en cuero de productores locales.&lt;/p&gt;
-          &lt;p&gt;&lt;small&gt;Al aire libre · Artesanía · Entrada libre&lt;/small&gt;&lt;/p&gt;
-          &lt;button type=&quot;button&quot; commandfor=&quot;ficha-feria-de-los-artesanos&quot; command=&quot;show-modal&quot;
-                  aria-label=&quot;Ver ficha de Feria de los Artesanos&quot;&gt;Ver ficha&lt;/button&gt;
-
-          &lt;dialog id=&quot;ficha-feria-de-los-artesanos&quot; aria-labelledby=&quot;titulo-feria-de-los-artesanos&quot;&gt;
-            &lt;h4 id=&quot;titulo-feria-de-los-artesanos&quot;&gt;Feria de los Artesanos&lt;/h4&gt;
-            &lt;div data-galeria hidden&gt;&lt;/div&gt;
-            &lt;p&gt;Los puestos se agrupan por oficio. En el sector de tejidos se pueden conocer los materiales y las técnicas de cada pieza.&lt;/p&gt;
-            &lt;p&gt;&lt;strong&gt;Ubicación de ejemplo&lt;/strong&gt; · Zona Sur, Cochabamba. Plazuela del Telar, ingreso por la calle de los Tejedores.&lt;/p&gt;
-            &lt;section data-resenas&gt;
-              &lt;h5&gt;Calificación y comentarios&lt;/h5&gt;
-              &lt;p data-promedio&gt;Sin calificaciones&lt;/p&gt;
-              &lt;p data-sin-resenas&gt;Todavía no hay comentarios.&lt;/p&gt;
-              &lt;ul data-comentarios&gt;&lt;/ul&gt;
-            &lt;/section&gt;
-            &lt;form method=&quot;dialog&quot;&gt;
-              &lt;button type=&quot;submit&quot; autofocus&gt;Cerrar ficha&lt;/button&gt;
-            &lt;/form&gt;
-          &lt;/dialog&gt;
-        &lt;/article&gt;
-
-        &lt;article id=&quot;deporte&quot; data-lugar=&quot;circuito-de-los-molles&quot; data-categoria=&quot;deporte&quot;
-                 data-subcategoria=&quot;circuito-deportivo&quot; data-zona=&quot;este&quot; data-etiquetas=&quot;aire-libre familiar gratis&quot;&gt;
-          &lt;div data-portada hidden&gt;&lt;/div&gt;
-          &lt;h3&gt;Circuito de los Molles&lt;/h3&gt;
-          &lt;p&gt;Deporte · Circuito deportivo · Zona Este&lt;/p&gt;
-          &lt;p&gt;Sal a caminar o correr entre molles y áreas de descanso.&lt;/p&gt;
-          &lt;p&gt;&lt;small&gt;Al aire libre · En familia · Entrada libre&lt;/small&gt;&lt;/p&gt;
-          &lt;button type=&quot;button&quot; commandfor=&quot;ficha-circuito-de-los-molles&quot; command=&quot;show-modal&quot;
-                  aria-label=&quot;Ver ficha de Circuito de los Molles&quot;&gt;Ver ficha&lt;/button&gt;
-
-          &lt;dialog id=&quot;ficha-circuito-de-los-molles&quot; aria-labelledby=&quot;titulo-circuito-de-los-molles&quot;&gt;
-            &lt;h4 id=&quot;titulo-circuito-de-los-molles&quot;&gt;Circuito de los Molles&lt;/h4&gt;
-            &lt;div data-galeria hidden&gt;&lt;/div&gt;
-            &lt;p&gt;El circuito tiene un tramo corto para caminatas en familia y otro más largo para correr.&lt;/p&gt;
-            &lt;p&gt;&lt;strong&gt;Ubicación de ejemplo&lt;/strong&gt; · Zona Este, Cochabamba. Parque de los Molles, acceso por el lado este.&lt;/p&gt;
-            &lt;section data-resenas&gt;
-              &lt;h5&gt;Calificación y comentarios&lt;/h5&gt;
-              &lt;p data-promedio&gt;Sin calificaciones&lt;/p&gt;
-              &lt;p data-sin-resenas&gt;Todavía no hay comentarios.&lt;/p&gt;
-              &lt;ul data-comentarios&gt;&lt;/ul&gt;
-            &lt;/section&gt;
-            &lt;form method=&quot;dialog&quot;&gt;
-              &lt;button type=&quot;submit&quot; autofocus&gt;Cerrar ficha&lt;/button&gt;
-            &lt;/form&gt;
-          &lt;/dialog&gt;
-        &lt;/article&gt;
-
-        &lt;article id=&quot;servicios&quot; data-lugar=&quot;punto-de-orientacion-del-valle&quot; data-categoria=&quot;servicios&quot;
-                 data-subcategoria=&quot;punto-de-informacion&quot; data-zona=&quot;centro&quot; data-etiquetas=&quot;gratis&quot;&gt;
-          &lt;div data-portada hidden&gt;&lt;/div&gt;
-          &lt;h3&gt;Punto de Orientación del Valle&lt;/h3&gt;
-          &lt;p&gt;Servicios · Punto de información · Zona Centro&lt;/p&gt;
-          &lt;p&gt;Planifica un recorrido por los barrios de Cochabamba.&lt;/p&gt;
-          &lt;p&gt;&lt;small&gt;Entrada libre&lt;/small&gt;&lt;/p&gt;
-          &lt;button type=&quot;button&quot; commandfor=&quot;ficha-punto-de-orientacion-del-valle&quot; command=&quot;show-modal&quot;
-                  aria-label=&quot;Ver ficha de Punto de Orientación del Valle&quot;&gt;Ver ficha&lt;/button&gt;
-
-          &lt;dialog id=&quot;ficha-punto-de-orientacion-del-valle&quot; aria-labelledby=&quot;titulo-punto-de-orientacion-del-valle&quot;&gt;
-            &lt;h4 id=&quot;titulo-punto-de-orientacion-del-valle&quot;&gt;Punto de Orientación del Valle&lt;/h4&gt;
-            &lt;div data-galeria hidden&gt;&lt;/div&gt;
-            &lt;p&gt;Consulta mapas de recorridos a pie y combina paradas culturales y gastronómicas en el mismo barrio.&lt;/p&gt;
-            &lt;p&gt;&lt;strong&gt;Ubicación de ejemplo&lt;/strong&gt; · Zona Centro, Cochabamba. Galería del Valle, junto al ingreso principal.&lt;/p&gt;
-            &lt;section data-resenas&gt;
-              &lt;h5&gt;Calificación y comentarios&lt;/h5&gt;
-              &lt;p data-promedio&gt;Sin calificaciones&lt;/p&gt;
-              &lt;p data-sin-resenas&gt;Todavía no hay comentarios.&lt;/p&gt;
-              &lt;ul data-comentarios&gt;&lt;/ul&gt;
-            &lt;/section&gt;
-            &lt;form method=&quot;dialog&quot;&gt;
-              &lt;button type=&quot;submit&quot; autofocus&gt;Cerrar ficha&lt;/button&gt;
-            &lt;/form&gt;
-          &lt;/dialog&gt;
-        &lt;/article&gt;
-      &lt;/div&gt;
-      &lt;p&gt;&lt;a href=&quot;#filtros&quot;&gt;Volver a los filtros&lt;/a&gt;&lt;/p&gt;
-    &lt;/section&gt;
-
-    &lt;!-- RF06 y RF07: habilitar el envío al integrar el almacenamiento de propuestas pendientes. --&gt;
-    &lt;section id=&quot;proponer&quot; aria-labelledby=&quot;titulo-proponer&quot;&gt;
-      &lt;h2 id=&quot;titulo-proponer&quot;&gt;Proponer un lugar&lt;/h2&gt;
-      &lt;p id=&quot;aviso-propuesta&quot;&gt;Completa los campos obligatorios marcados con *. Esta versión todavía no guarda ni envía datos.&lt;/p&gt;
-      &lt;form id=&quot;form-lugar&quot; method=&quot;post&quot; aria-describedby=&quot;aviso-propuesta&quot;&gt;
-        &lt;fieldset&gt;
-          &lt;legend&gt;Datos del lugar&lt;/legend&gt;
-          &lt;p&gt;
-            &lt;label for=&quot;nombre-lugar&quot;&gt;Nombre *&lt;/label&gt;
-            &lt;input id=&quot;nombre-lugar&quot; name=&quot;nombre&quot; required maxlength=&quot;100&quot;&gt;
-          &lt;/p&gt;
-          &lt;p&gt;
-            &lt;label for=&quot;tipo-lugar&quot;&gt;Categoría y subcategoría *&lt;/label&gt;
-            &lt;select id=&quot;tipo-lugar&quot; name=&quot;subcategoria&quot; required&gt;
-              &lt;option value=&quot;&quot;&gt;Elige una opción&lt;/option&gt;
-              &lt;optgroup label=&quot;Gastronomía&quot; data-categoria=&quot;gastronomia&quot;&gt;
-                &lt;option value=&quot;comida-tradicional&quot;&gt;Comida tradicional&lt;/option&gt;
-                &lt;option value=&quot;cafeteria&quot;&gt;Cafetería&lt;/option&gt;
-              &lt;/optgroup&gt;
-              &lt;optgroup label=&quot;Turismo&quot; data-categoria=&quot;turismo&quot;&gt;
-                &lt;option value=&quot;mirador&quot;&gt;Mirador&lt;/option&gt;
-                &lt;option value=&quot;parque&quot;&gt;Parque&lt;/option&gt;
-              &lt;/optgroup&gt;
-              &lt;optgroup label=&quot;Cultura&quot; data-categoria=&quot;cultura&quot;&gt;
-                &lt;option value=&quot;museo&quot;&gt;Museo&lt;/option&gt;
-                &lt;option value=&quot;teatro&quot;&gt;Teatro&lt;/option&gt;
-              &lt;/optgroup&gt;
-              &lt;optgroup label=&quot;Comercio&quot; data-categoria=&quot;comercio&quot;&gt;
-                &lt;option value=&quot;feria&quot;&gt;Feria&lt;/option&gt;
-                &lt;option value=&quot;mercado&quot;&gt;Mercado&lt;/option&gt;
-              &lt;/optgroup&gt;
-              &lt;optgroup label=&quot;Deporte&quot; data-categoria=&quot;deporte&quot;&gt;
-                &lt;option value=&quot;circuito-deportivo&quot;&gt;Circuito deportivo&lt;/option&gt;
-                &lt;option value=&quot;cancha&quot;&gt;Cancha&lt;/option&gt;
-              &lt;/optgroup&gt;
-              &lt;optgroup label=&quot;Servicios&quot; data-categoria=&quot;servicios&quot;&gt;
-                &lt;option value=&quot;punto-de-informacion&quot;&gt;Punto de información&lt;/option&gt;
-                &lt;option value=&quot;alquiler-de-bicicletas&quot;&gt;Alquiler de bicicletas&lt;/option&gt;
-              &lt;/optgroup&gt;
-            &lt;/select&gt;
-          &lt;/p&gt;
-          &lt;p&gt;
-            &lt;label for=&quot;descripcion-lugar&quot;&gt;¿Qué se puede hacer allí? *&lt;/label&gt;&lt;br&gt;
-            &lt;textarea id=&quot;descripcion-lugar&quot; name=&quot;descripcion&quot; rows=&quot;4&quot; cols=&quot;26&quot; maxlength=&quot;800&quot; required&gt;&lt;/textarea&gt;
-          &lt;/p&gt;
-          &lt;fieldset&gt;
-            &lt;legend&gt;Etiquetas del lugar&lt;/legend&gt;
-            &lt;label&gt;&lt;input type=&quot;checkbox&quot; name=&quot;etiquetas&quot; value=&quot;patio&quot;&gt; Patio&lt;/label&gt;
-            &lt;label&gt;&lt;input type=&quot;checkbox&quot; name=&quot;etiquetas&quot; value=&quot;aire-libre&quot;&gt; Al aire libre&lt;/label&gt;
-            &lt;label&gt;&lt;input type=&quot;checkbox&quot; name=&quot;etiquetas&quot; value=&quot;familiar&quot;&gt; En familia&lt;/label&gt;
-            &lt;label&gt;&lt;input type=&quot;checkbox&quot; name=&quot;etiquetas&quot; value=&quot;gratis&quot;&gt; Entrada libre&lt;/label&gt;
-            &lt;label&gt;&lt;input type=&quot;checkbox&quot; name=&quot;etiquetas&quot; value=&quot;artesania&quot;&gt; Artesanía&lt;/label&gt;
-          &lt;/fieldset&gt;
-        &lt;/fieldset&gt;
-        &lt;fieldset&gt;
-          &lt;legend&gt;Ubicación y fuente&lt;/legend&gt;
-          &lt;p&gt;
-            &lt;label for=&quot;zona-lugar&quot;&gt;Zona de Cochabamba *&lt;/label&gt;
-            &lt;select id=&quot;zona-lugar&quot; name=&quot;zona&quot; required&gt;
-              &lt;option value=&quot;&quot;&gt;Elige una zona&lt;/option&gt;
-              &lt;option value=&quot;centro&quot;&gt;Centro&lt;/option&gt;
-              &lt;option value=&quot;norte&quot;&gt;Norte&lt;/option&gt;
-              &lt;option value=&quot;sur&quot;&gt;Sur&lt;/option&gt;
-              &lt;option value=&quot;este&quot;&gt;Este&lt;/option&gt;
-              &lt;option value=&quot;oeste&quot;&gt;Oeste&lt;/option&gt;
-            &lt;/select&gt;
-          &lt;/p&gt;
-          &lt;p&gt;
-            &lt;label for=&quot;direccion-lugar&quot;&gt;Dirección y referencias *&lt;/label&gt;
-            &lt;input id=&quot;direccion-lugar&quot; name=&quot;direccion&quot; maxlength=&quot;200&quot; required&gt;
-          &lt;/p&gt;
-          &lt;p&gt;
-            &lt;label for=&quot;fuente-lugar&quot;&gt;Fuente de la información *&lt;/label&gt;
-            &lt;input id=&quot;fuente-lugar&quot; name=&quot;fuente&quot; placeholder=&quot;Enlace o referencia&quot; maxlength=&quot;500&quot; required&gt;
-          &lt;/p&gt;
-          &lt;p&gt;
-            &lt;label for=&quot;foto-lugar&quot;&gt;Enlace a una foto autorizada (opcional)&lt;/label&gt;
-            &lt;input type=&quot;url&quot; id=&quot;foto-lugar&quot; name=&quot;foto&quot; placeholder=&quot;https://&quot;&gt;
-          &lt;/p&gt;
-        &lt;/fieldset&gt;
-        &lt;p&gt;
-          &lt;button type=&quot;submit&quot; disabled&gt;Enviar a revisión&lt;/button&gt;
-          &lt;button type=&quot;reset&quot;&gt;Limpiar formulario&lt;/button&gt;
-        &lt;/p&gt;
-        &lt;p id=&quot;estado-propuesta&quot; role=&quot;status&quot;&gt;&lt;/p&gt;
-      &lt;/form&gt;
-      &lt;ul id=&quot;propuestas&quot;&gt;&lt;/ul&gt;
-    &lt;/section&gt;
-
-    &lt;!-- RF04: insertar la galería solo si hay fotos. Añadir la imagen con su texto alternativo
-         y mostrar los controles únicamente cuando haya más de una foto. --&gt;
-    &lt;template id=&quot;plantilla-galeria&quot;&gt;
-      &lt;figure&gt;
-        &lt;div data-foto&gt;&lt;/div&gt;
-        &lt;figcaption data-pie&gt;&lt;/figcaption&gt;
-      &lt;/figure&gt;
-      &lt;div data-controles hidden&gt;
-        &lt;button type=&quot;button&quot; data-accion=&quot;anterior&quot; aria-label=&quot;Foto anterior&quot;&gt;←&lt;/button&gt;
-        &lt;output data-posicion&gt;&lt;/output&gt;
-        &lt;button type=&quot;button&quot; data-accion=&quot;siguiente&quot; aria-label=&quot;Foto siguiente&quot;&gt;→&lt;/button&gt;
-      &lt;/div&gt;
-    &lt;/template&gt;
-
-    &lt;!-- RF05 y RF08: insertar en la ficha correspondiente. Solo las reseñas publicadas
-         deben aparecer en la lista y contar para el promedio. --&gt;
-    &lt;template id=&quot;plantilla-resena&quot;&gt;
-      &lt;form method=&quot;post&quot; data-form-resena&gt;
-        &lt;input type=&quot;hidden&quot; name=&quot;lugar&quot;&gt;
-        &lt;fieldset&gt;
-          &lt;legend&gt;Comparte tu experiencia&lt;/legend&gt;
-          &lt;label&gt;Calificación
-            &lt;select name=&quot;calificacion&quot; required&gt;
-              &lt;option value=&quot;&quot;&gt;Elige una puntuación&lt;/option&gt;
-              &lt;option value=&quot;1&quot;&gt;1 de 5&lt;/option&gt;
-              &lt;option value=&quot;2&quot;&gt;2 de 5&lt;/option&gt;
-              &lt;option value=&quot;3&quot;&gt;3 de 5&lt;/option&gt;
-              &lt;option value=&quot;4&quot;&gt;4 de 5&lt;/option&gt;
-              &lt;option value=&quot;5&quot;&gt;5 de 5&lt;/option&gt;
-            &lt;/select&gt;
-          &lt;/label&gt;
-          &lt;p&gt;
-            &lt;label&gt;Comentario&lt;br&gt;
-              &lt;textarea name=&quot;comentario&quot; rows=&quot;3&quot; maxlength=&quot;500&quot; required&gt;&lt;/textarea&gt;
-            &lt;/label&gt;
-          &lt;/p&gt;
-          &lt;button type=&quot;submit&quot; disabled&gt;Enviar reseña a revisión&lt;/button&gt;
-        &lt;/fieldset&gt;
-      &lt;/form&gt;
-    &lt;/template&gt;
-  &lt;/main&gt;
-
-  &lt;footer&gt;
-    &lt;p&gt;&lt;a href=&quot;#inicio&quot;&gt;Volver al inicio&lt;/a&gt;&lt;/p&gt;
-    &lt;small&gt;Descubre Cochabamba · Proyecto académico de Diseño Web II · Grupo 3&lt;/small&gt;
-  &lt;/footer&gt;
-  &lt;script src=&quot;https://code.jquery.com/jquery-3.7.1.min.js&quot;&gt;&lt;/script&gt;
-  &lt;script src=&quot;js/app.js&quot;&gt;&lt;/script&gt;
-&lt;/body&gt;
-&lt;/html&gt;
-</pre>
-<h2 style="page-break-before:always">C. css/estilos.css</h2><pre>/* Estilos básicos de Descubre Cochabamba */
-
-/* Para que los elementos con &quot;hidden&quot; realmente se oculten */
-[hidden] {
-  display: none;
-}
-
-/* Todo el sitio */
-body {
-  font-family: Arial, sans-serif;
-  margin: 0;
-  color: #002b11;
-  line-height: 1.5;
-}
-
-a {
-  color: #007a30;
-}
-
-/* Cabecera */
-header {
-  background-color: #002b11;
-  color: white;
-  padding: 20px;
-}
-
-header a {
-  color: white;
-  margin-right: 10px;
-}
-
-header h1 {
-  margin: 0;
-}
-
-/* Contenido principal */
-main {
-  max-width: 1000px;
-  margin: 0 auto;
-  padding: 20px;
-}
-
-section {
-  margin-bottom: 30px;
-}
-
-/* Formularios */
-form {
-  background-color: #f4f7f5;
-  padding: 15px;
-  border: 1px solid #cccccc;
-  border-radius: 8px;
-}
-
-label {
-  display: block;
-  margin-bottom: 10px;
-}
-
-input,
-select,
-textarea {
-  padding: 6px;
-  font-size: 1rem;
-}
-
-fieldset {
-  border: 1px solid #cccccc;
-  margin-bottom: 10px;
-}
-
-/* Botones */
-button {
-  background-color: #00eb5b;
-  color: #002b11;
-  border: none;
-  padding: 8px 16px;
-  border-radius: 20px;
-  font-weight: bold;
-  cursor: pointer;
-}
-
-button:hover {
-  background-color: #00c94d;
-}
-
-button:disabled {
-  background-color: #cccccc;
-  cursor: not-allowed;
-}
-
-/* Tarjetas de lugares */
-#lista-lugares {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 15px;
-}
-
-article {
-  width: 300px;
-  border: 1px solid #cccccc;
-  border-radius: 8px;
-  padding: 15px;
-}
-
-/* Ventana de la ficha */
-dialog {
-  max-width: 500px;
-  border-radius: 8px;
-}
-
-/* Pie de página */
-footer {
-  background-color: #002b11;
-  color: white;
-  padding: 20px;
-  text-align: center;
-}
-
-footer a {
-  color: white;
-}
-</pre>
 </body></html>
