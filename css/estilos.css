@@ -17,59 +17,87 @@ a {
   color: #007a30;
 }
 
-/* Cabecera */
+/* Cabecera moderna: título y menú arriba, frase grande y categorías abajo */
 header {
-  background-color: #002b11;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-areas:
+    "titulo menu"
+    "frase frase"
+    "categorias categorias";
+  align-items: center;
+  gap: 10px 20px;
+  padding: 22px max(20px, calc((100% - 1000px) / 2 + 20px)) 40px;
   color: white;
-  padding: 20px;
+  background:
+    radial-gradient(circle at 90% 0%, rgba(0, 235, 91, 0.25), transparent 45%),
+    linear-gradient(135deg, #002b11, #00521f);
 }
 
 header h1 {
+  grid-area: titulo;
   margin: 0;
-  font-size: 2rem;
+  font-size: 1.6rem;
 }
 
 header p {
-  margin: 5px 0 15px 0;
+  grid-area: frase;
+  margin: 35px 0 10px 0;
+  font-size: 2.6rem;
+  font-weight: bold;
+  line-height: 1.15;
   color: #00eb5b;
-  font-size: 1.3rem;
 }
 
 /* Menús: font-size 0 esconde los puntos "·" que hay entre los enlaces */
 nav {
   font-size: 0;
-  margin-bottom: 12px;
 }
 
-nav p {
+/* El p de dentro del menú no es la frase grande */
+header nav p {
+  grid-area: auto;
   margin: 0;
   font-size: 0;
+  line-height: normal;
 }
 
-/* Enlaces del menú: se ven como botones */
+nav[aria-label="Principal"] {
+  grid-area: menu;
+  text-align: right;
+}
+
+nav[aria-label="Categorías"] {
+  grid-area: categorias;
+}
+
+/* Enlaces: botones con efecto de vidrio */
 header a {
   display: inline-block;
-  font-size: 1rem;
+  font-size: 0.95rem;
+  font-weight: bold;
   color: white;
   text-decoration: none;
   padding: 8px 18px;
-  margin: 0 8px 8px 0;
+  margin: 0 0 8px 8px;
   border-radius: 20px;
-  border: 1px solid white;
+  background-color: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  transition: all 0.2s;
 }
 
 header a:hover {
   background-color: #00eb5b;
-  color: #002b11;
   border-color: #00eb5b;
+  color: #002b11;
+  transform: translateY(-2px);
 }
 
-/* Menú principal: el último enlace resaltado */
+/* Último enlace del menú: botón verde destacado */
 nav[aria-label="Principal"] a:last-child {
   background-color: #00eb5b;
-  color: #002b11;
   border-color: #00eb5b;
-  font-weight: bold;
+  color: #002b11;
 }
 
 nav[aria-label="Principal"] a:last-child:hover {
@@ -77,11 +105,30 @@ nav[aria-label="Principal"] a:last-child:hover {
   border-color: white;
 }
 
-/* Menú de categorías: botones más pequeños */
+/* Categorías: botones pequeños */
 nav[aria-label="Categorías"] a {
   font-size: 0.9rem;
-  padding: 5px 14px;
-  border-color: #4a7a5a;
+  font-weight: normal;
+  padding: 6px 16px;
+  margin: 0 8px 8px 0;
+}
+
+/* En celular: todo en una columna */
+@media (max-width: 700px) {
+  header {
+    grid-template-columns: 1fr;
+    grid-template-areas: "titulo" "menu" "frase" "categorias";
+  }
+  nav[aria-label="Principal"] {
+    text-align: left;
+  }
+  nav[aria-label="Principal"] a {
+    margin: 0 8px 8px 0;
+  }
+  header p {
+    font-size: 1.8rem;
+    margin-top: 15px;
+  }
 }
 
 /* Contenido principal */
