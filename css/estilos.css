@@ -24,13 +24,64 @@ header {
   padding: 20px;
 }
 
-header a {
-  color: white;
-  margin-right: 10px;
-}
-
 header h1 {
   margin: 0;
+  font-size: 2rem;
+}
+
+header p {
+  margin: 5px 0 15px 0;
+  color: #00eb5b;
+  font-size: 1.3rem;
+}
+
+/* Menús: font-size 0 esconde los puntos "·" que hay entre los enlaces */
+nav {
+  font-size: 0;
+  margin-bottom: 12px;
+}
+
+nav p {
+  margin: 0;
+  font-size: 0;
+}
+
+/* Enlaces del menú: se ven como botones */
+header a {
+  display: inline-block;
+  font-size: 1rem;
+  color: white;
+  text-decoration: none;
+  padding: 8px 18px;
+  margin: 0 8px 8px 0;
+  border-radius: 20px;
+  border: 1px solid white;
+}
+
+header a:hover {
+  background-color: #00eb5b;
+  color: #002b11;
+  border-color: #00eb5b;
+}
+
+/* Menú principal: el último enlace resaltado */
+nav[aria-label="Principal"] a:last-child {
+  background-color: #00eb5b;
+  color: #002b11;
+  border-color: #00eb5b;
+  font-weight: bold;
+}
+
+nav[aria-label="Principal"] a:last-child:hover {
+  background-color: white;
+  border-color: white;
+}
+
+/* Menú de categorías: botones más pequeños */
+nav[aria-label="Categorías"] a {
+  font-size: 0.9rem;
+  padding: 5px 14px;
+  border-color: #4a7a5a;
 }
 
 /* Contenido principal */
