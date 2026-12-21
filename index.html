@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="es-BO">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Explora lugares de Cochabamba por zona, actividad e intereses y propone nuevos sitios para el catálogo.">
+  <title>Descubre Cochabamba | Guía de lugares</title>
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+  <header id="inicio">
+  <h1><a href="index.html">Cocha descubre</a></h1>
+  <nav aria-label="Categorías">
+    <a href="#catalogo" data-categoria="deporte">Deportes</a>
+    <a href="#catalogo" data-categoria="cultura comercio servicios">Personal</a>
+    <a href="#catalogo" data-categoria="turismo">Lugares Tur.</a>
+    <a href="#catalogo" data-categoria="gastronomia">Comida</a>
+  </nav>
+</header>
+
+  <main id="app">
+    <section id="filtros" aria-labelledby="titulo-filtros">
+  <h2 id="titulo-filtros">Filtrar por etiqueta</h2>
+  <p>Haz clic en una etiqueta para ocultar sus lugares. Haz clic otra vez para mostrarlos.</p>
+  <!-- app.js crea aquí las etiquetas según la categoría elegida -->
+  <div id="filtro-etiquetas"></div>
+  <p><button type="button" id="mostrar-todos">Mostrar todas las etiquetas</button></p>
+</section>
+
+    <section id="catalogo" aria-labelledby="titulo-catalogo">
+      <h2 id="titulo-catalogo">Lugares para descubrir</h2>
+      <p><strong>Catálogo de muestra.</strong> Los nombres, las direcciones y las descripciones son ficticios.</p>
+      <p><output id="resultados">7 lugares</output></p>
+<p id="sin-resultados" hidden>Ocultaste todos los lugares. <a href="#filtros">Revisa las etiquetas</a>.</p>
+
+      <!-- RF01 y RF03: usar los mismos identificadores al generar las tarjetas desde datos reales.
+           Insertar en data-portada la primera foto autorizada con su texto alternativo.
+           Cada botón abre su ficha mediante HTML nativo. Reservar el desenfoque para la fase de estilos. -->
+      <div id="lista-lugares">
+        <article id="gastronomia" data-lugar="patio-del-silpancho" data-categoria="gastronomia"
+                 data-subcategoria="comida-tradicional" data-zona="centro" data-etiquetas="patio familiar">
+          <div data-portada hidden></div>
+          <h3>Patio del Silpancho</h3>
+          <p>Gastronomía · Comida tradicional · Zona Centro</p>
+          <p>Prueba un silpancho en un patio con mesas compartidas.</p>
+          <p><small>Patio · En familia</small></p>
+          <button type="button" commandfor="ficha-patio-del-silpancho" command="show-modal"
+                  aria-label="Ver ficha de Patio del Silpancho">Ver ficha</button>
+
+          <dialog id="ficha-patio-del-silpancho" aria-labelledby="titulo-patio-del-silpancho">
+            <h4 id="titulo-patio-del-silpancho">Patio del Silpancho</h4>
+            <div data-galeria hidden></div>
+            <p>Los puestos ofrecen distintas versiones del plato y refrescos de fruta de temporada.</p>
+            <p><strong>Ubicación de ejemplo</strong> · Zona Centro, Cochabamba. Pasaje del Batán, esquina con la plazuela del Trigo.</p>
+            <section data-resenas>
+              <h5>Calificación y comentarios</h5>
+              <p data-promedio>Sin calificaciones</p>
+              <p data-sin-resenas>Todavía no hay comentarios.</p>
+              <ul data-comentarios></ul>
+            </section>
+            <form method="dialog">
+              <button type="submit" autofocus>Cerrar ficha</button>
+            </form>
+          </dialog>
+        </article>
+
+        <article id="turismo" data-lugar="mirador-del-tunari" data-categoria="turismo"
+                 data-subcategoria="mirador" data-zona="norte" data-etiquetas="aire-libre gratis">
+          <div data-portada hidden></div>
+          <h3>Mirador del Tunari</h3>
+          <p>Turismo · Mirador · Zona Norte</p>
+          <p>Contempla el valle desde un sendero con vista a la cordillera.</p>
+          <p><small>Al aire libre · Entrada libre</small></p>
+          <button type="button" commandfor="ficha-mirador-del-tunari" command="show-modal"
+                  aria-label="Ver ficha de Mirador del Tunari">Ver ficha</button>
+
+          <dialog id="ficha-mirador-del-tunari" aria-labelledby="titulo-mirador-del-tunari">
+            <h4 id="titulo-mirador-del-tunari">Mirador del Tunari</h4>
+            <div data-galeria hidden></div>
+            <p>El recorrido pasa por dos descansos antes de llegar al mirador. Lleva agua y protección para el sol.</p>
+            <p><strong>Ubicación de ejemplo</strong> · Zona Norte, Cochabamba. Final de la avenida de las Quewiñas, acceso peatonal.</p>
+            <section data-resenas>
+              <h5>Calificación y comentarios</h5>
+              <p data-promedio>Sin calificaciones</p>
+              <p data-sin-resenas>Todavía no hay comentarios.</p>
+              <ul data-comentarios></ul>
+            </section>
+            <form method="dialog">
+              <button type="submit" autofocus>Cerrar ficha</button>
+            </form>
+          </dialog>
+        </article>
+
+        <article id="cultura" data-lugar="museo-del-valle" data-categoria="cultura"
+                 data-subcategoria="museo" data-zona="centro" data-etiquetas="patio familiar artesania">
+          <div data-portada hidden></div>
+          <h3>Museo del Valle</h3>
+          <p>Cultura · Museo · Zona Centro</p>
+          <p>Conoce las técnicas de las alfareras del valle.</p>
+          <p><small>Patio · En familia · Artesanía</small></p>
+          <button type="button" commandfor="ficha-museo-del-valle" command="show-modal"
+                  aria-label="Ver ficha de Museo del Valle">Ver ficha</button>
+
+          <dialog id="ficha-museo-del-valle" aria-labelledby="titulo-museo-del-valle">
+            <h4 id="titulo-museo-del-valle">Museo del Valle</h4>
+            <div data-galeria hidden></div>
+            <p>La visita comienza con una colección de vasijas y termina en el patio, donde se modela la arcilla.</p>
+            <p><strong>Ubicación de ejemplo</strong> · Zona Centro, Cochabamba. Calle del Cántaro, frente a la plazuela de la Arcilla.</p>
+            <section data-resenas>
+              <h5>Calificación y comentarios</h5>
+              <p data-promedio>Sin calificaciones</p>
+              <p data-sin-resenas>Todavía no hay comentarios.</p>
+              <ul data-comentarios></ul>
+            </section>
+            <form method="dialog">
+              <button type="submit" autofocus>Cerrar ficha</button>
+            </form>
+          </dialog>
+        </article>
+
+        <article id="museo-de-la-memoria-barrial" data-lugar="museo-de-la-memoria-barrial" data-categoria="cultura"
+                 data-subcategoria="museo" data-zona="oeste" data-etiquetas="gratis familiar">
+          <div data-portada hidden></div>
+          <h3>Museo de la Memoria Barrial</h3>
+          <p>Cultura · Museo · Zona Oeste</p>
+          <p>Explora la historia de los barrios a través de fotografías y relatos.</p>
+          <p><small>Entrada libre · En familia</small></p>
+          <button type="button" commandfor="ficha-museo-de-la-memoria-barrial" command="show-modal"
+                  aria-label="Ver ficha de Museo de la Memoria Barrial">Ver ficha</button>
+
+          <dialog id="ficha-museo-de-la-memoria-barrial" aria-labelledby="titulo-museo-de-la-memoria-barrial">
+            <h4 id="titulo-museo-de-la-memoria-barrial">Museo de la Memoria Barrial</h4>
+            <div data-galeria hidden></div>
+            <p>En las salas se pueden comparar fotografías antiguas con vistas actuales de las mismas calles.</p>
+            <p><strong>Ubicación de ejemplo</strong> · Zona Oeste, Cochabamba. Pasaje de la Estación, planta baja del centro vecinal.</p>
+            <section data-resenas>
+              <h5>Calificación y comentarios</h5>
+              <p data-promedio>Sin calificaciones</p>
+              <p data-sin-resenas>Todavía no hay comentarios.</p>
+              <ul data-comentarios></ul>
+            </section>
+            <form method="dialog">
+              <button type="submit" autofocus>Cerrar ficha</button>
+            </form>
+          </dialog>
+        </article>
+
+        <article id="comercio" data-lugar="feria-de-los-artesanos" data-categoria="comercio"
+                 data-subcategoria="feria" data-zona="sur" data-etiquetas="aire-libre artesania gratis">
+          <div data-portada hidden></div>
+          <h3>Feria de los Artesanos</h3>
+          <p>Comercio · Feria · Zona Sur</p>
+          <p>Encuentra tejidos, cerámica y trabajos en cuero de productores locales.</p>
+          <p><small>Al aire libre · Artesanía · Entrada libre</small></p>
+          <button type="button" commandfor="ficha-feria-de-los-artesanos" command="show-modal"
+                  aria-label="Ver ficha de Feria de los Artesanos">Ver ficha</button>
+
+          <dialog id="ficha-feria-de-los-artesanos" aria-labelledby="titulo-feria-de-los-artesanos">
+            <h4 id="titulo-feria-de-los-artesanos">Feria de los Artesanos</h4>
+            <div data-galeria hidden></div>
+            <p>Los puestos se agrupan por oficio. En el sector de tejidos se pueden conocer los materiales y las técnicas de cada pieza.</p>
+            <p><strong>Ubicación de ejemplo</strong> · Zona Sur, Cochabamba. Plazuela del Telar, ingreso por la calle de los Tejedores.</p>
+            <section data-resenas>
+              <h5>Calificación y comentarios</h5>
+              <p data-promedio>Sin calificaciones</p>
+              <p data-sin-resenas>Todavía no hay comentarios.</p>
+              <ul data-comentarios></ul>
+            </section>
+            <form method="dialog">
+              <button type="submit" autofocus>Cerrar ficha</button>
+            </form>
+          </dialog>
+        </article>
+
+        <article id="deporte" data-lugar="circuito-de-los-molles" data-categoria="deporte"
+                 data-subcategoria="circuito-deportivo" data-zona="este" data-etiquetas="aire-libre familiar gratis">
+          <div data-portada hidden></div>
+          <h3>Circuito de los Molles</h3>
+          <p>Deporte · Circuito deportivo · Zona Este</p>
+          <p>Sal a caminar o correr entre molles y áreas de descanso.</p>
+          <p><small>Al aire libre · En familia · Entrada libre</small></p>
+          <button type="button" commandfor="ficha-circuito-de-los-molles" command="show-modal"
+                  aria-label="Ver ficha de Circuito de los Molles">Ver ficha</button>
+
+          <dialog id="ficha-circuito-de-los-molles" aria-labelledby="titulo-circuito-de-los-molles">
+            <h4 id="titulo-circuito-de-los-molles">Circuito de los Molles</h4>
+            <div data-galeria hidden></div>
+            <p>El circuito tiene un tramo corto para caminatas en familia y otro más largo para correr.</p>
+            <p><strong>Ubicación de ejemplo</strong> · Zona Este, Cochabamba. Parque de los Molles, acceso por el lado este.</p>
+            <section data-resenas>
+              <h5>Calificación y comentarios</h5>
+              <p data-promedio>Sin calificaciones</p>
+              <p data-sin-resenas>Todavía no hay comentarios.</p>
+              <ul data-comentarios></ul>
+            </section>
+            <form method="dialog">
+              <button type="submit" autofocus>Cerrar ficha</button>
+            </form>
+          </dialog>
+        </article>
+
+        <article id="servicios" data-lugar="punto-de-orientacion-del-valle" data-categoria="servicios"
+                 data-subcategoria="punto-de-informacion" data-zona="centro" data-etiquetas="gratis">
+          <div data-portada hidden></div>
+          <h3>Punto de Orientación del Valle</h3>
+          <p>Servicios · Punto de información · Zona Centro</p>
+          <p>Planifica un recorrido por los barrios de Cochabamba.</p>
+          <p><small>Entrada libre</small></p>
+          <button type="button" commandfor="ficha-punto-de-orientacion-del-valle" command="show-modal"
+                  aria-label="Ver ficha de Punto de Orientación del Valle">Ver ficha</button>
+
+          <dialog id="ficha-punto-de-orientacion-del-valle" aria-labelledby="titulo-punto-de-orientacion-del-valle">
+            <h4 id="titulo-punto-de-orientacion-del-valle">Punto de Orientación del Valle</h4>
+            <div data-galeria hidden></div>
+            <p>Consulta mapas de recorridos a pie y combina paradas culturales y gastronómicas en el mismo barrio.</p>
+            <p><strong>Ubicación de ejemplo</strong> · Zona Centro, Cochabamba. Galería del Valle, junto al ingreso principal.</p>
+            <section data-resenas>
+              <h5>Calificación y comentarios</h5>
+              <p data-promedio>Sin calificaciones</p>
+              <p data-sin-resenas>Todavía no hay comentarios.</p>
+              <ul data-comentarios></ul>
+            </section>
+            <form method="dialog">
+              <button type="submit" autofocus>Cerrar ficha</button>
+            </form>
+          </dialog>
+        </article>
+      </div>
+      <p><a href="#filtros">Volver a los filtros</a></p>
+    </section>
+
+    <!-- RF06 y RF07: habilitar el envío al integrar el almacenamiento de propuestas pendientes. -->
+    <section id="proponer" aria-labelledby="titulo-proponer">
+      <h2 id="titulo-proponer">Proponer un lugar</h2>
+      <p id="aviso-propuesta">Completa los campos obligatorios marcados con *. Esta versión todavía no guarda ni envía datos.</p>
+      <form id="form-lugar" method="post" aria-describedby="aviso-propuesta">
+        <fieldset>
+          <legend>Datos del lugar</legend>
+          <p>
+            <label for="nombre-lugar">Nombre *</label>
+            <input id="nombre-lugar" name="nombre" required maxlength="100">
+          </p>
+          <p>
+            <label for="tipo-lugar">Categoría y subcategoría *</label>
+            <select id="tipo-lugar" name="subcategoria" required>
+              <option value="">Elige una opción</option>
+              <optgroup label="Gastronomía" data-categoria="gastronomia">
+                <option value="comida-tradicional">Comida tradicional</option>
+                <option value="cafeteria">Cafetería</option>
+              </optgroup>
+              <optgroup label="Turismo" data-categoria="turismo">
+                <option value="mirador">Mirador</option>
+                <option value="parque">Parque</option>
+              </optgroup>
+              <optgroup label="Cultura" data-categoria="cultura">
+                <option value="museo">Museo</option>
+                <option value="teatro">Teatro</option>
+              </optgroup>
+              <optgroup label="Comercio" data-categoria="comercio">
+                <option value="feria">Feria</option>
+                <option value="mercado">Mercado</option>
+              </optgroup>
+              <optgroup label="Deporte" data-categoria="deporte">
+                <option value="circuito-deportivo">Circuito deportivo</option>
+                <option value="cancha">Cancha</option>
+              </optgroup>
+              <optgroup label="Servicios" data-categoria="servicios">
+                <option value="punto-de-informacion">Punto de información</option>
+                <option value="alquiler-de-bicicletas">Alquiler de bicicletas</option>
+              </optgroup>
+            </select>
+          </p>
+          <p>
+            <label for="descripcion-lugar">¿Qué se puede hacer allí? *</label><br>
+            <textarea id="descripcion-lugar" name="descripcion" rows="4" cols="26" maxlength="800" required></textarea>
+          </p>
+          <fieldset>
+            <legend>Etiquetas del lugar</legend>
+            <label><input type="checkbox" name="etiquetas" value="patio"> Patio</label>
+            <label><input type="checkbox" name="etiquetas" value="aire-libre"> Al aire libre</label>
+            <label><input type="checkbox" name="etiquetas" value="familiar"> En familia</label>
+            <label><input type="checkbox" name="etiquetas" value="gratis"> Entrada libre</label>
+            <label><input type="checkbox" name="etiquetas" value="artesania"> Artesanía</label>
+          </fieldset>
+        </fieldset>
+        <fieldset>
+          <legend>Ubicación y fuente</legend>
+          <p>
+            <label for="zona-lugar">Zona de Cochabamba *</label>
+            <select id="zona-lugar" name="zona" required>
+              <option value="">Elige una zona</option>
+              <option value="centro">Centro</option>
+              <option value="norte">Norte</option>
+              <option value="sur">Sur</option>
+              <option value="este">Este</option>
+              <option value="oeste">Oeste</option>
+            </select>
+          </p>
+          <p>
+            <label for="direccion-lugar">Dirección y referencias *</label>
+            <input id="direccion-lugar" name="direccion" maxlength="200" required>
+          </p>
+          <p>
+            <label for="fuente-lugar">Fuente de la información *</label>
+            <input id="fuente-lugar" name="fuente" placeholder="Enlace o referencia" maxlength="500" required>
+          </p>
+          <p>
+            <label for="foto-lugar">Enlace a una foto autorizada (opcional)</label>
+            <input type="url" id="foto-lugar" name="foto" placeholder="https://">
+          </p>
+        </fieldset>
+        <p>
+          <button type="submit" disabled>Enviar a revisión</button>
+          <button type="reset">Limpiar formulario</button>
+        </p>
+        <p id="estado-propuesta" role="status"></p>
+      </form>
+      <ul id="propuestas"></ul>
+    </section>
+
+    <!-- RF04: insertar la galería solo si hay fotos. Añadir la imagen con su texto alternativo
+         y mostrar los controles únicamente cuando haya más de una foto. -->
+    <template id="plantilla-galeria">
+      <figure>
+        <div data-foto></div>
+        <figcaption data-pie></figcaption>
+      </figure>
+      <div data-controles hidden>
+        <button type="button" data-accion="anterior" aria-label="Foto anterior">←</button>
+        <output data-posicion></output>
+        <button type="button" data-accion="siguiente" aria-label="Foto siguiente">→</button>
+      </div>
+    </template>
+
+    <!-- RF05 y RF08: insertar en la ficha correspondiente. Solo las reseñas publicadas
+         deben aparecer en la lista y contar para el promedio. -->
+    <template id="plantilla-resena">
+      <form method="post" data-form-resena>
+        <input type="hidden" name="lugar">
+        <fieldset>
+          <legend>Comparte tu experiencia</legend>
+          <label>Calificación
+            <select name="calificacion" required>
+              <option value="">Elige una puntuación</option>
+              <option value="1">1 de 5</option>
+              <option value="2">2 de 5</option>
+              <option value="3">3 de 5</option>
+              <option value="4">4 de 5</option>
+              <option value="5">5 de 5</option>
+            </select>
+          </label>
+          <p>
+            <label>Comentario<br>
+              <textarea name="comentario" rows="3" maxlength="500" required></textarea>
+            </label>
+          </p>
+          <button type="submit" disabled>Enviar reseña a revisión</button>
+        </fieldset>
+      </form>
+    </template>
+  </main>
+
+  <footer>
+    <p><a href="#inicio">Volver al inicio</a></p>
+    <small>Descubre Cochabamba · Proyecto académico de Diseño Web II · Grupo 3</small>
+  </footer>
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+jQuery cargado: function
+Lugares al inicio: 7 lugares
+Busqueda 'museo': 2 lugares | visibles: 2
+Tras limpiar: 7 lugares
+Cultura + Centro: 1 lugar
+Busqueda 'zzz': 0 lugares | mensaje visible: true
+Restablecido: 7 lugares
+Hover color: rgb(227, 252, 236)
+Contador: 33 / 800
+Mensaje: ¡Gracias! Tu propuesta "Parque de la Familia" fue enviada a revisión.
+Lista propuestas: 1 -> Propuesta enviada: Parque de la Familia
+Contador tras enviar: 0 / 800

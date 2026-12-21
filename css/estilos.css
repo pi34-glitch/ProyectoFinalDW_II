@@ -1,0 +1,236 @@
+/* Estilos básicos de Descubre Cochabamba */
+
+/* Para que los elementos con "hidden" realmente se oculten */
+[hidden] {
+  display: none;
+}
+
+/* Todo el sitio */
+body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  color: #002b11;
+  line-height: 1.5;
+}
+
+a {
+  color: #007a30;
+}
+
+/* Cabecera moderna: título y menú arriba, frase grande y categorías abajo */
+header {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-areas:
+    "titulo menu"
+    "frase frase"
+    "categorias categorias";
+  align-items: center;
+  gap: 10px 20px;
+  padding: 22px max(20px, calc((100% - 1000px) / 2 + 20px)) 40px;
+  color: white;
+  background:
+    radial-gradient(circle at 90% 0%, rgba(0, 235, 91, 0.25), transparent 45%),
+    linear-gradient(135deg, #002b11, #00521f);
+}
+
+header h1 {
+  grid-area: titulo;
+  margin: 0;
+  font-size: 1.6rem;
+}
+
+header p {
+  grid-area: frase;
+  margin: 35px 0 10px 0;
+  font-size: 2.6rem;
+  font-weight: bold;
+  line-height: 1.15;
+  color: #00eb5b;
+}
+
+/* Menús: font-size 0 esconde los puntos "·" que hay entre los enlaces */
+nav {
+  font-size: 0;
+}
+
+/* El p de dentro del menú no es la frase grande */
+header nav p {
+  grid-area: auto;
+  margin: 0;
+  font-size: 0;
+  line-height: normal;
+}
+
+nav[aria-label="Principal"] {
+  grid-area: menu;
+  text-align: right;
+}
+
+nav[aria-label="Categorías"] {
+  grid-area: categorias;
+}
+
+/* Enlaces: botones con efecto de vidrio */
+header a {
+  display: inline-block;
+  font-size: 0.95rem;
+  font-weight: bold;
+  color: white;
+  text-decoration: none;
+  padding: 8px 18px;
+  margin: 0 0 8px 8px;
+  border-radius: 20px;
+  background-color: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  transition: all 0.2s;
+}
+
+header a:hover {
+  background-color: #00eb5b;
+  border-color: #00eb5b;
+  color: #002b11;
+  transform: translateY(-2px);
+}
+
+/* Último enlace del menú: botón verde destacado */
+nav[aria-label="Principal"] a:last-child {
+  background-color: #00eb5b;
+  border-color: #00eb5b;
+  color: #002b11;
+}
+
+nav[aria-label="Principal"] a:last-child:hover {
+  background-color: white;
+  border-color: white;
+}
+
+/* Categorías: botones pequeños */
+nav[aria-label="Categorías"] a {
+  font-size: 0.9rem;
+  font-weight: normal;
+  padding: 6px 16px;
+  margin: 0 8px 8px 0;
+}
+
+/* En celular: todo en una columna */
+@media (max-width: 700px) {
+  header {
+    grid-template-columns: 1fr;
+    grid-template-areas: "titulo" "menu" "frase" "categorias";
+  }
+  nav[aria-label="Principal"] {
+    text-align: left;
+  }
+  nav[aria-label="Principal"] a {
+    margin: 0 8px 8px 0;
+  }
+  header p {
+    font-size: 1.8rem;
+    margin-top: 15px;
+  }
+}
+
+/* Contenido principal */
+main {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+section {
+  margin-bottom: 30px;
+}
+
+/* Formularios */
+form {
+  background-color: #f4f7f5;
+  padding: 15px;
+  border: 1px solid #cccccc;
+  border-radius: 8px;
+}
+
+label {
+  display: block;
+  margin-bottom: 10px;
+}
+
+input,
+select,
+textarea {
+  padding: 6px;
+  font-size: 1rem;
+}
+
+fieldset {
+  border: 1px solid #cccccc;
+  margin-bottom: 10px;
+}
+
+/* Botones */
+button {
+  background-color: #00eb5b;
+  color: #002b11;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 20px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+button:hover {
+  background-color: #00c94d;
+}
+
+button:disabled {
+  background-color: #cccccc;
+  cursor: not-allowed;
+}
+
+/* Tarjetas de lugares */
+#lista-lugares {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+article {
+  width: 300px;
+  border: 1px solid #cccccc;
+  border-radius: 8px;
+  padding: 15px;
+}
+
+/* Ventana de la ficha */
+dialog {
+  max-width: 500px;
+  border-radius: 8px;
+}
+
+/* Pie de página */
+footer {
+  background-color: #002b11;
+  color: white;
+  padding: 20px;
+  text-align: center;
+}
+
+footer a {
+  color: white;
+}
+
+/*Filtro de etiquetas*/ 
+/* Filtro por etiqueta */
+#filtro-etiquetas { display: flex; flex-wrap: wrap; gap: 8px; }
+
+.etiqueta[aria-pressed="true"] {
+  background-color: #002b11;
+  color: white;
+  text-decoration: line-through;
+}
+
+nav[aria-label="Categorías"] a.activa {
+  background-color: white;
+  border-color: white;
+  color: #002b11;
+}
