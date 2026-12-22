@@ -4,33 +4,22 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Explora lugares de Cochabamba por zona, actividad e intereses y propone nuevos sitios para el catálogo.">
-  <title>Descubre Cochabamba | Guía de lugares</title>
+  <title>Cocha Descubre | Guía de lugares</title>
   <link rel="stylesheet" href="css/estilos.css">
 </head>
 <body>
   <header id="inicio">
-    <h1>Descubre Cochabamba</h1>
-    <p>¿Qué te gustaría hacer en la ciudad?</p>
+    <h1>Cocha Descubre</h1>
     <nav aria-label="Principal">
-  <a href="#filtros">Filtrar lugares</a> ·
-  <a href="#catalogo">Ver catálogo</a> ·
-  <a href="#proponer">Proponer un lugar</a>
-</nav>
-<nav aria-label="Categorías">
-  <p>
-    <a href="#catalogo" data-categoria="" class="activa">Todos</a> ·
-    <a href="#gastronomia" data-categoria="gastronomia">Gastronomía</a> ·
-    <a href="#turismo" data-categoria="turismo">Turismo</a> ·
-    <a href="#cultura" data-categoria="cultura">Cultura</a> ·
-    <a href="#comercio" data-categoria="comercio">Comercio</a> ·
-    <a href="#deporte" data-categoria="deporte">Deporte</a> ·
-    <a href="#servicios" data-categoria="servicios">Servicios</a>
-  </p>
-</nav>
+      <a href="#deporte" data-categoria="deporte">Deportes</a>
+      <a href="#catalogo" data-categoria="personal">Personal</a>
+      <a href="#turismo" data-categoria="turismo">Lugares Tur.</a>
+      <a href="#gastronomia" data-categoria="gastronomia">Comida</a>
+    </nav>
   </header>
 
   <main id="app">
-    <section id="filtros" aria-labelledby="titulo-filtros">
+    <div id="panel">
   <h2 id="titulo-filtros">Filtrar por etiqueta</h2>
   <p>Haz clic en una etiqueta para ocultar sus lugares. Haz clic otra vez para mostrarlos.</p>
   <!-- app.js crea aquí las etiquetas según la categoría elegida -->
@@ -240,6 +229,8 @@
       <p><a href="#filtros">Volver a los filtros</a></p>
     </section>
 
+    </div>
+
     <!-- RF06 y RF07: habilitar el envío al integrar el almacenamiento de propuestas pendientes. -->
     <section id="proponer" aria-labelledby="titulo-proponer">
       <h2 id="titulo-proponer">Proponer un lugar</h2>
@@ -371,10 +362,7 @@
     </template>
   </main>
 
-  <footer>
-    <p><a href="#inicio">Volver al inicio</a></p>
-    <small>Descubre Cochabamba · Proyecto académico de Diseño Web II · Grupo 3</small>
-  </footer>
+
   <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
   <script src="js/app.js"></script>
 </body>

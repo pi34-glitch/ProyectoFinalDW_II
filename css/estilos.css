@@ -1,10 +1,10 @@
 /* Estilos básicos de Descubre Cochabamba */
-
+ 
 /* Para que los elementos con "hidden" realmente se oculten */
 [hidden] {
   display: none;
 }
-
+ 
 /* Todo el sitio */
 body {
   font-family: Arial, sans-serif;
@@ -12,136 +12,93 @@ body {
   color: #002b11;
   line-height: 1.5;
 }
-
+ 
 a {
   color: #007a30;
 }
-
-/* Cabecera moderna: título y menú arriba, frase grande y categorías abajo */
+ 
+/* Barra superior: nombre a la izquierda y menú a la derecha */
 header {
-  display: grid;
-  grid-template-columns: 1fr auto;
-  grid-template-areas:
-    "titulo menu"
-    "frase frase"
-    "categorias categorias";
-  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
   gap: 10px 20px;
-  padding: 22px max(20px, calc((100% - 1000px) / 2 + 20px)) 40px;
-  color: white;
-  background:
-    radial-gradient(circle at 90% 0%, rgba(0, 235, 91, 0.25), transparent 45%),
-    linear-gradient(135deg, #002b11, #00521f);
+  max-width: 1060px;
+  margin: 12px auto;
+  padding: 18px 20px 10px;
+  border: 1px solid #002b11;
+  border-radius: 10px;
 }
-
+ 
 header h1 {
-  grid-area: titulo;
   margin: 0;
   font-size: 1.6rem;
 }
-
-header p {
-  grid-area: frase;
-  margin: 35px 0 10px 0;
-  font-size: 2.6rem;
-  font-weight: bold;
-  line-height: 1.15;
-  color: #00eb5b;
-}
-
-/* Menús: font-size 0 esconde los puntos "·" que hay entre los enlaces */
+ 
 nav {
-  font-size: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
 }
-
-/* El p de dentro del menú no es la frase grande */
-header nav p {
-  grid-area: auto;
-  margin: 0;
-  font-size: 0;
-  line-height: normal;
-}
-
-nav[aria-label="Principal"] {
-  grid-area: menu;
-  text-align: right;
-}
-
-nav[aria-label="Categorías"] {
-  grid-area: categorias;
-}
-
-/* Enlaces: botones con efecto de vidrio */
-header a {
-  display: inline-block;
-  font-size: 0.95rem;
-  font-weight: bold;
-  color: white;
+ 
+header a,
+.barra a {
+  color: #002b11;
   text-decoration: none;
-  padding: 8px 18px;
-  margin: 0 0 8px 8px;
+  padding: 4px 10px;
   border-radius: 20px;
-  background-color: rgba(255, 255, 255, 0.1);
-  border: 1px solid rgba(255, 255, 255, 0.3);
-  transition: all 0.2s;
 }
-
-header a:hover {
+ 
+header a:hover,
+.barra a:hover {
+  background-color: #e3fcec;
+}
+ 
+/* Sección elegida */
+a[data-categoria].activa {
   background-color: #00eb5b;
-  border-color: #00eb5b;
-  color: #002b11;
-  transform: translateY(-2px);
 }
-
-/* Último enlace del menú: botón verde destacado */
-nav[aria-label="Principal"] a:last-child {
-  background-color: #00eb5b;
-  border-color: #00eb5b;
-  color: #002b11;
+ 
+/* Zona gris con las tarjetas */
+#panel {
+  max-width: 1060px;
+  margin: 0 auto 30px;
+  padding: 16px 20px;
+  background-color: #e4e4e4;
+  border: 1px solid #002b11;
+  border-radius: 10px;
 }
-
-nav[aria-label="Principal"] a:last-child:hover {
-  background-color: white;
-  border-color: white;
+ 
+/* Categorías a la izquierda, "Proponer Lugar" a la derecha */
+.barra {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
 }
-
-/* Categorías: botones pequeños */
-nav[aria-label="Categorías"] a {
-  font-size: 0.9rem;
-  font-weight: normal;
-  padding: 6px 16px;
-  margin: 0 8px 8px 0;
+ 
+.barra .proponer {
+  margin-left: auto;
+  font-weight: bold;
 }
-
-/* En celular: todo en una columna */
-@media (max-width: 700px) {
-  header {
-    grid-template-columns: 1fr;
-    grid-template-areas: "titulo" "menu" "frase" "categorias";
-  }
-  nav[aria-label="Principal"] {
-    text-align: left;
-  }
-  nav[aria-label="Principal"] a {
-    margin: 0 8px 8px 0;
-  }
-  header p {
-    font-size: 1.8rem;
-    margin-top: 15px;
-  }
+ 
+.pregunta {
+  font-size: 1.4rem;
+  font-weight: bold;
 }
-
+ 
 /* Contenido principal */
 main {
-  max-width: 1000px;
+  max-width: 1102px;
   margin: 0 auto;
-  padding: 20px;
+  padding: 0 0 20px;
 }
-
+ 
 section {
   margin-bottom: 30px;
 }
-
+ 
 /* Formularios */
 form {
   background-color: #f4f7f5;
@@ -149,24 +106,24 @@ form {
   border: 1px solid #cccccc;
   border-radius: 8px;
 }
-
+ 
 label {
   display: block;
   margin-bottom: 10px;
 }
-
+ 
 input,
 select,
 textarea {
   padding: 6px;
   font-size: 1rem;
 }
-
+ 
 fieldset {
   border: 1px solid #cccccc;
   margin-bottom: 10px;
 }
-
+ 
 /* Botones */
 button {
   background-color: #00eb5b;
@@ -177,36 +134,47 @@ button {
   font-weight: bold;
   cursor: pointer;
 }
-
+ 
 button:hover {
   background-color: #00c94d;
 }
-
+ 
 button:disabled {
   background-color: #cccccc;
   cursor: not-allowed;
 }
-
-/* Tarjetas de lugares */
+ 
+/* Tarjetas de lugares: cuatro por fila */
 #lista-lugares {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 15px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
 }
-
+ 
 article {
-  width: 300px;
-  border: 1px solid #cccccc;
-  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid #002b11;
+  border-radius: 10px;
   padding: 15px;
 }
-
+ 
+article h3 {
+  margin-top: 0;
+}
+ 
+/* El botón queda siempre abajo */
+article > button {
+  margin-top: auto;
+  align-self: flex-start;
+}
+ 
 /* Ventana de la ficha */
 dialog {
   max-width: 500px;
   border-radius: 8px;
 }
-
+ 
 /* Pie de página */
 footer {
   background-color: #002b11;
@@ -214,23 +182,47 @@ footer {
   padding: 20px;
   text-align: center;
 }
-
+ 
 footer a {
   color: white;
 }
-
+ 
 /*Filtro de etiquetas*/ 
 /* Filtro por etiqueta */
 #filtro-etiquetas { display: flex; flex-wrap: wrap; gap: 8px; }
-
+ 
 .etiqueta[aria-pressed="true"] {
   background-color: #002b11;
   color: white;
   text-decoration: line-through;
 }
-
+ 
 nav[aria-label="Categorías"] a.activa {
   background-color: white;
   border-color: white;
   color: #002b11;
 }
+ 
+/* Pantallas más angostas */
+@media (max-width: 1100px) {
+  header, #panel {
+    margin-left: 12px;
+    margin-right: 12px;
+  }
+  #proponer {
+    padding: 0 12px;
+  }
+}
+ 
+@media (max-width: 900px) {
+  #lista-lugares {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+ 
+@media (max-width: 500px) {
+  #lista-lugares {
+    grid-template-columns: 1fr;
+  }
+}
+ 
