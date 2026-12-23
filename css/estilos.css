@@ -1,228 +1,478 @@
-/* Estilos básicos de Descubre Cochabamba */
- 
-/* Para que los elementos con "hidden" realmente se oculten */
+/* ============================================================
+   Cocha Descubre - Estilos
+   ============================================================ */
+
+/* Colores del sitio: se cambian aquí y cambian en toda la página */
+:root {
+  --verde-oscuro: #0b3d2a;
+  --verde: #0f7a4f;
+  --verde-claro: #e3f5ec;
+  --amarillo: #ffc83d;
+  --fondo: #f7f5ef;
+  --blanco: #ffffff;
+  --texto: #1d2b24;
+  --gris: #5d6b64;
+  --borde: #dfe5df;
+  --sombra: 0 4px 14px rgba(11, 61, 42, 0.10);
+  --sombra-grande: 0 14px 30px rgba(11, 61, 42, 0.20);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
 [hidden] {
-  display: none;
+  display: none !important;
 }
- 
-/* Todo el sitio */
+
 body {
-  font-family: Arial, sans-serif;
   margin: 0;
-  color: #002b11;
-  line-height: 1.5;
+  font-family: "Segoe UI", system-ui, Arial, sans-serif;
+  background-color: var(--fondo);
+  color: var(--texto);
+  line-height: 1.55;
 }
- 
+
 a {
-  color: #007a30;
+  color: var(--verde);
 }
- 
-/* Barra superior: nombre a la izquierda y menú a la derecha */
+
+/* Contorno visible al navegar con el teclado */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid var(--amarillo);
+  outline-offset: 2px;
+}
+
+/* ---------- Barra superior (se queda fija arriba) ---------- */
 header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   justify-content: space-between;
-  align-items: flex-end;
-  gap: 10px 20px;
-  max-width: 1060px;
-  margin: 12px auto;
-  padding: 18px 20px 10px;
-  border: 1px solid #002b11;
-  border-radius: 10px;
+  gap: 8px 20px;
+  padding: 12px max(16px, calc((100% - 1140px) / 2));
+  background-color: var(--verde-oscuro);
+  box-shadow: var(--sombra);
 }
- 
+
 header h1 {
   margin: 0;
-  font-size: 1.6rem;
+  font-size: 1.4rem;
+  color: var(--blanco);
 }
- 
+
 nav {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: 4px;
 }
- 
-header a,
-.barra a {
-  color: #002b11;
-  text-decoration: none;
-  padding: 4px 10px;
+
+nav a {
+  padding: 5px 12px;
   border-radius: 20px;
+  color: var(--blanco);
+  text-decoration: none;
+  font-size: 0.95rem;
+  transition: background-color 0.2s;
 }
- 
-header a:hover,
-.barra a:hover {
-  background-color: #e3fcec;
+
+nav a:hover {
+  background-color: rgba(255, 255, 255, 0.15);
 }
- 
-/* Sección elegida */
-a[data-categoria].activa {
-  background-color: #00eb5b;
+
+nav a.activa {
+  background-color: var(--blanco);
+  color: var(--verde-oscuro);
+  font-weight: bold;
 }
- 
-/* Zona gris con las tarjetas */
-#panel {
-  max-width: 1060px;
-  margin: 0 auto 30px;
-  padding: 16px 20px;
-  background-color: #e4e4e4;
-  border: 1px solid #002b11;
-  border-radius: 10px;
+
+nav a.enlace-proponer {
+  background-color: var(--amarillo);
+  color: var(--verde-oscuro);
+  font-weight: bold;
 }
- 
-/* Categorías a la izquierda, "Proponer Lugar" a la derecha */
-.barra {
+
+/* ---------- Portada ---------- */
+.portada-sitio {
+  padding: 44px 16px;
+  text-align: center;
+  color: var(--blanco);
+  background: linear-gradient(135deg, #0b3d2a, #0f7a4f 60%, #2a9d6f);
+}
+
+.portada-sitio p {
+  margin: 0;
+}
+
+.portada-sitio .lema {
+  font-size: clamp(1.8rem, 5vw, 3rem);
+  font-weight: 800;
+}
+
+/* ---------- Contenido ---------- */
+main {
+  max-width: 1140px;
+  margin: 0 auto;
+  padding: 24px 16px;
+}
+
+section {
+  margin-bottom: 36px;
+  scroll-margin-top: 130px; /* para que la barra fija no tape el título */
+}
+
+h2 {
+  margin: 0 0 8px;
+  font-size: 1.6rem;
+  color: var(--verde-oscuro);
+}
+
+/* ---------- Filtros ---------- */
+#filtros {
+  padding: 20px;
+  background-color: var(--blanco);
+  border: 1px solid var(--borde);
+  border-radius: 16px;
+  box-shadow: var(--sombra);
+}
+
+#filtros p:last-child {
+  margin-bottom: 0;
+}
+
+#filtro-etiquetas {
   display: flex;
   flex-wrap: wrap;
-  justify-content: space-between;
   gap: 8px;
 }
- 
-.barra .proponer {
-  margin-left: auto;
-  font-weight: bold;
-}
- 
-.pregunta {
-  font-size: 1.4rem;
-  font-weight: bold;
-}
- 
-/* Contenido principal */
-main {
-  max-width: 1102px;
-  margin: 0 auto;
-  padding: 0 0 20px;
-}
- 
-section {
-  margin-bottom: 30px;
-}
- 
-/* Formularios */
-form {
-  background-color: #f4f7f5;
-  padding: 15px;
-  border: 1px solid #cccccc;
-  border-radius: 8px;
-}
- 
-label {
-  display: block;
-  margin-bottom: 10px;
-}
- 
-input,
-select,
-textarea {
-  padding: 6px;
-  font-size: 1rem;
-}
- 
-fieldset {
-  border: 1px solid #cccccc;
-  margin-bottom: 10px;
-}
- 
-/* Botones */
-button {
-  background-color: #00eb5b;
-  color: #002b11;
-  border: none;
-  padding: 8px 16px;
+
+#resultados {
+  display: inline-block;
+  padding: 4px 14px;
   border-radius: 20px;
+  background-color: var(--verde-claro);
+  color: var(--verde-oscuro);
+  font-weight: bold;
+}
+
+#sin-resultados {
+  padding: 24px;
+  text-align: center;
+  border: 2px dashed var(--borde);
+  border-radius: 12px;
+  color: var(--gris);
+}
+
+/* ---------- Botones ---------- */
+button {
+  padding: 9px 18px;
+  border: 2px solid var(--verde);
+  border-radius: 24px;
+  background-color: var(--verde);
+  color: var(--blanco);
+  font-family: inherit;
+  font-size: 0.95rem;
   font-weight: bold;
   cursor: pointer;
+  transition: background-color 0.2s, color 0.2s, transform 0.1s;
 }
- 
+
 button:hover {
-  background-color: #00c94d;
+  background-color: var(--verde-oscuro);
+  border-color: var(--verde-oscuro);
 }
- 
-button:disabled {
-  background-color: #cccccc;
-  cursor: not-allowed;
+
+button:active {
+  transform: scale(0.96);
 }
- 
-/* Tarjetas de lugares: cuatro por fila */
+
+button.secundario {
+  background-color: transparent;
+  color: var(--verde-oscuro);
+}
+
+button.secundario:hover {
+  background-color: var(--verde-claro);
+}
+
+.etiqueta {
+  background-color: var(--verde-claro);
+  border-color: var(--verde-claro);
+  color: var(--verde-oscuro);
+}
+
+.etiqueta:hover {
+  color: var(--blanco);
+}
+
+/* Etiqueta marcada: sus lugares están ocultos */
+.etiqueta[aria-pressed="true"] {
+  background-color: var(--blanco);
+  border-color: var(--gris);
+  color: var(--gris);
+  text-decoration: line-through;
+}
+
+.etiqueta[aria-pressed="true"]:hover {
+  background-color: var(--borde);
+}
+
+/* ---------- Tarjetas ---------- */
+/* auto-fill: entran tantas columnas como quepan en la pantalla */
 #lista-lugares {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 20px;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 22px;
 }
- 
+
 article {
   display: flex;
   flex-direction: column;
-  border: 1px solid #002b11;
-  border-radius: 10px;
-  padding: 15px;
+  overflow: hidden;
+  background-color: var(--blanco);
+  border: 1px solid var(--borde);
+  border-radius: 16px;
+  box-shadow: var(--sombra);
+  transition: transform 0.2s, box-shadow 0.2s, background-color 0.2s;
 }
- 
-article h3 {
-  margin-top: 0;
+
+/* Esta clase la pone jQuery cuando el mouse está encima */
+article.resaltada {
+  transform: translateY(-6px);
+  box-shadow: var(--sombra-grande);
+  background-color: var(--verde-claro);
 }
- 
+
+.portada {
+  display: block;
+  width: 100%;
+  aspect-ratio: 5 / 3;
+  object-fit: cover;
+}
+
+.cuerpo {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 16px;
+}
+
+.cuerpo h3 {
+  margin: 0;
+  color: var(--verde-oscuro);
+  line-height: 1.3;
+}
+
+.cuerpo .tipo {
+  margin: 4px 0;
+  font-size: 0.82rem;
+  color: var(--gris);
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0 0 14px;
+  padding: 0;
+  list-style: none;
+}
+
+.chips li {
+  padding: 2px 10px;
+  border-radius: 12px;
+  border: 1px solid var(--borde);
+  background-color: var(--fondo);
+  font-size: 0.8rem;
+}
+
 /* El botón queda siempre abajo */
-article > button {
+.ver-ficha {
   margin-top: auto;
   align-self: flex-start;
 }
- 
-/* Ventana de la ficha */
+
+/* ---------- Ficha (ventana) ---------- */
 dialog {
-  max-width: 500px;
+  width: min(560px, 94vw);
+  max-height: 90vh;
+  padding: 22px;
+  border: none;
+  border-radius: 18px;
+  color: var(--texto);
+  box-shadow: var(--sombra-grande);
+}
+
+/* Fondo oscuro detrás de la ventana */
+dialog::backdrop {
+  background-color: rgba(11, 30, 22, 0.65);
+  backdrop-filter: blur(4px);
+}
+
+dialog h4 {
+  margin: 0 0 12px;
+  font-size: 1.4rem;
+  color: var(--verde-oscuro);
+}
+
+dialog h5 {
+  margin: 20px 0 4px;
+  padding-top: 14px;
+  border-top: 1px solid var(--borde);
+  font-size: 1.05rem;
+}
+
+.foto {
+  display: block;
+  width: 100%;
+  aspect-ratio: 5 / 3;
+  border-radius: 12px;
+}
+
+.controles {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 16px;
+  margin-top: 8px;
+}
+
+.promedio {
+  margin: 0;
+  font-weight: bold;
+  color: #a06a00;
+}
+
+.comentarios {
+  padding: 0;
+  list-style: none;
+}
+
+.comentarios li {
+  margin-bottom: 8px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background-color: var(--fondo);
+  overflow-wrap: anywhere;
+}
+
+/* ---------- Formularios ---------- */
+#form-lugar {
+  padding: 22px;
+  background-color: var(--blanco);
+  border: 1px solid var(--borde);
+  border-radius: 16px;
+  box-shadow: var(--sombra);
+}
+
+fieldset {
+  min-width: 0;
+  margin: 0 0 16px;
+  padding: 12px 16px;
+  border: 1px solid var(--borde);
+  border-radius: 12px;
+}
+
+legend {
+  padding: 0 6px;
+  font-weight: bold;
+  color: var(--verde-oscuro);
+}
+
+label {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: 600;
+}
+
+input,
+select,
+textarea {
+  padding: 9px 12px;
+  border: 1px solid #b9c4bc;
   border-radius: 8px;
+  background-color: var(--blanco);
+  color: var(--texto);
+  font-family: inherit;
+  font-size: 1rem;
 }
- 
-/* Pie de página */
+
+input:not([type="checkbox"]),
+select,
+textarea {
+  display: block;
+  width: 100%;
+  margin-top: 4px;
+}
+
+textarea {
+  resize: vertical;
+}
+
+/* Las casillas van una al lado de otra */
+input[type="checkbox"] {
+  accent-color: var(--verde);
+}
+
+fieldset fieldset label {
+  display: inline-block;
+  margin-right: 16px;
+  font-weight: normal;
+}
+
+#contador {
+  display: block;
+  text-align: right;
+  color: var(--gris);
+}
+
+#estado-propuesta:not(:empty) {
+  padding: 12px 16px;
+  border-radius: 10px;
+  background-color: var(--verde-claro);
+  color: var(--verde-oscuro);
+  font-weight: bold;
+}
+
+#bloque-propuestas {
+  margin-top: 20px;
+}
+
+/* ---------- Pie de página ---------- */
 footer {
-  background-color: #002b11;
-  color: white;
-  padding: 20px;
+  padding: 18px;
   text-align: center;
+  background-color: var(--verde-oscuro);
+  color: var(--blanco);
 }
- 
-footer a {
-  color: white;
-}
- 
-/*Filtro de etiquetas*/ 
-/* Filtro por etiqueta */
-#filtro-etiquetas { display: flex; flex-wrap: wrap; gap: 8px; }
- 
-.etiqueta[aria-pressed="true"] {
-  background-color: #002b11;
-  color: white;
-  text-decoration: line-through;
-}
- 
-nav[aria-label="Categorías"] a.activa {
-  background-color: white;
-  border-color: white;
-  color: #002b11;
-}
- 
-/* Pantallas más angostas */
-@media (max-width: 1100px) {
-  header, #panel {
-    margin-left: 12px;
-    margin-right: 12px;
+
+/* ---------- Celulares ---------- */
+@media (max-width: 700px) {
+  /* En pantallas pequeñas la barra ya no queda fija, para no tapar la página */
+  header {
+    position: static;
   }
-  #proponer {
-    padding: 0 12px;
+
+  section {
+    scroll-margin-top: 10px;
   }
 }
- 
-@media (max-width: 900px) {
-  #lista-lugares {
-    grid-template-columns: repeat(2, 1fr);
+
+/* Sin animaciones para quien las desactivó en su equipo */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    scroll-behavior: auto;
+    transition: none !important;
   }
 }
- 
-@media (max-width: 500px) {
-  #lista-lugares {
-    grid-template-columns: 1fr;
-  }
-}
- 
