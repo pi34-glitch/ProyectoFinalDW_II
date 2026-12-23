@@ -6,7 +6,7 @@
 // app.js recorre esta lista y crea una tarjeta por cada objeto.
 // Para agregar un lugar nuevo solo se agrega otro objeto aquí.
 
-const lugares = [
+let lugares = [
   {
     id: "patio-del-silpancho",
     nombre: "Patio del Silpancho",
@@ -118,3 +118,26 @@ const lugares = [
     fotos: ["img/biblioteca-1.svg", "img/biblioteca-2.svg"]
   }
 ];
+
+// Categorías iniciales. "id" es el nombre corto (sin tildes ni espacios),
+// "nombre" es lo que se ve en el menú y "subcategorias" sale en el formulario.
+let categorias = [
+  { id: "gastronomia", nombre: "Comida", subcategorias: ["Comida tradicional", "Cafetería"] },
+  { id: "turismo", nombre: "Lugares Tur.", subcategorias: ["Mirador", "Parque"] },
+  { id: "cultura", nombre: "Cultura", subcategorias: ["Museo", "Teatro"] },
+  { id: "comercio", nombre: "Comercio", subcategorias: ["Feria", "Mercado"] },
+  { id: "deporte", nombre: "Deportes", subcategorias: ["Circuito deportivo", "Cancha"] },
+  { id: "servicios", nombre: "Servicios", subcategorias: ["Punto de información", "Alquiler de bicicletas"] },
+  { id: "cine", nombre: "Cine", subcategorias: ["Sala de cine", "Autocine"] },
+  { id: "hoteles", nombre: "Hoteles", subcategorias: ["Hotel", "Hostal"] },
+  { id: "educacion", nombre: "Educación", subcategorias: ["Biblioteca", "Centro de estudios"] }
+];
+
+// Texto que se muestra para cada etiqueta
+const nombresEtiquetas = {
+  "patio": "Patio",
+  "aire-libre": "Al aire libre",
+  "familiar": "En familia",
+  "gratis": "Entrada libre",
+  "artesania": "Artesanía"
+};

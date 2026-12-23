@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="es-BO">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cocha Descubre | Administración</title>
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+  <header>
+    <h1>Administración</h1>
+    <nav aria-label="Principal">
+      <a href="#propuestas">Propuestas</a>
+      <a href="#lugares">Lugares</a>
+      <a href="#categorias">Categorías</a>
+      <a href="index.html" class="enlace-proponer">Ver la página</a>
+    </nav>
+  </header>
+
+  <main>
+    <p id="aviso" role="status"></p>
+
+    <!-- 1. PROPUESTAS que envió la gente -->
+    <section id="propuestas" class="caja">
+      <h2>Propuestas pendientes</h2>
+      <ul id="lista-propuestas" class="lista-admin"></ul>
+    </section>
+
+    <!-- 2. LUGARES (tarjetas): crear, ver, actualizar y eliminar -->
+    <section id="lugares" class="caja">
+      <h2>Lugares</h2>
+      <ul id="lista-admin-lugares" class="lista-admin"></ul>
+
+      <form id="form-admin">
+        <h3 id="titulo-form">Nuevo lugar</h3>
+        <!-- Aquí se guarda el id del lugar que se está editando -->
+        <input type="hidden" id="admin-id">
+
+        <p><label for="admin-nombre">Nombre</label>
+          <input id="admin-nombre" required></p>
+        <p><label for="admin-categoria">Categoría</label>
+          <select id="admin-categoria" required></select></p>
+        <p><label for="admin-tipo">Línea bajo el nombre (categoría, tipo y zona)</label>
+          <input id="admin-tipo" required placeholder="Cultura · Museo · Zona Centro"></p>
+        <p><label for="admin-resumen">Resumen (se ve en la tarjeta)</label>
+          <textarea id="admin-resumen" rows="2" required></textarea></p>
+        <p><label for="admin-detalle">Detalle (se ve en la ficha)</label>
+          <textarea id="admin-detalle" rows="3" required></textarea></p>
+        <p><label for="admin-ubicacion">Ubicación</label>
+          <input id="admin-ubicacion" required></p>
+
+        <p><strong>Etiquetas</strong></p>
+        <fieldset id="admin-etiquetas"></fieldset>
+
+        <p><label for="admin-imagen">Imagen</label>
+          <select id="admin-imagen"></select></p>
+
+        <p>
+          <button type="submit">Guardar lugar</button>
+          <button type="button" id="cancelar" class="secundario">Cancelar</button>
+        </p>
+      </form>
+    </section>
+
+    <!-- 3. CATEGORÍAS -->
+    <section id="categorias" class="caja">
+      <h2>Categorías</h2>
+      <ul id="lista-categorias" class="lista-admin"></ul>
+
+      <form id="form-categoria">
+        <h3 id="titulo-categoria">Nueva categoría</h3>
+        <input type="hidden" id="categoria-id">
+        <p><label for="categoria-nombre">Nombre</label>
+          <input id="categoria-nombre" required maxlength="30"></p>
+        <p><label for="categoria-sub">Subcategorías, separadas por comas</label>
+          <input id="categoria-sub" placeholder="Hotel, Hostal"></p>
+        <p>
+          <button type="submit">Guardar categoría</button>
+          <button type="button" id="cancelar-categoria" class="secundario">Cancelar</button>
+        </p>
+      </form>
+    </section>
+
+    <p><button type="button" id="restablecer" class="peligro">Restablecer lugares y categorías de ejemplo</button></p>
+  </main>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="js/datos.js"></script>
+  <script src="js/comun.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

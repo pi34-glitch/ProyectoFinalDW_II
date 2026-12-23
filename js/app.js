@@ -14,42 +14,36 @@ $(function () {
   // 1. VARIABLES
   // ============================================================
 
-  // "const" es para valores que no se vuelven a asignar.
-  // Este objeto traduce el nombre corto de la etiqueta a un texto bonito.
-  const nombresEtiquetas = {
-    "patio": "Patio",
-    "aire-libre": "Al aire libre",
-    "familiar": "En familia",
-    "gratis": "Entrada libre",
-    "artesania": "Artesanía"
-  };
-
   // "let" es para valores que sí cambian.
   let categoriaElegida = "todos";   // categoría que se eligió en el menú
   let etiquetasOcultas = [];        // lista de etiquetas que no queremos ver
 
 
   // ============================================================
-  // 2. GUARDAR Y LEER DATOS EN EL NAVEGADOR (localStorage)
+  // 2. CATEGORÍAS: crear el menú y la lista del formulario
   // ============================================================
-  // localStorage guarda TEXTO en el navegador.
-  // Los datos no se borran al recargar la página.
+  // leerLista y guardarLista están en comun.js, porque el admin también las usa.
 
-  // Lee una lista guardada. "clave" es el nombre con el que se guardó.
-  function leerLista(clave) {
-    let texto = localStorage.getItem(clave);   // busca el texto guardado
+  function crearMenu() {
+    for (let i = 0; i < categorias.length; i++) {
+      let categoria = categorias[i];
 
-    if (texto === null) {       // null significa que no hay nada guardado
-      return [];                // devolvemos una lista vacía
+      // Enlace del menú
+      let enlace = $("<a></a>").text(categoria.nombre);
+      enlace.attr("href", "#filtros");
+      enlace.attr("data-categoria", categoria.id);
+      $(".enlace-proponer").before(enlace);        // .before() lo pone antes de "Proponer lugar"
+
+      // Grupo de opciones del formulario de propuesta
+      let grupo = $("<optgroup></optgroup>");
+      grupo.attr("label", categoria.nombre);
+      grupo.attr("data-categoria", categoria.id);
+
+      for (let j = 0; j < categoria.subcategorias.length; j++) {
+        grupo.append($("<option></option>").text(categoria.subcategorias[j]));
+      }
+      $("#tipo-lugar").append(grupo);
     }
-
-    return JSON.parse(texto);   // convierte el texto otra vez en lista
-  }
-
-  // Guarda una lista con un nombre (clave)
-  function guardarLista(clave, lista) {
-    let texto = JSON.stringify(lista);   // convierte la lista en texto
-    localStorage.setItem(clave, texto);  // guarda el texto
   }
 
 
@@ -194,7 +188,8 @@ $(function () {
   }
 
   // EVENTO: clic en un enlace del menú
-  $("a[data-categoria]").click(function (evento) {
+  // Se usa .on() porque los enlaces se crean con JavaScript.
+  $("nav").on("click", "a[data-categoria]", function (evento) {
     evento.preventDefault();   // evita que el enlace salte de golpe
 
     categoriaElegida = $(this).attr("data-categoria");  // leemos la categoría del enlace
@@ -418,6 +413,8 @@ $(function () {
     // Creamos un objeto con los datos del formulario
     let propuesta = {
       nombre: $("#nombre-lugar").val().trim(),
+      id: "propuesta-" + Date.now(),                  // número que no se repite
+      categoria: $("#tipo-lugar option:selected").parent().attr("data-categoria"),
       subcategoria: $("#tipo-lugar").val(),
       descripcion: $("#descripcion-lugar").val().trim(),
       etiquetas: etiquetas,
@@ -468,6 +465,7 @@ $(function () {
   // ============================================================
   // 9. INICIO: esto se ejecuta al abrir la página
   // ============================================================
+  crearMenu();
   crearTarjetas();
   crearBotonesEtiquetas();
   filtrar();

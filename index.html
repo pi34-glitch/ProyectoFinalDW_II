@@ -12,15 +12,6 @@
     <h1>Cocha Descubre</h1>
     <nav aria-label="Principal">
       <a href="#filtros" data-categoria="todos" class="activa">Todos</a>
-      <a href="#filtros" data-categoria="gastronomia">Comida</a>
-      <a href="#filtros" data-categoria="turismo">Lugares Tur.</a>
-      <a href="#filtros" data-categoria="cultura">Cultura</a>
-      <a href="#filtros" data-categoria="comercio">Comercio</a>
-      <a href="#filtros" data-categoria="deporte">Deportes</a>
-      <a href="#filtros" data-categoria="servicios">Servicios</a>
-      <a href="#filtros" data-categoria="cine">Cine</a>
-      <a href="#filtros" data-categoria="hoteles">Hoteles</a>
-      <a href="#filtros" data-categoria="educacion">Educación</a>
       <a href="#proponer" class="enlace-proponer">Proponer lugar</a>
     </nav>
   </header>
@@ -66,42 +57,7 @@
             <label for="tipo-lugar">Categoría y subcategoría *</label>
             <select id="tipo-lugar" name="subcategoria" required>
               <option value="">Elige una opción</option>
-              <optgroup label="Gastronomía" data-categoria="gastronomia">
-                <option value="comida-tradicional">Comida tradicional</option>
-                <option value="cafeteria">Cafetería</option>
-              </optgroup>
-              <optgroup label="Turismo" data-categoria="turismo">
-                <option value="mirador">Mirador</option>
-                <option value="parque">Parque</option>
-              </optgroup>
-              <optgroup label="Cultura" data-categoria="cultura">
-                <option value="museo">Museo</option>
-                <option value="teatro">Teatro</option>
-              </optgroup>
-              <optgroup label="Comercio" data-categoria="comercio">
-                <option value="feria">Feria</option>
-                <option value="mercado">Mercado</option>
-              </optgroup>
-              <optgroup label="Deporte" data-categoria="deporte">
-                <option value="circuito-deportivo">Circuito deportivo</option>
-                <option value="cancha">Cancha</option>
-              </optgroup>
-              <optgroup label="Servicios" data-categoria="servicios">
-                <option value="punto-de-informacion">Punto de información</option>
-                <option value="alquiler-de-bicicletas">Alquiler de bicicletas</option>
-              </optgroup>
-              <optgroup label="Cine" data-categoria="cine">
-                <option value="sala-de-cine">Sala de cine</option>
-                <option value="autocine">Autocine</option>
-              </optgroup>
-              <optgroup label="Hoteles" data-categoria="hoteles">
-                <option value="hotel">Hotel</option>
-                <option value="hostal">Hostal</option>
-              </optgroup>
-              <optgroup label="Educación" data-categoria="educacion">
-                <option value="biblioteca">Biblioteca</option>
-                <option value="centro-de-estudios">Centro de estudios</option>
-              </optgroup>
+              <!-- app.js agrega aquí las categorías -->
             </select>
           </p>
           <p>
@@ -218,11 +174,12 @@
   </main>
 
   <footer>
-    <p>Cocha Descubre · Diseño Web II · Grupo 3</p>
+    <p>Cocha Descubre · Diseño Web II · Grupo 3 · <a href="admin.html">Administrar</a></p>
   </footer>
 
   <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
   <script src="js/datos.js"></script>
+  <script src="js/comun.js"></script>
   <script src="js/app.js"></script>
 </body>
 </html>
