@@ -83,5 +83,38 @@ const lugares = [
     ubicacion: "Zona Centro, Cochabamba. Galería del Valle, junto al ingreso principal.",
     etiquetas: ["gratis"],
     fotos: ["img/orientacion-1.svg", "img/orientacion-2.svg"]
+  },
+  {
+    id: "cine-la-estrella",
+    nombre: "Cine La Estrella",
+    categoria: "cine",
+    tipo: "Cine · Sala de cine · Zona Norte",
+    resumen: "Disfruta una película en una sala de barrio.",
+    detalle: "Tiene una sala con funciones por la tarde y un puesto de pipocas en la entrada.",
+    ubicacion: "Zona Norte, Cochabamba. Avenida de los Luceros, frente a la plazuela del Farol.",
+    etiquetas: ["familiar"],
+    fotos: ["img/cine-1.svg", "img/cine-2.svg"]
+  },
+  {
+    id: "hostal-el-molino",
+    nombre: "Hostal El Molino",
+    categoria: "hoteles",
+    tipo: "Hoteles · Hostal · Zona Sur",
+    resumen: "Descansa en habitaciones alrededor de un patio con plantas.",
+    detalle: "Ofrece habitaciones sencillas y un patio común para desayunar.",
+    ubicacion: "Zona Sur, Cochabamba. Calle de la Rueda, a media cuadra del canal.",
+    etiquetas: ["patio", "familiar"],
+    fotos: ["img/hostal-1.svg", "img/hostal-2.svg"]
+  },
+  {
+    id: "biblioteca-del-barrio",
+    nombre: "Biblioteca del Barrio",
+    categoria: "educacion",
+    tipo: "Educación · Biblioteca · Zona Este",
+    resumen: "Lee y estudia en una sala tranquila sin pagar entrada.",
+    detalle: "Cuenta con mesas de estudio, estantes de libros y un rincón de lectura infantil.",
+    ubicacion: "Zona Este, Cochabamba. Pasaje del Cuaderno, junto a la sede vecinal.",
+    etiquetas: ["gratis", "familiar"],
+    fotos: ["img/biblioteca-1.svg", "img/biblioteca-2.svg"]
   }
 ];
