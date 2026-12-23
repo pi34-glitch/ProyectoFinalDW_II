@@ -477,10 +477,6 @@ footer {
   }
 }
 
-footer a {
-  color: var(--amarillo);
-}
-
 /* ---------- Página de administración ---------- */
 .caja {
   padding: 20px;
@@ -518,6 +514,11 @@ button.peligro {
 
 button.peligro:hover {
   background-color: #fbe9e7;
+}
+
+#login {
+  max-width: 360px;
+  margin: 40px auto;
 }
 
 #aviso:not(:empty) {

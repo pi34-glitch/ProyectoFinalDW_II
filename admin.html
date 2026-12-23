@@ -9,15 +9,29 @@
 <body>
   <header>
     <h1>Administración</h1>
-    <nav aria-label="Principal">
+    <nav id="menu-admin" aria-label="Principal" style="display:none">
       <a href="#propuestas">Propuestas</a>
       <a href="#lugares">Lugares</a>
       <a href="#categorias">Categorías</a>
       <a href="index.html" class="enlace-proponer">Ver la página</a>
+      <a href="#" id="salir">Salir</a>
     </nav>
   </header>
 
   <main>
+    <!-- Pantalla de ingreso -->
+    <form id="login" class="caja">
+      <h2>Ingresar</h2>
+      <p><label for="usuario">Usuario</label>
+        <input id="usuario" required autocomplete="username"></p>
+      <p><label for="clave">Contraseña</label>
+        <input id="clave" type="password" required autocomplete="current-password"></p>
+      <p><button type="submit">Entrar</button></p>
+      <p id="error-login" role="alert"></p>
+    </form>
+
+    <!-- Todo el administrador. Empieza escondido -->
+    <div id="panel" style="display:none">
     <p id="aviso" role="status"></p>
 
     <!-- 1. PROPUESTAS que envió la gente -->
@@ -82,11 +96,13 @@
     </section>
 
     <p><button type="button" id="restablecer" class="peligro">Restablecer lugares y categorías de ejemplo</button></p>
+    </div>
   </main>
 
   <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
   <script src="js/datos.js"></script>
   <script src="js/comun.js"></script>
   <script src="js/admin.js"></script>
+  <script src="js/login.js"></script>
 </body>
 </html>
