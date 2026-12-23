@@ -345,7 +345,7 @@ $(function () {
 
       let promedio = suma / resenas.length;
       // toFixed(1) deja un solo decimal
-      tarjeta.find(".promedio").text("★ " + promedio.toFixed(1) + " de 5 (" + resenas.length + " reseñas)");
+      tarjeta.find(".promedio").text("★ " + promedio.toFixed(1) + " de 5 (reseñas: " + resenas.length + ")");
     }
   }
 
